@@ -1,0 +1,23 @@
+{
+ "manuais_postados": [
+  "e4aada2cedfa",
+  "266cc8d1391f",
+  "36346035384c"
+ ],
+ "postados": {
+  "ml:266cc8d1391f": {
+   "data": "2026-11-29",
+   "preco": 46.11
+  },
+  "ml:36346035384c": {
+   "data": "2026-11-29",
+   "preco": 76.6
+  },
+  "ml:e4aada2cedfa": {
+   "data": "2026-11-29",
+   "preco": 49.0
+  }
+ },
+ "precos": {},
+ "ultimo_resumo_cupons": ""
+}
