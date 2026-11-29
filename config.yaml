@@ -6,7 +6,7 @@
 nome_grupo: "Ofertas 3D 🔥"
 
 # Quantas ofertas no máximo por execução (o robô roda de hora em hora)
-max_por_execucao: 3
+max_por_execucao: 5
 
 # Horário em que o robô NÃO posta (horário de Araguaína/Tocantins)
 silencio_inicio: 23   # 23h

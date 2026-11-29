@@ -429,8 +429,13 @@ def textos(o, cfg, cupom):
         wa.append(" | ".join(extras))
     if cupom:
         desc = f" — {cupom['descricao']}" if cupom.get("descricao") else ""
-        tg.append(f"🎟️ Cupom: <code>{html.escape(cupom['codigo'])}</code>{html.escape(desc)}")
-        wa.append(f"🎟️ Cupom: *{cupom['codigo']}*{desc}")
+        cod = str(cupom["codigo"])
+        if " " in cod or "%" in cod or "R$" in cod:   # cupom de ativar (sem código)
+            tg.append(f"🎟️ Cupom: <b>{html.escape(cod)}</b>{html.escape(desc)}")
+            wa.append(f"🎟️ Cupom: *{cod}*{desc}")
+        else:                                          # código para digitar
+            tg.append(f"🎟️ Cupom: <code>{html.escape(cod)}</code>{html.escape(desc)}")
+            wa.append(f"🎟️ Cupom: *{cod}*{desc}")
     tg += ["", f"🛒 {loja}", f"👉 {o['link']}", "", "<i>#publi Preço pode mudar a qualquer momento.</i>"]
     wa += ["", f"🛒 {loja}", f"👉 {o['link']}", "", "_#publi Preço pode mudar a qualquer momento._"]
     return "\n".join(tg), "\n".join(wa)
@@ -458,6 +463,50 @@ def enviar_telegram(texto, imagem, botoes):
 
 def botao_whatsapp(texto_wa):
     return "https://wa.me/?text=" + urllib.parse.quote(texto_wa)
+
+
+def resumo_wa(o, cfg, cupom):
+    """Versão curta da oferta para o pacote do WhatsApp."""
+    cat = next((c for c in cfg["categorias"] if c["nome"] == o.get("categoria")), {})
+    linhas = [f"{cat.get('emoji', '🔥')} *{o['titulo'][:80]}*"]
+    preco = f"💰 *{reais(o['preco'])}*"
+    if o["preco_antigo"] and o["preco_antigo"] > o["preco"]:
+        preco = f"De ~{reais(o['preco_antigo'])}~ por *{reais(o['preco'])}*"
+    linhas.append(preco)
+    if cupom:
+        linhas.append(f"🎟️ Cupom: *{cupom['codigo']}*")
+    linhas.append(f"👉 {o['link']}")
+    return "\n".join(linhas)
+
+
+def publicar_pacote(itens):
+    """Uma mensagem no canal com botão que leva TODAS as ofertas da rodada
+    para o WhatsApp de uma vez (dividido se ficar grande)."""
+    if len(itens) < 2:
+        return
+    cab = f"🔥 *OFERTAS 3D — {AGORA:%d/%m %Hh}*\n"
+    rod = "\n_#publi Preços podem mudar a qualquer momento._"
+    pacotes, atual = [], []
+    for t in itens:
+        teste = cab + "\n\n".join(atual + [t]) + "\n" + rod
+        if atual and len(botao_whatsapp(teste)) > 1900:
+            pacotes.append(atual)
+            atual = [t]
+        else:
+            atual.append(t)
+    if atual:
+        pacotes.append(atual)
+    botoes = []
+    for i, p in enumerate(pacotes, 1):
+        txt = cab + "\n\n".join(p) + "\n" + rod
+        nome = "📦 Mandar TODAS no WhatsApp" if len(pacotes) == 1 else f"📦 Mandar parte {i} de {len(pacotes)} no WhatsApp"
+        botoes.append([{"text": nome, "url": botao_whatsapp(txt)}])
+        if TESTE:
+            print("\n" + "#" * 60 + f"\nPACOTE {i}:\n" + txt + "\n" + "#" * 60)
+    if not TESTE:
+        enviar_telegram(f"📦 <b>Pacote desta rodada:</b> {len(itens)} ofertas.\n"
+                        "Toque no botão para mandar todas de uma vez no seu grupo do WhatsApp.",
+                        None, botoes)
 
 
 def publicar(o, cfg, cupom):
@@ -563,9 +612,12 @@ def main():
     log(f"{len(boas)} boas ofertas, postando {len(escolhidas)}")
 
     cupons = cupons_validos()
+    pacote = []
     for o in escolhidas:
         try:
-            publicar(o, cfg, cupom_para(o, cupons))
+            cp = cupom_para(o, cupons)
+            publicar(o, cfg, cp)
+            pacote.append(resumo_wa(o, cfg, cp))
             estado["postados"][o["id"]] = {"data": HOJE, "preco": o["preco"]}
             if o.get("manual"):
                 estado["manuais_postados"].append(o["chave_manual"])
@@ -573,6 +625,11 @@ def main():
             time.sleep(4)
         except Exception as ex:
             log("Erro ao postar:", ex)
+
+    try:
+        publicar_pacote(pacote)
+    except Exception as ex:
+        log("Erro no pacote do WhatsApp:", ex)
 
     try:
         resumo_cupons(cfg, cupons, estado)
