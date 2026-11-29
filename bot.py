@@ -148,6 +148,7 @@ def ml_link_afiliado(url):
 def ml_token():
     cid, sec = os.getenv("ML_CLIENT_ID"), os.getenv("ML_CLIENT_SECRET")
     if not (cid and sec):
+        log("ML: falta ML_CLIENT_ID / ML_CLIENT_SECRET (app do Mercado Livre) — pulando")
         return None
     try:
         r = SESSAO.post("https://api.mercadolibre.com/oauth/token", data={
@@ -155,115 +156,90 @@ def ml_token():
             "client_secret": sec}, timeout=20)
         if r.ok:
             return r.json().get("access_token")
-        log("ML: token recusado", r.status_code, r.text[:150])
+        log("ML: token recusado", r.status_code, r.text[:200])
     except requests.RequestException as ex:
         log("ML: erro ao pegar token", ex)
     return None
 
 
-def ml_busca_api(termo, token):
-    r = SESSAO.get("https://api.mercadolibre.com/sites/MLB/search",
-                   params={"q": termo, "limit": 50, "condition": "new"},
-                   headers={"Authorization": f"Bearer {token}"}, timeout=25)
-    if not r.ok:
-        raise RuntimeError(f"API {r.status_code}")
+def ml_get(caminho, token, params=None, tentativas=3):
+    for t in range(tentativas):
+        r = SESSAO.get("https://api.mercadolibre.com" + caminho, params=params,
+                       headers={"Authorization": f"Bearer {token}"}, timeout=25)
+        if r.status_code == 429:
+            time.sleep(5 * (t + 1))
+            continue
+        if not r.ok:
+            raise RuntimeError(f"{caminho} -> {r.status_code} {r.text[:120]}")
+        return r.json()
+    raise RuntimeError(f"{caminho} -> 429 (limite de pedidos)")
+
+
+def ml_imagem(prod):
+    pics = prod.get("pictures") or []
+    url = (pics[0].get("url") or pics[0].get("secure_url")) if pics else None
+    return url.replace("http://", "https://") if url else None
+
+
+def ml_preco_produto(pid, token):
+    """Melhor anúncio (buy box) de um produto do catálogo."""
+    prod = ml_get(f"/products/{pid}", token)
+    bb = prod.get("buy_box_winner") or {}
+    if not bb.get("price"):
+        try:
+            itens = ml_get(f"/products/{pid}/items", token, {"limit": 10}).get("results") or []
+            itens = [i for i in itens if i.get("price")]
+            if itens:
+                bb = min(itens, key=lambda i: i["price"])
+        except Exception:
+            pass
+    return prod, bb
+
+
+def ml_busca_api(termo, token, max_produtos):
+    res = ml_get("/products/search", token,
+                 {"status": "active", "site_id": "MLB", "q": termo, "limit": max_produtos})
     saida = []
-    for it in r.json().get("results", []):
-        img = (it.get("thumbnail") or "").replace("http://", "https://")
-        img = re.sub(r"-[A-Z]\.(jpg|webp)$", r"-O.\1", img)
+    for p in (res.get("results") or [])[:max_produtos]:
+        pid = p.get("id")
+        if not pid:
+            continue
+        try:
+            prod, bb = ml_preco_produto(pid, token)
+        except Exception as ex:
+            log(f"ML: produto {pid} falhou:", str(ex)[:100])
+            continue
+        if not bb.get("price"):
+            continue
+        frete = (bb.get("shipping") or {}).get("free_shipping", False)
         saida.append(oferta(
-            "ml", it["id"], it.get("title"), it.get("price"),
-            ml_link_afiliado(it.get("permalink", "")),
-            preco_antigo=it.get("original_price"), imagem=img,
-            frete_gratis=(it.get("shipping") or {}).get("free_shipping", False),
-            vendidos=it.get("sold_quantity"),
-            oficial=bool(it.get("official_store_id"))))
+            "ml", pid, prod.get("name") or p.get("name"), bb.get("price"),
+            ml_link_afiliado(f"https://www.mercadolivre.com.br/p/{pid}"),
+            preco_antigo=bb.get("original_price"), imagem=ml_imagem(prod) or ml_imagem(p),
+            frete_gratis=frete, oficial=bool(bb.get("official_store_id"))))
+        time.sleep(0.4)
     return saida
 
 
-def ml_busca_site(termo):
-    """Lê a página pública de resultados (usada quando não há chave da API)."""
-    from bs4 import BeautifulSoup
-    slug = re.sub(r"[^a-z0-9]+", "-", sem_acento(termo)).strip("-")
-    r = SESSAO.get(f"https://lista.mercadolivre.com.br/{slug}_ITEM*CONDITION_2230284_NoIndex_True",
-                   timeout=25)
-    if not r.ok:
-        r = SESSAO.get(f"https://lista.mercadolivre.com.br/{slug}", timeout=25)
-    r.raise_for_status()
-    sopa = BeautifulSoup(r.text, "html.parser")
-    cards = sopa.select("div.poly-card") or sopa.select("li.ui-search-layout__item")
-    saida = []
-    for c in cards:
-        a = c.select_one("a.poly-component__title, h3 a, a.ui-search-link")
-        if not a or not a.get("href"):
-            continue
-        href = a["href"]
-        if "click1.mercadolivre" in href or "/publicidade" in href:
-            continue  # anúncio patrocinado
-        m = re.search(r"(MLB-?\d{6,})", href)
-        if not m:
-            continue
-        iid = m.group(1).replace("-", "")
-
-        def preco_de(sel):
-            el = c.select_one(sel)
-            if not el:
-                return None
-            fr = el.select_one(".andes-money-amount__fraction")
-            ct = el.select_one(".andes-money-amount__cents")
-            if not fr:
-                return None
-            v = num(fr.get_text())
-            if v is not None and ct:
-                v += (num(ct.get_text()) or 0) / 100
-            return v
-
-        preco = preco_de(".poly-price__current") or preco_de(".andes-money-amount:not(.andes-money-amount--previous)")
-        antigo = preco_de("s.andes-money-amount--previous, .andes-money-amount--previous")
-        if not preco:
-            continue
-        img_el = c.select_one("img")
-        img = None
-        if img_el:
-            img = img_el.get("data-src") or img_el.get("src")
-            if img and img.startswith("data:"):
-                img = None
-        nota_el = c.select_one(".poly-reviews__rating, .ui-search-reviews__rating-number")
-        texto = c.get_text(" ", strip=True).lower()
-        vend = None
-        mv = re.search(r"\+?(\d+(?:[\.,]\d+)?)\s*(mil)?\s*vendid", texto)
-        if mv:
-            vend = (num(mv.group(1)) or 0) * (1000 if mv.group(2) else 1)
-        saida.append(oferta(
-            "ml", iid, a.get_text(" ", strip=True), preco,
-            ml_link_afiliado(href), preco_antigo=antigo, imagem=img,
-            frete_gratis=("frete grátis" in texto or "chegará grátis" in texto),
-            nota=nota_num(nota_el.get_text()) if nota_el else None,
-            vendidos=vend, oficial=("loja oficial" in texto)))
-    return saida
-
-
-def fonte_mercadolivre(cats):
+def fonte_mercadolivre(cats, cfg):
     token = ml_token()
-    log("ML: usando", "API oficial" if token else "página pública")
+    if not token:
+        return []
+    # rodízio: a cada hora pesquisa uma parte dos termos (não estoura o limite da API)
+    termos = [(c, t) for c in cats for t in c["buscas"]]
+    partes = max(1, int(cfg.get("ml_rodizio_partes", 4)))
+    fatia = [x for i, x in enumerate(termos) if i % partes == AGORA.hour % partes]
+    log(f"ML: API oficial — {len(fatia)} de {len(termos)} buscas nesta rodada")
     tudo = []
-    for cat in cats:
-        for termo in cat["buscas"]:
-            try:
-                itens = ml_busca_api(termo, token) if token else ml_busca_site(termo)
-            except Exception as ex:
-                log(f"ML: falhou '{termo}':", ex)
-                if token:
-                    try:
-                        itens = ml_busca_site(termo)
-                    except Exception:
-                        itens = []
-                else:
-                    itens = []
-            for o in itens:
-                o["categoria"] = cat["nome"]
-            tudo += itens
-            time.sleep(1.5)
+    for cat, termo in fatia:
+        try:
+            itens = ml_busca_api(termo, token, int(cfg.get("ml_produtos_por_busca", 8)))
+        except Exception as ex:
+            log(f"ML: falhou '{termo}':", str(ex)[:150])
+            itens = []
+        for o in itens:
+            o["categoria"] = cat["nome"]
+        tudo += itens
     return tudo
 
 
@@ -534,7 +510,7 @@ def main():
     cats = cfg["categorias"]
     candidatas = []
     if fontes.get("mercadolivre"):
-        candidatas += fonte_mercadolivre(cats)
+        candidatas += fonte_mercadolivre(cats, cfg)
     if fontes.get("shopee"):
         candidatas += fonte_shopee(cats)
     log(f"{len(candidatas)} produtos encontrados nas lojas")

@@ -25,6 +25,11 @@ filtros:
 # Hora do resumo diário de cupons (0 a 23). Use -1 para desligar.
 hora_resumo_cupons: 12
 
+# Mercado Livre (API oficial): a cada hora pesquisa 1 de N partes das buscas,
+# e olha os X primeiros produtos de cada busca.
+ml_rodizio_partes: 4
+ml_produtos_por_busca: 8
+
 # Lojas ligadas. Shopee só funciona depois de você ter o App ID da Shopee Afiliados.
 fontes:
   mercadolivre: true
