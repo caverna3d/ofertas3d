@@ -1,0 +1,121 @@
+# ==========================================================
+#  CONFIGURAÇÃO DO ROBÔ DE OFERTAS 3D
+#  Edite à vontade (pelo próprio site do GitHub, no celular).
+# ==========================================================
+
+nome_grupo: "Ofertas 3D 🔥"
+
+# Quantas ofertas no máximo por execução (o robô roda de hora em hora)
+max_por_execucao: 3
+
+# Horário em que o robô NÃO posta (horário de Araguaína/Tocantins)
+silencio_inicio: 23   # 23h
+silencio_fim: 7       # até 7h
+
+# Não repetir o mesmo produto por X dias (a não ser que o preço caia mais 5%)
+dias_sem_repetir: 4
+
+# O que conta como "boa oferta"
+filtros:
+  desconto_minimo: 15        # % de desconto em relação ao preço "de"
+  queda_historica_minima: 8  # ou: % abaixo da média que o robô já viu
+  avaliacao_minima: 4.3      # nota mínima (quando a loja informa)
+  vendidos_minimo: 5         # vendas mínimas (quando a loja informa)
+
+# Hora do resumo diário de cupons (0 a 23). Use -1 para desligar.
+hora_resumo_cupons: 12
+
+# Lojas ligadas. Shopee só funciona depois de você ter o App ID da Shopee Afiliados.
+fontes:
+  mercadolivre: true
+  shopee: true
+  manual: true   # ofertas_manuais.yaml (Amazon, TikTok Shop, qualquer link)
+
+# ----------------------------------------------------------
+# CATEGORIAS: o que o robô procura.
+#   buscas  = termos pesquisados na loja
+#   precisa = o título TEM que ter pelo menos uma dessas palavras
+#   evitar  = se o título tiver alguma, o produto é descartado
+#   preco_max = ignora produtos acima disso (opcional)
+# ----------------------------------------------------------
+categorias:
+  - nome: Filamentos
+    emoji: "🧵"
+    buscas: ["filamento pla 1kg", "filamento petg 1kg", "filamento pla silk", "filamento abs 1kg", "filamento tpu", "filamento bambu lab"]
+    precisa: ["filamento"]
+    evitar: ["caneta 3d", "suporte para", "kit amostra", "refil caneta"]
+    preco_max: 400
+
+  - nome: Resinas
+    emoji: "🧪"
+    buscas: ["resina impressora 3d", "resina lavável água 3d"]
+    precisa: ["resina"]
+    evitar: ["epóxi", "epoxi", "artesanato", "cristal"]
+
+  - nome: Impressoras 3D
+    emoji: "🖨️"
+    buscas: ["impressora 3d bambu lab", "impressora 3d creality", "impressora 3d anycubic", "impressora 3d elegoo", "impressora 3d resina"]
+    precisa: ["impressora 3d"]
+    evitar: ["peça", "bico", "hotend", "mesa pei", "correia", "capa", "caneta"]
+    preco_max: 15000
+
+  - nome: Secadora de filamento
+    emoji: "🔥"
+    buscas: ["secadora de filamento", "dryer filamento 3d", "caixa secadora filamento"]
+    precisa: ["secador", "secadora", "dryer"]
+    evitar: ["cabelo"]
+
+  - nome: Peças e upgrades
+    emoji: "🔧"
+    buscas: ["mesa pei impressora 3d", "bico hotend impressora 3d", "placa pei texturizada"]
+    precisa: ["pei", "hotend", "bico", "nozzle"]
+    evitar: []
+
+  - nome: Cola e adesão
+    emoji: "🧴"
+    buscas: ["cola bastão impressora 3d", "cola mesa impressora 3d", "cola cianoacrilato 100g", "cola instantânea gel"]
+    precisa: ["cola", "adesivo"]
+    evitar: ["papel de parede", "cílios"]
+
+  - nome: Pintura (tintas)
+    emoji: "🎨"
+    buscas: ["tinta acrílica miniatura", "tinta citadel", "tinta acrílica kit", "primer spray miniatura", "tinta vallejo"]
+    precisa: ["tinta", "primer"]
+    evitar: ["parede", "cabelo", "automotiva", "tecido", "18 litros"]
+
+  - nome: Pincéis
+    emoji: "🖌️"
+    buscas: ["pincel miniatura kit", "pincel kolinsky", "kit pincel pintura fina"]
+    precisa: ["pincel", "pincéis"]
+    evitar: ["maquiagem", "parede", "rolo"]
+
+  - nome: Aerógrafo
+    emoji: "💨"
+    buscas: ["aerógrafo kit compressor", "aerografo dupla ação", "compressor aerógrafo"]
+    precisa: ["aerógrafo", "aerografo", "airbrush"]
+    evitar: ["unha", "maquiagem", "tatuagem"]
+
+  - nome: Canetas acrílicas
+    emoji: "🖍️"
+    buscas: ["caneta posca", "caneta marcador acrílico kit", "caneta acrílica"]
+    precisa: ["caneta", "marcador", "posca"]
+    evitar: ["3d"]
+
+  - nome: Sacos a vácuo e armazenamento
+    emoji: "🫙"
+    buscas: ["saco a vácuo filamento", "saco a vácuo com bomba", "sílica gel sachê", "caixa hermética filamento"]
+    precisa: ["vácuo", "vacuo", "sílica", "silica", "hermétic"]
+    evitar: ["alimento", "embaladora", "seladora"]
+
+  - nome: Bancada (mesa e cadeira)
+    emoji: "🪑"
+    buscas: ["mesa para impressora 3d", "cadeira gamer ergonômica", "cadeira escritório ergonômica", "bancada de trabalho"]
+    precisa: ["mesa", "cadeira", "bancada"]
+    evitar: ["infantil", "praia", "jantar", "bebê"]
+    preco_max: 2500
+
+  - nome: Ferramentas e acabamento
+    emoji: "🛠️"
+    buscas: ["kit espátula impressora 3d", "micro retífica kit", "lixa d'água kit", "alicate de corte rente", "kit estilete precisão"]
+    precisa: ["espátula", "retífica", "retifica", "lixa", "alicate", "estilete"]
+    evitar: ["unha", "cutícula"]

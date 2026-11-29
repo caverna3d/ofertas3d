@@ -1,0 +1,22 @@
+# ==========================================================
+#  CUPONS
+#  Cole aqui os cupons que você pegar (painel de afiliados do
+#  Mercado Livre, Shopee, Amazon, Instagram das lojas...).
+#  O robô:
+#   - coloca o cupom automaticamente nas ofertas que combinarem
+#   - posta um resumo "CUPONS DO DIA" uma vez por dia
+#   - ignora sozinho os cupons vencidos
+#
+#  loja:     ml, shopee, amazon, tiktok ou "todas"
+#  palavras: (opcional) só aplica em produtos com essas palavras
+#  validade: AAAA-MM-DD
+# ==========================================================
+
+cupons:
+  # Exemplo (apague ou troque pelo cupom real):
+  # - loja: ml
+  #   codigo: FILAMENTO10
+  #   descricao: 10% off em filamentos acima de R$ 100
+  #   palavras: [filamento]
+  #   validade: 2026-12-31
+  #   link: https://mercadolivre.com/sec/xxxxx

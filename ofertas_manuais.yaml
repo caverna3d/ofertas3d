@@ -1,0 +1,21 @@
+# ==========================================================
+#  OFERTAS MANUAIS — Amazon, TikTok Shop ou qualquer loja
+#  Achou uma oferta boa? Cole aqui (dá pra editar pelo GitHub
+#  no celular). Na próxima hora o robô posta sozinho, com a
+#  mesma formatação das outras, e nunca posta duas vezes.
+#
+#  Campos obrigatórios: titulo, preco, link
+#  postar_a_partir: (opcional) "AAAA-MM-DD HH:MM" para agendar
+# ==========================================================
+
+ofertas:
+  # Exemplo (apague ou troque):
+  # - loja: amazon
+  #   titulo: Filamento PLA Basic Bambu Lab 1kg
+  #   preco: 89.90
+  #   preco_antigo: 129.90
+  #   link: https://amzn.to/SEU-LINK
+  #   imagem: https://link-da-foto.jpg
+  #   frete_gratis: true
+  #   cupom: BAMBU10
+  #   categoria: Filamentos

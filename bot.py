@@ -1,0 +1,611 @@
+#!/usr/bin/env python3
+"""
+Robô de Ofertas 3D
+------------------
+Procura ofertas de itens de impressão 3D (Mercado Livre, Shopee e ofertas
+manuais de qualquer loja), escolhe as melhores, coloca seu link de afiliado
+e posta num canal do Telegram com um botão "Mandar no WhatsApp".
+
+Uso:
+  python bot.py            -> roda normal (posta no Telegram)
+  python bot.py --teste    -> só mostra na tela o que postaria, sem enviar
+"""
+
+import hashlib
+import html
+import json
+import math
+import os
+import re
+import sys
+import time
+import unicodedata
+import urllib.parse
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import requests
+import yaml
+
+PASTA = Path(__file__).resolve().parent
+FUSO = ZoneInfo("America/Araguaina")
+AGORA = datetime.now(FUSO)
+HOJE = AGORA.strftime("%Y-%m-%d")
+TESTE = "--teste" in sys.argv
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
+
+SESSAO = requests.Session()
+SESSAO.headers.update({"User-Agent": UA, "Accept-Language": "pt-BR,pt;q=0.9"})
+
+
+# ---------------------------------------------------------------- utilidades
+def log(*a):
+    print(f"[{AGORA:%H:%M}]", *a, flush=True)
+
+
+def carregar_yaml(nome, padrao):
+    p = PASTA / nome
+    if not p.exists():
+        return padrao
+    with open(p, encoding="utf-8") as f:
+        return yaml.safe_load(f) or padrao
+
+
+def sem_acento(t):
+    t = unicodedata.normalize("NFKD", t or "")
+    return "".join(c for c in t if not unicodedata.combining(c)).lower()
+
+
+def reais(v):
+    s = f"{v:,.2f}"
+    return "R$ " + s.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def num(txt):
+    """'1.299' + '90' -> 1299.90"""
+    if txt is None:
+        return None
+    txt = re.sub(r"[^\d,\.]", "", str(txt))
+    if not txt:
+        return None
+    if "," in txt:
+        txt = txt.replace(".", "").replace(",", ".")
+    else:
+        txt = txt.replace(".", "")
+    try:
+        return float(txt)
+    except ValueError:
+        return None
+
+
+def nota_num(txt):
+    """'4.9' ou '4,9' -> 4.9 (nota de 0 a 5)"""
+    m = re.search(r"\d+(?:[\.,]\d+)?", str(txt or ""))
+    if not m:
+        return None
+    v = float(m.group(0).replace(",", "."))
+    return v if 0 < v <= 5 else None
+
+
+# ---------------------------------------------------------------- estado
+def carregar_estado():
+    p = PASTA / "estado.json"
+    if p.exists():
+        with open(p, encoding="utf-8") as f:
+            e = json.load(f)
+    else:
+        e = {}
+    e.setdefault("precos", {})
+    e.setdefault("postados", {})
+    e.setdefault("manuais_postados", [])
+    e.setdefault("ultimo_resumo_cupons", "")
+    return e
+
+
+def salvar_estado(e):
+    limite = (AGORA - timedelta(days=60)).strftime("%Y-%m-%d")
+    for k in list(e["precos"]):
+        e["precos"][k] = [x for x in e["precos"][k] if x[0] >= limite][-60:]
+        if not e["precos"][k]:
+            del e["precos"][k]
+    for k in list(e["postados"]):
+        if e["postados"][k]["data"] < limite:
+            del e["postados"][k]
+    with open(PASTA / "estado.json", "w", encoding="utf-8") as f:
+        json.dump(e, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+
+# ---------------------------------------------------------------- oferta
+def oferta(loja, id_, titulo, preco, link, preco_antigo=None, imagem=None,
+           frete_gratis=False, nota=None, vendidos=None, oficial=False,
+           categoria=None, cupom=None):
+    return {
+        "loja": loja, "id": f"{loja}:{id_}", "titulo": (titulo or "").strip(),
+        "preco": preco, "preco_antigo": preco_antigo, "link": link,
+        "imagem": imagem, "frete_gratis": frete_gratis, "nota": nota,
+        "vendidos": vendidos, "oficial": oficial, "categoria": categoria,
+        "cupom": cupom,
+    }
+
+
+# ---------------------------------------------------------------- Mercado Livre
+def ml_link_afiliado(url):
+    """Coloca seu código de afiliado (matt_word / matt_tool) no link."""
+    word = os.getenv("ML_MATT_WORD", "").strip()
+    tool = os.getenv("ML_MATT_TOOL", "").strip()
+    url = url.split("#")[0]
+    base, _, q = url.partition("?")
+    if not word:
+        return base
+    params = {"matt_word": word}
+    if tool:
+        params["matt_tool"] = tool
+    return base + "?" + urllib.parse.urlencode(params)
+
+
+def ml_token():
+    cid, sec = os.getenv("ML_CLIENT_ID"), os.getenv("ML_CLIENT_SECRET")
+    if not (cid and sec):
+        return None
+    try:
+        r = SESSAO.post("https://api.mercadolibre.com/oauth/token", data={
+            "grant_type": "client_credentials", "client_id": cid,
+            "client_secret": sec}, timeout=20)
+        if r.ok:
+            return r.json().get("access_token")
+        log("ML: token recusado", r.status_code, r.text[:150])
+    except requests.RequestException as ex:
+        log("ML: erro ao pegar token", ex)
+    return None
+
+
+def ml_busca_api(termo, token):
+    r = SESSAO.get("https://api.mercadolibre.com/sites/MLB/search",
+                   params={"q": termo, "limit": 50, "condition": "new"},
+                   headers={"Authorization": f"Bearer {token}"}, timeout=25)
+    if not r.ok:
+        raise RuntimeError(f"API {r.status_code}")
+    saida = []
+    for it in r.json().get("results", []):
+        img = (it.get("thumbnail") or "").replace("http://", "https://")
+        img = re.sub(r"-[A-Z]\.(jpg|webp)$", r"-O.\1", img)
+        saida.append(oferta(
+            "ml", it["id"], it.get("title"), it.get("price"),
+            ml_link_afiliado(it.get("permalink", "")),
+            preco_antigo=it.get("original_price"), imagem=img,
+            frete_gratis=(it.get("shipping") or {}).get("free_shipping", False),
+            vendidos=it.get("sold_quantity"),
+            oficial=bool(it.get("official_store_id"))))
+    return saida
+
+
+def ml_busca_site(termo):
+    """Lê a página pública de resultados (usada quando não há chave da API)."""
+    from bs4 import BeautifulSoup
+    slug = re.sub(r"[^a-z0-9]+", "-", sem_acento(termo)).strip("-")
+    r = SESSAO.get(f"https://lista.mercadolivre.com.br/{slug}_ITEM*CONDITION_2230284_NoIndex_True",
+                   timeout=25)
+    if not r.ok:
+        r = SESSAO.get(f"https://lista.mercadolivre.com.br/{slug}", timeout=25)
+    r.raise_for_status()
+    sopa = BeautifulSoup(r.text, "html.parser")
+    cards = sopa.select("div.poly-card") or sopa.select("li.ui-search-layout__item")
+    saida = []
+    for c in cards:
+        a = c.select_one("a.poly-component__title, h3 a, a.ui-search-link")
+        if not a or not a.get("href"):
+            continue
+        href = a["href"]
+        if "click1.mercadolivre" in href or "/publicidade" in href:
+            continue  # anúncio patrocinado
+        m = re.search(r"(MLB-?\d{6,})", href)
+        if not m:
+            continue
+        iid = m.group(1).replace("-", "")
+
+        def preco_de(sel):
+            el = c.select_one(sel)
+            if not el:
+                return None
+            fr = el.select_one(".andes-money-amount__fraction")
+            ct = el.select_one(".andes-money-amount__cents")
+            if not fr:
+                return None
+            v = num(fr.get_text())
+            if v is not None and ct:
+                v += (num(ct.get_text()) or 0) / 100
+            return v
+
+        preco = preco_de(".poly-price__current") or preco_de(".andes-money-amount:not(.andes-money-amount--previous)")
+        antigo = preco_de("s.andes-money-amount--previous, .andes-money-amount--previous")
+        if not preco:
+            continue
+        img_el = c.select_one("img")
+        img = None
+        if img_el:
+            img = img_el.get("data-src") or img_el.get("src")
+            if img and img.startswith("data:"):
+                img = None
+        nota_el = c.select_one(".poly-reviews__rating, .ui-search-reviews__rating-number")
+        texto = c.get_text(" ", strip=True).lower()
+        vend = None
+        mv = re.search(r"\+?(\d+(?:[\.,]\d+)?)\s*(mil)?\s*vendid", texto)
+        if mv:
+            vend = (num(mv.group(1)) or 0) * (1000 if mv.group(2) else 1)
+        saida.append(oferta(
+            "ml", iid, a.get_text(" ", strip=True), preco,
+            ml_link_afiliado(href), preco_antigo=antigo, imagem=img,
+            frete_gratis=("frete grátis" in texto or "chegará grátis" in texto),
+            nota=nota_num(nota_el.get_text()) if nota_el else None,
+            vendidos=vend, oficial=("loja oficial" in texto)))
+    return saida
+
+
+def fonte_mercadolivre(cats):
+    token = ml_token()
+    log("ML: usando", "API oficial" if token else "página pública")
+    tudo = []
+    for cat in cats:
+        for termo in cat["buscas"]:
+            try:
+                itens = ml_busca_api(termo, token) if token else ml_busca_site(termo)
+            except Exception as ex:
+                log(f"ML: falhou '{termo}':", ex)
+                if token:
+                    try:
+                        itens = ml_busca_site(termo)
+                    except Exception:
+                        itens = []
+                else:
+                    itens = []
+            for o in itens:
+                o["categoria"] = cat["nome"]
+            tudo += itens
+            time.sleep(1.5)
+    return tudo
+
+
+# ---------------------------------------------------------------- Shopee (API oficial de afiliados)
+def fonte_shopee(cats):
+    app_id, secret = os.getenv("SHOPEE_APP_ID"), os.getenv("SHOPEE_SECRET")
+    if not (app_id and secret):
+        log("Shopee: sem App ID/Secret ainda — pulando")
+        return []
+    url = "https://open-api.affiliate.shopee.com.br/graphql"
+    query = """query($k:String,$p:Int){productOfferV2(keyword:$k,sortType:2,page:$p,limit:30){
+      nodes{itemId productName priceMin priceMax priceDiscountRate imageUrl offerLink
+            sales ratingStar shopName shopType}}}"""
+    tudo = []
+    for cat in cats:
+        for termo in cat["buscas"]:
+            corpo = json.dumps({"query": query, "variables": {"k": termo, "p": 1}},
+                               separators=(",", ":"))
+            ts = str(int(time.time()))
+            assinatura = hashlib.sha256((app_id + ts + corpo + secret).encode()).hexdigest()
+            try:
+                r = SESSAO.post(url, data=corpo, timeout=25, headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"SHA256 Credential={app_id}, Timestamp={ts}, Signature={assinatura}"})
+                dados = r.json()
+                if dados.get("errors"):
+                    log("Shopee: erro", dados["errors"][0].get("message"))
+                    continue
+                nodes = dados["data"]["productOfferV2"]["nodes"]
+            except Exception as ex:
+                log(f"Shopee: falhou '{termo}':", ex)
+                continue
+            for n in nodes:
+                preco = num(n.get("priceMin"))
+                taxa = n.get("priceDiscountRate") or 0
+                antigo = round(preco / (1 - taxa / 100), 2) if preco and 0 < taxa < 95 else None
+                tudo.append(oferta(
+                    "shopee", n["itemId"], n.get("productName"), preco, n.get("offerLink"),
+                    preco_antigo=antigo, imagem=n.get("imageUrl"),
+                    nota=nota_num(n.get("ratingStar")), vendidos=n.get("sales"),
+                    oficial=1 in (n.get("shopType") or []),  # 1 = Shopee Mall
+                    categoria=cat["nome"]))
+            time.sleep(1)
+    return tudo
+
+
+# ---------------------------------------------------------------- ofertas manuais (Amazon, TikTok Shop, qualquer link)
+def fonte_manual(estado):
+    lista = carregar_yaml("ofertas_manuais.yaml", {}).get("ofertas") or []
+    saida = []
+    for i, m in enumerate(lista):
+        if not m or not m.get("link") or not m.get("preco"):
+            continue
+        chave = hashlib.md5(f"{m['link']}|{m['preco']}".encode()).hexdigest()[:12]
+        if chave in estado["manuais_postados"]:
+            continue
+        if m.get("postar_a_partir") and str(m["postar_a_partir"]) > AGORA.strftime("%Y-%m-%d %H:%M"):
+            continue
+        o = oferta(m.get("loja", "loja"), chave, m.get("titulo", "Oferta"),
+                   float(m["preco"]), m["link"],
+                   preco_antigo=float(m["preco_antigo"]) if m.get("preco_antigo") else None,
+                   imagem=m.get("imagem"), frete_gratis=bool(m.get("frete_gratis")),
+                   cupom=m.get("cupom"), categoria=m.get("categoria"))
+        o["manual"] = True
+        o["chave_manual"] = chave
+        saida.append(o)
+    return saida
+
+
+# ---------------------------------------------------------------- filtro e pontuação
+def combina_categoria(o, cat):
+    t = sem_acento(o["titulo"])
+    if cat.get("precisa") and not any(sem_acento(p) in t for p in cat["precisa"]):
+        return False
+    if any(sem_acento(p) in t for p in cat.get("evitar", [])):
+        return False
+    if cat.get("preco_max") and o["preco"] and o["preco"] > cat["preco_max"]:
+        return False
+    return True
+
+
+def avaliar(o, estado, filtros):
+    """Devolve (pontos, motivo) ou (None, motivo) se não for boa oferta."""
+    preco = o["preco"]
+    if not preco or preco <= 0:
+        return None, "sem preço"
+    hist = [p for _, p in estado["precos"].get(o["id"], [])]
+    desconto = 0.0
+    if o["preco_antigo"] and o["preco_antigo"] > preco:
+        desconto = (1 - preco / o["preco_antigo"]) * 100
+    queda = 0.0
+    if len(hist) >= 3:
+        media = sum(hist) / len(hist)
+        queda = (1 - preco / media) * 100
+        if preco <= min(hist):
+            queda += 3  # menor preço já visto
+    o["desconto"] = round(desconto)
+    o["queda"] = round(queda)
+    o["menor_preco"] = bool(hist) and len(hist) >= 3 and preco <= min(hist)
+
+    if desconto > 80:
+        return None, "desconto suspeito"
+    if o["nota"] is not None and o["nota"] < filtros["avaliacao_minima"]:
+        return None, "nota baixa"
+    if o["vendidos"] is not None and o["vendidos"] < filtros["vendidos_minimo"]:
+        return None, "poucas vendas"
+    if not o.get("manual") and desconto < filtros["desconto_minimo"] and queda < filtros["queda_historica_minima"]:
+        return None, "desconto pequeno"
+
+    pontos = max(desconto, queda * 1.3)
+    pontos += 5 if o["frete_gratis"] else 0
+    pontos += 4 if o["oficial"] else 0
+    pontos += min(6, math.log10((o["vendidos"] or 0) + 1) * 2)
+    pontos += 3 if o["menor_preco"] else 0
+    pontos += 50 if o.get("manual") else 0  # manuais têm prioridade
+    return pontos, "ok"
+
+
+def ja_postado(o, estado, dias):
+    p = estado["postados"].get(o["id"])
+    if not p:
+        return False
+    limite = (AGORA - timedelta(days=dias)).strftime("%Y-%m-%d")
+    if p["data"] < limite:
+        return False
+    return o["preco"] > p["preco"] * 0.95  # só repete se caiu mais 5%
+
+
+# ---------------------------------------------------------------- cupons
+def cupons_validos():
+    lista = carregar_yaml("cupons.yaml", {}).get("cupons") or []
+    ok = []
+    for c in lista:
+        if not c or not c.get("codigo"):
+            continue
+        if c.get("validade") and str(c["validade"]) < HOJE:
+            continue
+        ok.append(c)
+    return ok
+
+
+def cupom_para(o, cupons):
+    if o.get("cupom"):
+        return {"codigo": o["cupom"], "descricao": ""}
+    t = sem_acento(o["titulo"])
+    for c in cupons:
+        if c.get("loja") and sem_acento(c["loja"]) not in ("todas", o["loja"], sem_acento(NOMES_LOJA.get(o["loja"], ""))):
+            continue
+        palavras = c.get("palavras") or []
+        if not palavras or any(sem_acento(p) in t for p in palavras):
+            return c
+    return None
+
+
+# ---------------------------------------------------------------- mensagens
+NOMES_LOJA = {"ml": "Mercado Livre", "shopee": "Shopee", "amazon": "Amazon",
+              "tiktok": "TikTok Shop", "aliexpress": "AliExpress"}
+
+
+def textos(o, cfg, cupom):
+    cat = next((c for c in cfg["categorias"] if c["nome"] == o.get("categoria")), {})
+    emoji = cat.get("emoji", "🔥")
+    loja = NOMES_LOJA.get(o["loja"], str(o["loja"]).title())
+    titulo = o["titulo"][:110]
+
+    tg = [f"{emoji} <b>{html.escape(titulo)}</b>", ""]
+    wa = [f"{emoji} *{titulo}*", ""]
+    if o["preco_antigo"] and o["preco_antigo"] > o["preco"]:
+        tg.append(f"De <s>{reais(o['preco_antigo'])}</s>")
+        wa.append(f"De ~{reais(o['preco_antigo'])}~")
+    linha = f"💰 Por <b>{reais(o['preco'])}</b>"
+    linha_wa = f"💰 Por *{reais(o['preco'])}*"
+    if o.get("desconto", 0) >= 5:
+        linha += f"  (-{o['desconto']}%)"
+        linha_wa += f"  (-{o['desconto']}%)"
+    tg.append(linha)
+    wa.append(linha_wa)
+    extras = []
+    if o.get("menor_preco"):
+        extras.append("📉 Menor preço que já vimos")
+    if o["frete_gratis"]:
+        extras.append("🚚 Frete grátis")
+    if o["nota"]:
+        extras.append(f"⭐ {o['nota']:.1f}")
+    if extras:
+        tg.append(" | ".join(extras))
+        wa.append(" | ".join(extras))
+    if cupom:
+        desc = f" — {cupom['descricao']}" if cupom.get("descricao") else ""
+        tg.append(f"🎟️ Cupom: <code>{html.escape(cupom['codigo'])}</code>{html.escape(desc)}")
+        wa.append(f"🎟️ Cupom: *{cupom['codigo']}*{desc}")
+    tg += ["", f"🛒 {loja}", f"👉 {o['link']}", "", "<i>#publi Preço pode mudar a qualquer momento.</i>"]
+    wa += ["", f"🛒 {loja}", f"👉 {o['link']}", "", "_#publi Preço pode mudar a qualquer momento._"]
+    return "\n".join(tg), "\n".join(wa)
+
+
+def enviar_telegram(texto, imagem, botoes):
+    token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if not (token and chat):
+        raise RuntimeError("Falta TELEGRAM_TOKEN ou TELEGRAM_CHAT_ID")
+    base = f"https://api.telegram.org/bot{token}"
+    markup = json.dumps({"inline_keyboard": botoes}) if botoes else None
+    if imagem and len(texto) <= 1024:
+        r = SESSAO.post(f"{base}/sendPhoto", data={
+            "chat_id": chat, "photo": imagem, "caption": texto,
+            "parse_mode": "HTML", "reply_markup": markup}, timeout=30)
+        if r.ok:
+            return
+        log("Telegram: foto falhou, mandando só texto:", r.text[:150])
+    r = SESSAO.post(f"{base}/sendMessage", data={
+        "chat_id": chat, "text": texto, "parse_mode": "HTML",
+        "disable_web_page_preview": "false", "reply_markup": markup}, timeout=30)
+    if not r.ok:
+        raise RuntimeError(f"Telegram recusou: {r.text[:200]}")
+
+
+def botao_whatsapp(texto_wa):
+    return "https://wa.me/?text=" + urllib.parse.quote(texto_wa)
+
+
+def publicar(o, cfg, cupom):
+    tg, wa = textos(o, cfg, cupom)
+    botoes = [[{"text": "🛒 Ver oferta", "url": o["link"]}],
+              [{"text": "📲 Mandar no WhatsApp", "url": botao_whatsapp(wa)}]]
+    if TESTE:
+        print("\n" + "=" * 60 + "\n" + wa + "\n" + "=" * 60)
+        return
+    enviar_telegram(tg, o.get("imagem"), botoes)
+
+
+def resumo_cupons(cfg, cupons, estado):
+    h = cfg.get("hora_resumo_cupons", -1)
+    if h < 0 or AGORA.hour < h or estado["ultimo_resumo_cupons"] == HOJE or not cupons:
+        return
+    tg = [f"🎟️ <b>CUPONS DO DIA — {AGORA:%d/%m}</b>", ""]
+    wa = [f"🎟️ *CUPONS DO DIA — {AGORA:%d/%m}*", ""]
+    for c in cupons[:12]:
+        loja = NOMES_LOJA.get(c.get("loja", ""), c.get("loja", "")).title() if c.get("loja") else ""
+        val = f" (até {datetime.strptime(str(c['validade']), '%Y-%m-%d'):%d/%m})" if c.get("validade") else ""
+        link = f"\n   {c['link']}" if c.get("link") else ""
+        tg.append(f"• {html.escape(loja)}: <code>{html.escape(c['codigo'])}</code> — {html.escape(c.get('descricao',''))}{val}{link}")
+        wa.append(f"• {loja}: *{c['codigo']}* — {c.get('descricao','')}{val}{link}")
+    tg.append("\n<i>Confira as regras de cada cupom na loja.</i>")
+    wa.append("\n_Confira as regras de cada cupom na loja._")
+    if TESTE:
+        print("\n" + "=" * 60 + "\n" + "\n".join(wa) + "\n" + "=" * 60)
+    else:
+        enviar_telegram("\n".join(tg), None,
+                        [[{"text": "📲 Mandar no WhatsApp", "url": botao_whatsapp("\n".join(wa))}]])
+    estado["ultimo_resumo_cupons"] = HOJE
+
+
+# ---------------------------------------------------------------- principal
+def em_silencio(cfg):
+    i, f = cfg.get("silencio_inicio", 23), cfg.get("silencio_fim", 7)
+    h = AGORA.hour
+    return (h >= i or h < f) if i > f else (i <= h < f)
+
+
+def main():
+    cfg = carregar_yaml("config.yaml", {})
+    estado = carregar_estado()
+    if em_silencio(cfg) and not TESTE:
+        log("Horário de silêncio — não posto nada agora.")
+        return
+
+    fontes = cfg.get("fontes", {})
+    cats = cfg["categorias"]
+    candidatas = []
+    if fontes.get("mercadolivre"):
+        candidatas += fonte_mercadolivre(cats)
+    if fontes.get("shopee"):
+        candidatas += fonte_shopee(cats)
+    log(f"{len(candidatas)} produtos encontrados nas lojas")
+
+    # registra preço de hoje (1 por dia) para montar o histórico
+    for o in candidatas:
+        h = estado["precos"].setdefault(o["id"], [])
+        if h and h[-1][0] == HOJE:
+            h[-1][1] = min(h[-1][1], o["preco"]) if o["preco"] else h[-1][1]
+        elif o["preco"]:
+            h.append([HOJE, o["preco"]])
+
+    if fontes.get("manual"):
+        candidatas = fonte_manual(estado) + candidatas
+
+    # sem repetição: mesmo id em várias buscas -> fica o primeiro
+    vistos, unicas = set(), []
+    for o in candidatas:
+        if o["id"] not in vistos:
+            vistos.add(o["id"])
+            unicas.append(o)
+
+    boas = []
+    motivos = {}
+    for o in unicas:
+        cat = next((c for c in cats if c["nome"] == o.get("categoria")), None)
+        if cat and not o.get("manual") and not combina_categoria(o, cat):
+            motivos["fora da categoria"] = motivos.get("fora da categoria", 0) + 1
+            continue
+        if ja_postado(o, estado, cfg.get("dias_sem_repetir", 4)):
+            motivos["já postado"] = motivos.get("já postado", 0) + 1
+            continue
+        pts, motivo = avaliar(o, estado, cfg["filtros"])
+        if pts is None:
+            motivos[motivo] = motivos.get(motivo, 0) + 1
+            continue
+        boas.append((pts, o))
+    log("Descartes:", motivos)
+
+    boas.sort(key=lambda x: -x[0])
+    # variedade: no máximo 1 por categoria por rodada
+    escolhidas, cats_usadas = [], set()
+    for pts, o in boas:
+        if o.get("categoria") in cats_usadas and not o.get("manual"):
+            continue
+        escolhidas.append(o)
+        cats_usadas.add(o.get("categoria"))
+        if len(escolhidas) >= cfg.get("max_por_execucao", 3):
+            break
+    log(f"{len(boas)} boas ofertas, postando {len(escolhidas)}")
+
+    cupons = cupons_validos()
+    for o in escolhidas:
+        try:
+            publicar(o, cfg, cupom_para(o, cupons))
+            estado["postados"][o["id"]] = {"data": HOJE, "preco": o["preco"]}
+            if o.get("manual"):
+                estado["manuais_postados"].append(o["chave_manual"])
+            log("Postado:", o["titulo"][:60], reais(o["preco"]))
+            time.sleep(4)
+        except Exception as ex:
+            log("Erro ao postar:", ex)
+
+    try:
+        resumo_cupons(cfg, cupons, estado)
+    except Exception as ex:
+        log("Erro no resumo de cupons:", ex)
+
+    if not TESTE:
+        salvar_estado(estado)
+
+
+if __name__ == "__main__":
+    main()
