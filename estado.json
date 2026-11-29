@@ -2,7 +2,12 @@
  "manuais_postados": [
   "e4aada2cedfa",
   "266cc8d1391f",
-  "36346035384c"
+  "36346035384c",
+  "9acaca393e07",
+  "adf63e300bc8",
+  "5f77421b809d",
+  "ceef5bea7ed0",
+  "a21cad0069d5"
  ],
  "postados": {
   "ml:266cc8d1391f": {
@@ -12,6 +17,26 @@
   "ml:36346035384c": {
    "data": "2026-11-29",
    "preco": 76.6
+  },
+  "ml:5f77421b809d": {
+   "data": "2026-11-29",
+   "preco": 58.75
+  },
+  "ml:9acaca393e07": {
+   "data": "2026-11-29",
+   "preco": 1489.0
+  },
+  "ml:a21cad0069d5": {
+   "data": "2026-11-29",
+   "preco": 239.79
+  },
+  "ml:adf63e300bc8": {
+   "data": "2026-11-29",
+   "preco": 46.97
+  },
+  "ml:ceef5bea7ed0": {
+   "data": "2026-11-29",
+   "preco": 76.53
   },
   "ml:e4aada2cedfa": {
    "data": "2026-11-29",
