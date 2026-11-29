@@ -1,0 +1,59 @@
+name: Robô de Ofertas 3D
+
+on:
+  schedule:
+    # toda hora das 7h às 22h (horário de Tocantins = UTC-3)
+    - cron: "7 10-23,0-1 * * *"
+  workflow_dispatch:       # botão "Run workflow" para rodar na hora
+    inputs:
+      teste:
+        description: "Modo teste (só mostra, não posta)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ofertas
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Buscar e postar ofertas
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ML_MATT_WORD: ${{ secrets.ML_MATT_WORD }}
+          ML_MATT_TOOL: ${{ secrets.ML_MATT_TOOL }}
+          ML_CLIENT_ID: ${{ secrets.ML_CLIENT_ID }}
+          ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+        run: |
+          if [ "${{ inputs.teste }}" = "true" ]; then
+            python bot.py --teste
+          else
+            python bot.py
+          fi
+
+      - name: Salvar histórico de preços
+        if: ${{ inputs.teste != true }}
+        run: |
+          git config user.name "robo-ofertas"
+          git config user.email "robo@users.noreply.github.com"
+          git add estado.json || true
+          git diff --cached --quiet || git commit -m "histórico $(date -u +%F_%H%M)"
+          git push || true
