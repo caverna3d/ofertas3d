@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caverna 3D Ofertas — ofertas de impressão 3D todo dia</title>
+<meta name="description" content="Grupo grátis com as melhores ofertas de filamento, resina, impressoras 3D, pintura e cupons. Entre pelo WhatsApp ou Telegram.">
+<meta property="og:title" content="Caverna 3D Ofertas — grupo grátis">
+<meta property="og:description" content="Ofertas de impressão 3D garimpadas todo dia: filamento, resina, impressoras, pintura e cupons.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1115;color:#fff;min-height:100vh;display:flex;justify-content:center}
+.w{width:100%;max-width:480px;padding:36px 22px 40px;position:relative}
+.glow{position:fixed;width:520px;height:520px;border-radius:50%;background:#ff6a00;filter:blur(140px);opacity:.35;bottom:-260px;left:50%;transform:translateX(-50%);z-index:-1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:18px}
+.logo{width:44px;height:44px;border-radius:12px;background:#ff6a00;color:#0f1115;font-weight:800;display:grid;place-items:center;font-size:20px}
+.tag{display:inline-block;margin-top:34px;background:#ffe600;color:#0f1115;font-weight:800;padding:6px 14px;border-radius:999px;font-size:13px}
+h1{font-size:40px;line-height:1.05;margin-top:16px;letter-spacing:-1px}
+h1 span{color:#ff6a00}
+p.sub{color:#c9ced6;margin-top:14px;font-size:17px;line-height:1.5}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px;border-radius:16px;font-weight:800;font-size:18px;text-decoration:none;margin-top:14px}
+.wa{background:#25d366;color:#08240f}
+.tg{background:#2aabee;color:#05202e}
+.btns{margin-top:28px}
+ul{list-style:none;margin-top:30px;display:grid;gap:10px}
+li{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:14px 16px;font-size:15px}
+li b{color:#ffe600}
+.foot{color:#7d8592;font-size:12px;margin-top:30px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<main class="w">
+  <div class="brand"><div class="logo">3D</div>Caverna 3D Ofertas</div>
+  <span class="tag">GRUPO GRÁTIS 🔥</span>
+  <h1>Pare de pagar caro em <span>filamento.</span></h1>
+  <p class="sub">Ofertas de impressão 3D garimpadas todo dia, com cupons e os mais vendidos — direto no seu celular.</p>
+  <div class="btns">
+    <a class="btn wa" id="wa" href="#" onclick="track('whatsapp')">💬 Entrar no grupo do WhatsApp</a>
+    <a class="btn tg" href="https://t.me/caverna3dofertas" onclick="track('telegram')">✈️ Entrar no canal do Telegram</a>
+  </div>
+  <ul>
+    <li>🧵 Filamentos <b>PLA, PETG, Silk, TPU</b></li>
+    <li>🖨️ Impressoras <b>Bambu Lab, Creality, Anycubic</b></li>
+    <li>🎨 Tintas, pincéis, <b>aerógrafo</b> e canetas</li>
+    <li>🎟️ <b>Cupons</b> e campeões de venda</li>
+  </ul>
+  <p class="foot">Os links das ofertas são links de afiliado: você não paga nada a mais e ajuda o grupo a continuar grátis. Preços e estoque podem mudar a qualquer momento.</p>
+</main>
+<script>
+var WHATSAPP = ""; // link de convite do grupo
+var wa = document.getElementById("wa");
+if (WHATSAPP) { wa.href = WHATSAPP; } else { wa.style.display = "none"; }
+function track(n){ try{ if(window.fbq) fbq('trackCustom','EntrarGrupo',{canal:n}); }catch(e){} }
+</script>
+</body>
+</html>
