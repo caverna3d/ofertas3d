@@ -509,6 +509,23 @@ def publicar_pacote(itens):
                         None, botoes)
 
 
+def enfileirar_wa(texto, imagem=None):
+    """Guarda a mensagem em fila_whatsapp.json; a ponte no computador lê
+    esse arquivo e manda sozinha no grupo do WhatsApp."""
+    if TESTE:
+        return
+    p = PASTA / "fila_whatsapp.json"
+    try:
+        with open(p, encoding="utf-8") as f:
+            fila = json.load(f)
+    except Exception:
+        fila = []
+    fila.append({"id": f"{int(time.time() * 1000)}-{len(fila)}",
+                 "texto": texto, "imagem": imagem or None})
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(fila[-40:], f, ensure_ascii=False, indent=1)
+
+
 def publicar(o, cfg, cupom):
     tg, wa = textos(o, cfg, cupom)
     botoes = [[{"text": "🛒 Ver oferta", "url": o["link"]}],
@@ -517,6 +534,7 @@ def publicar(o, cfg, cupom):
         print("\n" + "=" * 60 + "\n" + wa + "\n" + "=" * 60)
         return
     enviar_telegram(tg, o.get("imagem"), botoes)
+    enfileirar_wa(wa, o.get("imagem"))
 
 
 def resumo_cupons(cfg, cupons, estado):
@@ -538,6 +556,7 @@ def resumo_cupons(cfg, cupons, estado):
     else:
         enviar_telegram("\n".join(tg), None,
                         [[{"text": "📲 Mandar no WhatsApp", "url": botao_whatsapp("\n".join(wa))}]])
+        enfileirar_wa("\n".join(wa))
     estado["ultimo_resumo_cupons"] = HOJE
 
 
