@@ -573,7 +573,15 @@ def enfileirar_wa(texto, imagem=None):
         json.dump(fila[-40:], f, ensure_ascii=False, indent=1)
 
 
-def publicar(o, cfg, cupom):
+def destaque_wa(o, cupom, wa_cfg):
+    """Só as melhores vão para o WhatsApp: com cupom, campeã de vendas,
+    menor preço do histórico ou desconto alto. O Telegram recebe todas."""
+    return (bool(cupom) or str(o.get("titulo", "")).startswith("🏆")
+            or bool(o.get("menor_preco"))
+            or (o.get("desconto") or 0) >= wa_cfg.get("desconto_minimo", 40))
+
+
+def publicar(o, cfg, cupom, mandar_wa=True):
     tg, wa = textos(o, cfg, cupom)
     botoes = [[{"text": "🛒 Ver oferta", "url": o["link"]}],
               [{"text": "📲 Mandar no WhatsApp", "url": botao_whatsapp(wa)}]]
@@ -581,7 +589,8 @@ def publicar(o, cfg, cupom):
         print("\n" + "=" * 60 + "\n" + wa + "\n" + "=" * 60)
         return
     enviar_telegram(tg, o.get("imagem"), botoes)
-    enfileirar_wa(wa, o.get("imagem"))
+    if mandar_wa:
+        enfileirar_wa(wa, o.get("imagem"))
 
 
 def resumo_cupons(cfg, cupons, estado):
@@ -680,10 +689,21 @@ def main():
     mensagens_admin(cfg, estado, "antes")
     cupons = cupons_validos()
     pacote = []
+    wa_cfg = cfg.get("whatsapp") or {}
+    wa_dia = estado.setdefault("wa_dia", {"data": HOJE, "n": 0})
+    if wa_dia.get("data") != HOJE:
+        wa_dia.update({"data": HOJE, "n": 0})
+    wa_vagas = max(0, min(wa_cfg.get("max_por_execucao", 1),
+                          wa_cfg.get("max_por_dia", 20) - wa_dia["n"]))
     for o in escolhidas:
         try:
             cp = cupom_para(o, cupons)
-            publicar(o, cfg, cp)
+            mandar_wa = wa_vagas > 0 and destaque_wa(o, cp, wa_cfg)
+            publicar(o, cfg, cp, mandar_wa)
+            if mandar_wa and not TESTE:
+                wa_vagas -= 1
+                wa_dia["n"] += 1
+                log("Também vai para o WhatsApp:", o["titulo"][:60])
             pacote.append(resumo_wa(o, cfg, cp))
             estado["postados"][o["id"]] = {"data": HOJE, "preco": o["preco"]}
             if o.get("manual"):

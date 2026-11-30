@@ -161,3 +161,11 @@ categorias:
     buscas: ["kit espátula impressora 3d", "micro retífica kit", "lixa d'água kit", "alicate de corte rente", "kit estilete precisão"]
     precisa: ["espátula", "retífica", "retifica", "lixa", "alicate", "estilete"]
     evitar: ["unha", "cutícula"]
+
+# Grupo do WhatsApp: só as melhores ofertas vão para lá (o Telegram recebe todas).
+# Entra no WhatsApp a oferta com cupom, campeã de vendas (🏆), menor preço do
+# histórico ou desconto a partir de "desconto_minimo".
+whatsapp:
+  max_por_dia: 20
+  max_por_execucao: 1
+  desconto_minimo: 40
