@@ -2,8 +2,8 @@ name: Robô de Ofertas 3D
 
 on:
   schedule:
-    # toda hora das 7h às 22h (horário de Tocantins = UTC-3)
-    - cron: "7 10-23,0-1 * * *"
+    # a cada 30 min das 7h às 22h30 (horário de Tocantins = UTC-3)
+    - cron: "7,37 10-23,0-1 * * *"
   workflow_dispatch:       # botão "Run workflow" para rodar na hora
     inputs:
       teste:
