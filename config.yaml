@@ -6,6 +6,9 @@
 nome_grupo: "Ofertas 3D 🔥"
 
 # Link que vai no rodapé de cada oferta (página com os botões do grupo)
+# ID de afiliado da Shopee (vai em cada link do Feed de produto)
+shopee_affiliate_id: "18337641327"
+
 link_grupo: "https://caverna3d.github.io/ofertas3d/"
 
 # Mensagens do admin (bastidores), uma por dia em cada horário.

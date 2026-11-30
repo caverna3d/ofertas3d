@@ -287,6 +287,103 @@ def fonte_shopee(cats):
     return tudo
 
 
+# ---------------------------------------------------------------- Shopee: Feed de produto (sem Open API)
+SHOPEE_TEMA = re.compile(
+    r"filamento.*(3d|pla|petg|abs|tpu|asa|1[.,]75|silk)|(pla|petg|abs|tpu)\b.*filamento"
+    r"|impressora 3d|impressao 3d|3d printer|bambu ?lab|creality|anycubic|elegoo|flashforge|kingroon|sunlu|esun|voolt3d"
+    r"|resina.*(3d|uv|lavavel|impressora|405)|hotend|nozzle|bico.*impressora 3d|(placa|mesa|chapa) pei"
+    r"|aerografo|airbrush|posca|tinta.*(miniatura|modelismo|citadel|vallejo|plastimodel)"
+    r"|pincel.*(miniatura|detalhe|kolinsky|modelismo)|pinceis.*(miniatura|detalhe|kolinsky|modelismo)"
+    r"|secador.*filamento|dry ?box|micro ?retifica|alicate.*corte rente|lixa.*(modelismo|miniatura)")
+
+
+SHOPEE_FORA = re.compile(
+    r"nail|unha|maquiagem|cilios|sobrancelha|tatuagem|bolo|confeit|lampada|automotiv|farol|pingo"
+    r"|porta frios|guardanapo|perfil estrutural|caneta 3d|infantil")
+
+
+def _preco_feed(v):
+    try:
+        return float(str(v).strip()) if str(v).strip() else None
+    except ValueError:
+        return None
+
+
+def shopee_link_afiliado(link, aff):
+    if not link or not aff or "affiliate_id=" in link:
+        return link
+    return f"{link}{'&' if '?' in link else '?'}affiliate_id={aff}&sub_id=caverna3d"
+
+
+def ler_feed_shopee(url, cats, aff):
+    import csv, gzip, io, tempfile, zipfile
+    csv.field_size_limit(10 ** 9)
+    r = SESSAO.get(url, stream=True, timeout=180)
+    r.raise_for_status()
+    tmp = tempfile.TemporaryFile()
+    for parte in r.iter_content(1 << 20):
+        tmp.write(parte)
+    tmp.seek(0)
+    inicio = tmp.read(4)
+    tmp.seek(0)
+    if inicio[:2] == b"\x1f\x8b":
+        bruto = gzip.GzipFile(fileobj=tmp)
+    elif inicio[:2] == b"PK":
+        z = zipfile.ZipFile(tmp)
+        bruto = z.open(next(n for n in z.namelist() if n.lower().endswith(".csv")))
+    else:
+        bruto = tmp
+    texto = io.TextIOWrapper(bruto, encoding="utf-8-sig", newline="")
+    saida, lidos = [], 0
+    for row in csv.DictReader(texto):
+        lidos += 1
+        titulo = row.get("title") or ""
+        t = sem_acento(titulo)
+        if not SHOPEE_TEMA.search(t) or SHOPEE_FORA.search(t):
+            continue
+        preco = _preco_feed(row.get("sale_price")) or _preco_feed(row.get("price"))
+        antigo = _preco_feed(row.get("price"))
+        if not preco:
+            continue
+        o = oferta("shopee", row.get("itemid"), titulo, preco,
+                   shopee_link_afiliado(row.get("product_short link") or row.get("product_link"), aff),
+                   preco_antigo=antigo if antigo and antigo > preco else None,
+                   imagem=row.get("image_link") or None,
+                   nota=nota_num(row.get("item_rating")),
+                   oficial="shop_name" in row)
+        ordem = sorted(cats, key=lambda c: c["nome"] == "Peças e upgrades")  # "bico" de aerógrafo não é peça
+        cat = next((c for c in ordem if combina_categoria(o, c)), None)
+        if not cat:
+            continue
+        o["categoria"] = cat["nome"]
+        saida.append(o)
+    log(f"Shopee feed: {lidos} produtos lidos, {len(saida)} do tema 3D")
+    return saida
+
+
+def fonte_shopee_feed(cats, cfg, estado):
+    """Lê o Feed de produto da Shopee Afiliados (1x por dia) e guarda só os itens do tema."""
+    urls = (os.getenv("SHOPEE_FEED_URLS") or "").split()
+    if not urls:
+        log("Shopee feed: sem SHOPEE_FEED_URLS ainda — pulando")
+        return []
+    cache = estado.get("shopee_feed") or {}
+    if cache.get("data") != HOJE:
+        aff = str(cfg.get("shopee_affiliate_id") or "")
+        itens = {}
+        for url in urls:
+            try:
+                for o in ler_feed_shopee(url, cats, aff):
+                    itens[o["id"]] = o
+            except Exception as ex:
+                log("Shopee feed: falhou ao baixar um feed:", ex)
+        if itens:
+            melhores = sorted(itens.values(), key=lambda o: -((o["preco_antigo"] or o["preco"]) - o["preco"]) / (o["preco_antigo"] or o["preco"]))
+            cache = {"data": HOJE, "itens": melhores[:200]}
+            estado["shopee_feed"] = cache
+    return [dict(o) for o in cache.get("itens", [])]
+
+
 # ---------------------------------------------------------------- ofertas manuais (Amazon, TikTok Shop, qualquer link)
 def fonte_manual(estado):
     lista = carregar_yaml("ofertas_manuais.yaml", {}).get("ofertas") or []
@@ -637,6 +734,7 @@ def main():
         candidatas += fonte_mercadolivre(cats, cfg)
     if fontes.get("shopee"):
         candidatas += fonte_shopee(cats)
+        candidatas += fonte_shopee_feed(cats, cfg, estado)
     log(f"{len(candidatas)} produtos encontrados nas lojas")
 
     # registra preço de hoje (1 por dia) para montar o histórico
