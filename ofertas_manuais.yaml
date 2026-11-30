@@ -8,112 +8,450 @@
 #  postar_a_partir: (opcional) "AAAA-MM-DD HH:MM" para agendar
 # ==========================================================
 
-# Lote garimpado em 29/11/2026 (Mercado Livre)
 ofertas:
+# Lote garimpado em 30/11/2026 07:10 (Mercado Livre)
 - loja: ml
-  titulo: Bambu Lab A1 Combo AMS Lite Impressora 3D
-  preco: 3799
-  preco_antigo: 7833
-  link: https://www.mercadolivre.com.br/p/MLB53254557?matt_word=soma1347053&matt_tool=58893231
+  titulo: Filamento Bambu Lab PLA Lite Branco 1kg com Carretel
+  preco: 113.75
+  preco_antigo: 229.9
+  link: https://www.mercadolivre.com.br/p/MLB60416324?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_781017-MLA99998132623_112025-O.webp
+  cupom: 5% OFF seguindo a loja Vavel (compra mín. R$ 424) — ative na página
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento PLA Velvet Aveludado Branco 1kg Voolt3D'
+  preco: 119.9
+  preco_antigo: 149.9
+  link: https://www.mercadolivre.com.br/p/MLB24154100?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_933320-MLA116537924205_082026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Resina Lavável em Água Baixo Odor'
+  preco: 145.42
+  preco_antigo: 153.08
+  link: https://produto.mercadolivre.com.br/MLB-5700418906?matt_word=soma1347053&matt_tool=58893231
+  categoria: Resinas
+  imagem: https://http2.mlstatic.com/D_NQ_NP_753043-MLB117776463623_092026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Impressora 3D Bambu Lab A1 sem AMS Prateada'
+  preco: 2731
+  link: https://www.mercadolivre.com.br/p/MLB53283626?matt_word=soma1347053&matt_tool=58893231
   categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_853666-MLA95660372594_102025-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: Filamento PLA Branco 1kg 1,75mm Greycom
-  preco: 76.6
-  preco_antigo: 250
-  link: https://www.mercadolivre.com.br/p/MLB82448833?matt_word=soma1347053&matt_tool=58893231
-  categoria: Filamentos
-  imagem: https://http2.mlstatic.com/D_NQ_NP_879746-MLA121535023019_112026-E.webp
-- loja: ml
-  titulo: Caixa de Secagem para Filamento TIVUI com Higrômetro
-  preco: 99.5
-  preco_antigo: 199
-  link: https://www.mercadolivre.com.br/p/MLB69557891?matt_word=soma1347053&matt_tool=58893231
+  titulo: '🏆 Mais vendido: Caixa de Secagem LK para Filamento'
+  preco: 102.61
+  link: https://www.mercadolivre.com.br/p/MLB2028233315?matt_word=soma1347053&matt_tool=58893231
   categoria: Secadora de filamento
-  imagem: https://http2.mlstatic.com/D_NQ_NP_851031-MLA116746864585_082026-E.webp
+  imagem: https://http2.mlstatic.com/D_NQ_NP_824182-MLB87997615874_072025-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: Kit 48 Canetas Marcador Acrílico Permanente Brush
-  preco: 46.11
-  preco_antigo: 159
-  link: https://produto.mercadolivre.com.br/MLB-4906232816?matt_word=soma1347053&matt_tool=58893231
+  titulo: '🏆 Mais vendido: Gel Adesivo Adhere para Impressão 3D 20ml'
+  preco: 27
+  preco_antigo: 34.89
+  link: https://www.mercadolivre.com.br/p/MLB2109734467?matt_word=soma1347053&matt_tool=58893231
+  categoria: Cola e adesão
+  imagem: https://http2.mlstatic.com/D_NQ_NP_609550-MLB119203262441_102026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Kit 30 Tintas Acrílicas Acrylic Colors Acrilex 20ml'
+  preco: 252.6
+  preco_antigo: 265.9
+  link: https://produto.mercadolivre.com.br/MLB-3887523821?matt_word=soma1347053&matt_tool=58893231
+  categoria: Pintura (tintas)
+  imagem: https://http2.mlstatic.com/D_NQ_NP_961075-MLB89124261029_082025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Kit 50 Pincéis Ponta Fina Redonda e Chata Gurumania'
+  preco: 34.9
+  link: https://www.mercadolivre.com.br/p/MLB62302361?matt_word=soma1347053&matt_tool=58893231
+  categoria: Pincéis
+  imagem: https://http2.mlstatic.com/D_NQ_NP_895077-MLA98774173439_112025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Kit Completo Aerografia Mini Compressor + Aerógrafo 0,3mm'
+  preco: 246.43
+  preco_antigo: 397.48
+  link: https://www.mercadolivre.com.br/p/MLB25685239?matt_word=soma1347053&matt_tool=58893231
+  categoria: Aerógrafo
+  imagem: https://http2.mlstatic.com/D_NQ_NP_670452-MLA99483709052_112025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Caneta Posca Uni-ball PC-5M Preta'
+  preco: 29.99
+  preco_antigo: 32.9
+  link: https://www.mercadolivre.com.br/p/MLB24072101?matt_word=soma1347053&matt_tool=58893231
   categoria: Canetas acrílicas
-  imagem: https://http2.mlstatic.com/D_NQ_NP_738577-MLB120054502025_102026-E--kit-48-canetas-marcador-acrilico-permanente-colorida-brush.webp
+  imagem: https://http2.mlstatic.com/D_NQ_NP_961314-MLA99576848836_122025-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: Filamento PETG Branco 1kg Polimus 3D Premium
-  preco: 58.75
-  preco_antigo: 139.9
-  link: https://www.mercadolivre.com.br/p/MLB80317942?matt_word=soma1347053&matt_tool=58893231
+  titulo: '🏆 Mais vendido: Kit 10 Sacos a Vácuo Magnow com Bomba Manual'
+  preco: 56.98
+  preco_antigo: 109.99
+  link: https://www.mercadolivre.com.br/p/MLB43949203?matt_word=soma1347053&matt_tool=58893231
+  categoria: Sacos a vácuo e armazenamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_603221-MLB121206241505_112026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Mini Retífica Profissional com Acessórios'
+  preco: 109.05
+  preco_antigo: 199.99
+  link: https://www.mercadolivre.com.br/p/MLB66803025?matt_word=soma1347053&matt_tool=58893231
+  categoria: Ferramentas e acabamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_964976-MLA109017642463_032026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Placa Fria Biqu Cryogrip Pro Frostbite Bambu Lab A1'
+  preco: 278.69
+  preco_antigo: 356.9
+  link: https://produto.mercadolivre.com.br/MLB-4811570209?matt_word=soma1347053&matt_tool=58893231
+  categoria: Peças e upgrades
+  imagem: https://http2.mlstatic.com/D_NQ_NP_932975-MLB113836703978_072026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento PETG Masterprint 1kg 1,75mm'
+  preco: 64.99
+  preco_antigo: 99
+  link: https://produto.mercadolivre.com.br/MLB-7210122016?matt_word=soma1347053&matt_tool=58893231
   categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_606120-MLB116464773688_092026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Impressora 3D Creality Ender-3 V3 SE 220x220x250'
+  preco: 1359.15
+  preco_antigo: 1599
+  link: https://www.mercadolivre.com.br/p/MLB43512971?matt_word=soma1347053&matt_tool=58893231
+  categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_697515-MLA96862837835_102025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Alicate de Corte Rente Piergiacomi 5"'
+  preco: 66.27
+  preco_antigo: 78.9
+  link: https://www.mercadolivre.com.br/p/MLB29271204?matt_word=soma1347053&matt_tool=58893231
+  categoria: Ferramentas e acabamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_894879-MLA99853851307_112025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Hotend Aço Bambu Lab A1/A1 Mini Bico 0,2 a 0,8mm'
+  preco: 62.89
+  preco_antigo: 119.99
+  link: https://produto.mercadolivre.com.br/MLB-7227495464?matt_word=soma1347053&matt_tool=58893231
+  categoria: Peças e upgrades
+  imagem: https://http2.mlstatic.com/D_NQ_NP_907271-MLB116819597407_082026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento PLA V-Silk Dourado Voolt3D 1kg High Speed'
+  preco: 113.9
+  preco_antigo: 169.9
+  link: https://www.mercadolivre.com.br/p/MLB25853443?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_649924-MLA116379012000_092026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Impressora 3D Anycubic Kobra X Multicolorida Alta Velocidade'
+  preco: 3298.99
+  preco_antigo: 3390
+  link: https://www.mercadolivre.com.br/p/MLB77341058?matt_word=soma1347053&matt_tool=58893231
+  categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_837524-MLA116200934699_082026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento ABS Speed 1kg 1,75mm Preto GTMax3D'
+  preco: 95.4
+  link: https://www.mercadolivre.com.br/p/MLB65199173?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_805067-MLA105801447990_022026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento Creality CR-TPU 95A 1kg 1,75mm'
+  preco: 159
+  preco_antigo: 256.25
+  link: https://produto.mercadolivre.com.br/MLB-7105320340?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_661096-MLB113329645946_072026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento PETG Branco Premium 1kg'
+  preco: 57.18
+  link: https://www.mercadolivre.com.br/p/MLB21278806?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento PLA Plus 1kg Nacional'
+  preco: 101.99
+  preco_antigo: 219.3
+  link: https://www.mercadolivre.com.br/p/MLB63966639?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Bambu Lab PLA Lite Vermelho 1kg'
+  preco: 123.41
+  link: https://www.mercadolivre.com.br/p/MLB60276890?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento PETG 1kg 1,75mm Branco ou Preto'
+  preco: 62.35
+  preco_antigo: 129.9
+  link: https://produto.mercadolivre.com.br/MLB-6613345518?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  lote: '2026-11-30'
+- loja: ml
+  titulo: '🏆 Mais vendido: Filamento PETG Masterprint 1kg 1,75mm Branco'
+  preco: 60.02
+  preco_antigo: 120
+  link: https://produto.mercadolivre.com.br/MLB-6456293576?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Filamento PETG 1kg 1,75mm Premium High Speed
+  preco: 67
+  preco_antigo: 150
+  link: https://produto.mercadolivre.com.br/MLB-4720738055?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_703095-MLB120328572322_112026-O.webp
+  lote: '2026-11-30'
 - loja: ml
   titulo: Resina Anycubic Lavável em Água 2.0 Vermelho Translúcido
-  preco: 99.99
+  preco: 100
   preco_antigo: 209
   link: https://www.mercadolivre.com.br/p/MLB2106470485?matt_word=soma1347053&matt_tool=58893231
   categoria: Resinas
+  imagem: https://http2.mlstatic.com/D_NQ_NP_657709-MLB106967933492_022026-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: Kit 10 Sacos a Vácuo Magnow 50x60cm com Bomba Manual
-  preco: 46.97
-  preco_antigo: 120
-  link: https://www.mercadolivre.com.br/p/MLB45625643?matt_word=soma1347053&matt_tool=58893231
-  categoria: Sacos a vácuo e armazenamento
-  imagem: https://http2.mlstatic.com/D_NQ_NP_754336-MLA116563733862_092026-E.webp
-- loja: ml
-  titulo: Impressora 3D Creality Ender-3 V3 SE 250mm/s
-  preco: 1489
-  preco_antigo: 4000
-  link: https://www.mercadolivre.com.br/p/MLB35142061?matt_word=soma1347053&matt_tool=58893231
+  titulo: Impressora 3D Bambu Lab A1 (sem AMS)
+  preco: 2697.05
+  preco_antigo: 4999
+  link: https://www.mercadolivre.com.br/p/MLB45248118?matt_word=soma1347053&matt_tool=58893231
   categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_919139-MLA99970193365_112025-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: Tinta Acrílica Fosca Acrilex Kit 6 Cores 60ml
-  preco: 68.67
-  preco_antigo: 102.5
-  link: https://produto.mercadolivre.com.br/MLB-5283660353?matt_word=soma1347053&matt_tool=58893231
+  titulo: Caixa Secadora para Filamento TIVUI com Vedação
+  preco: 56
+  preco_antigo: 99
+  link: https://www.mercadolivre.com.br/p/MLB69557921?matt_word=soma1347053&matt_tool=58893231
+  categoria: Secadora de filamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_822011-MLA111675935211_052026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Spray Adesivo para Impressão 3D Alta Fixação 100ml
+  preco: 27.9
+  preco_antigo: 42.9
+  link: https://produto.mercadolivre.com.br/MLB-4753166891?matt_word=soma1347053&matt_tool=58893231
+  categoria: Cola e adesão
+  imagem: https://http2.mlstatic.com/D_NQ_NP_810344-MLB112990930343_062026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Kit 30 Tintas Acrílicas Acrilex 20g com Metálicas
+  preco: 238.79
+  preco_antigo: 323.52
+  link: https://produto.mercadolivre.com.br/MLB-4019374175?matt_word=soma1347053&matt_tool=58893231
   categoria: Pintura (tintas)
-  imagem: https://http2.mlstatic.com/D_NQ_NP_766831-MLB118149522979_092026-E.webp
+  imagem: https://http2.mlstatic.com/D_NQ_NP_947732-MLB83207305164_042025-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: 'Kit Aerografia: Mini Compressor + Aerógrafo 0,3mm'
-  preco: 239.79
-  preco_antigo: 537.39
-  link: https://produto.mercadolivre.com.br/MLB-4560049121?matt_word=soma1347053&matt_tool=58893231
-  categoria: Aerógrafo
-  imagem: https://http2.mlstatic.com/D_NQ_NP_801921-MLB107266242544_032026-E.webp
-- loja: ml
-  titulo: Kit 67 Discos de Corte para Micro Retífica Perfin
-  preco: 49
-  preco_antigo: 199
-  link: https://produto.mercadolivre.com.br/MLB-7393869550?matt_word=soma1347053&matt_tool=58893231
-  categoria: Ferramentas e acabamento
-  imagem: https://http2.mlstatic.com/D_NQ_NP_803525-MLA120352943913_102026-E.webp
-- loja: ml
-  titulo: Filamento PLA+ Xfull Speed 1,75mm 1kg
-  preco: 76.53
-  preco_antigo: 180
-  link: https://produto.mercadolivre.com.br/MLB-7991326972?matt_word=soma1347053&matt_tool=58893231
-  categoria: Filamentos
-  imagem: https://http2.mlstatic.com/D_NQ_NP_846836-MLB121481282755_112026-E--filamento-pla-xfull-speed-175mm-1kg-impressao-3d-x-full.webp
-- loja: ml
-  titulo: Kit 60 Pincéis Sintéticos Dfilio com 5 Paletas
-  preco: 32
-  preco_antigo: 69
-  link: https://produto.mercadolivre.com.br/MLB-5230424015?matt_word=soma1347053&matt_tool=58893231
+  titulo: Kit 50 Pincéis Chatos e de Detalhe para Pintura Acrílica
+  preco: 21.37
+  preco_antigo: 73.88
+  link: https://www.mercadolivre.com.br/p/MLB2035975540?matt_word=soma1347053&matt_tool=58893231
   categoria: Pincéis
-  imagem: https://http2.mlstatic.com/D_NQ_NP_806367-MLA117626489503_092026-E.webp
+  imagem: https://http2.mlstatic.com/D_NQ_NP_856168-CBT117532670203_092026-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: Placa PEI Texturizada 257mm compatível Bambu Lab A1/P1/X1
+  titulo: Kit Aerografia Mini Compressor + Aerógrafo 0,3mm
+  preco: 253.33
+  preco_antigo: 539
+  link: https://produto.mercadolivre.com.br/MLB-4826272389?matt_word=soma1347053&matt_tool=58893231
+  categoria: Aerógrafo
+  imagem: https://http2.mlstatic.com/D_NQ_NP_644658-MLB120141726238_112026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Kit Caneta Acrílica Marcador Permanente 60 Cores
+  preco: 95.39
+  preco_antigo: 238.5
+  link: https://produto.mercadolivre.com.br/MLB-4628054035?matt_word=soma1347053&matt_tool=58893231
+  categoria: Canetas acrílicas
+  imagem: https://http2.mlstatic.com/D_NQ_NP_981034-MLB110788414095_042026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Sacos Herméticos a Vácuo para Filamento 3D
+  preco: 69.72
+  preco_antigo: 260
+  link: https://produto.mercadolivre.com.br/MLB-6214446964?matt_word=soma1347053&matt_tool=58893231
+  categoria: Sacos a vácuo e armazenamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_821489-MLB105671126544_012026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Kit Discos de Corte para Micro Retífica Perfin 67 Peças
+  preco: 45
+  preco_antigo: 199
+  link: https://www.mercadolivre.com.br/p/MLB77165304?matt_word=soma1347053&matt_tool=58893231
+  categoria: Ferramentas e acabamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_803525-MLA120352943913_102026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Placa PEI Texturizada 257mm para Bambu Lab A1/P1/X1
   preco: 168.88
   preco_antigo: 345
   link: https://produto.mercadolivre.com.br/MLB-4591981979?matt_word=soma1347053&matt_tool=58893231
   categoria: Peças e upgrades
-  imagem: https://http2.mlstatic.com/D_NQ_NP_826040-MLB110218029351_042026-E--placa-pei-a1-p1-x1-257mm-texturizada-compativel-bambu-lab.webp
+  imagem: https://http2.mlstatic.com/D_NQ_NP_826040-MLB110218029351_042026-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: Impressora 3D Bambu Lab A1 (Prateado)
-  preco: 2672
-  preco_antigo: 5599
-  link: https://www.mercadolivre.com.br/p/MLB47423858?matt_word=soma1347053&matt_tool=58893231
+  titulo: Filamento PLA Silk Sol3d 1kg 1,75mm Brilho Sedoso
+  preco: 78.99
+  preco_antigo: 169
+  link: https://produto.mercadolivre.com.br/MLB-5313215985?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_878112-MLB117296611574_102026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Resina Anycubic Standard Original 1kg
+  preco: 215.29
+  preco_antigo: 250
+  link: https://produto.mercadolivre.com.br/MLB-5815748254?matt_word=soma1347053&matt_tool=58893231
+  categoria: Resinas
+  imagem: https://http2.mlstatic.com/D_NQ_NP_946157-MLB88648215716_072025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Impressora 3D Bambu Lab A1 Combo AMS Lite 220v
+  preco: 4079.99
+  preco_antigo: 6726.08
+  link: https://www.mercadolivre.com.br/p/MLB39865327?matt_word=soma1347053&matt_tool=58893231
   categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_727903-MLA108910638494_032026-O.webp
+  lote: '2026-11-30'
 - loja: ml
-  titulo: 'Kit Wash Smooth Color: Preto, Marrom, Sombra e Sépia 20ml'
-  preco: 129.59
-  preco_antigo: 195
-  link: https://produto.mercadolivre.com.br/MLB-4380037763?matt_word=soma1347053&matt_tool=58893231
-  categoria: Pintura (tintas)
-  imagem: https://http2.mlstatic.com/D_NQ_NP_814991-MLB115822547143_082026-E--kit-wash-pretomarromsombrasepia-20ml-smooth-color.webp
+  titulo: Cola Bastão Lavável para Mesa Aquecida 21g
+  preco: 23.2
+  preco_antigo: 29
+  link: https://produto.mercadolivre.com.br/MLB-5102746447?matt_word=soma1347053&matt_tool=58893231
+  categoria: Cola e adesão
+  imagem: https://http2.mlstatic.com/D_NQ_NP_656557-MLB118328962419_092026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Jogo 11 Pincéis de Detalhe para Miniatura Ponta Fina
+  preco: 18.96
+  preco_antigo: 42.19
+  link: https://www.mercadolivre.com.br/p/MLB2058427143?matt_word=soma1347053&matt_tool=58893231
+  categoria: Pincéis
+  imagem: https://http2.mlstatic.com/D_NQ_NP_867161-CBT116976263048_102026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Aerógrafo Recarregável Mini Compressor sem Fio
+  preco: 69.69
+  preco_antigo: 139.89
+  link: https://produto.mercadolivre.com.br/MLB-7412316800?matt_word=soma1347053&matt_tool=58893231
+  categoria: Aerógrafo
+  imagem: https://http2.mlstatic.com/D_NQ_NP_636712-MLB89975061201_082025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Alicate de Corte Rente e Diagonal Ultra Preciso
+  preco: 16.63
+  preco_antigo: 39.9
+  link: https://produto.mercadolivre.com.br/MLB-2068186229?matt_word=soma1347053&matt_tool=58893231
+  categoria: Ferramentas e acabamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_926508-MLB118329269773_092026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Placa PEI PEY Bambu Lab A1/X1/P1P/P1S 257x257mm
+  preco: 129.35
+  preco_antigo: 199
+  link: https://www.mercadolivre.com.br/p/MLB80837952?matt_word=soma1347053&matt_tool=58893231
+  categoria: Peças e upgrades
+  imagem: https://http2.mlstatic.com/D_NQ_NP_892494-MLA118401328844_102026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Filamento PLA Silk Dourado 1kg 1,75mm Efeito Seda
+  preco: 98.42
+  preco_antigo: 239.98
+  link: https://www.mercadolivre.com.br/p/MLB80734931?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_867361-MLA118666705630_102026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Impressora 3D Creality Ender-3 V3 SE 250mm/s
+  preco: 1500
+  preco_antigo: 6000
+  link: https://www.mercadolivre.com.br/p/MLB35142061?matt_word=soma1347053&matt_tool=58893231
+  categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_629312-MLA122280820251_112026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Kit Lixas 180 a 1200 para Lixar e Polir
+  preco: 22.89
+  preco_antigo: 44.68
+  link: https://produto.mercadolivre.com.br/MLB-4559272669?matt_word=soma1347053&matt_tool=58893231
+  categoria: Ferramentas e acabamento
+  imagem: https://http2.mlstatic.com/D_NQ_NP_792393-MLB108662100488_032026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Bico Bimetálico 0.4mm para Impressora 3D
+  preco: 29.89
+  preco_antigo: 120
+  link: https://www.mercadolivre.com.br/p/MLB79471047?matt_word=soma1347053&matt_tool=58893231
+  categoria: Peças e upgrades
+  imagem: https://http2.mlstatic.com/D_NQ_NP_684862-MLA121895074337_112026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Filamento ABS Creality CR-ABS 1kg 1,75mm Branco
+  preco: 105
+  preco_antigo: 229
+  link: https://www.mercadolivre.com.br/p/MLB45026647?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_974159-MLA99963200267_112025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Impressora 3D Creality K1C (compatível com CFS)
+  preco: 3134.05
+  preco_antigo: 9000
+  link: https://www.mercadolivre.com.br/p/MLB34239135?matt_word=soma1347053&matt_tool=58893231
+  categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_693236-MLA99491743868_112025-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Hotend para Bambu Lab A1/A1 Mini Kit 0,2 a 0,8mm
+  preco: 77
+  preco_antigo: 149.9
+  link: https://produto.mercadolivre.com.br/MLB-4482737533?matt_word=soma1347053&matt_tool=58893231
+  categoria: Peças e upgrades
+  imagem: https://http2.mlstatic.com/D_NQ_NP_973366-MLB109579696079_032026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Filamento ABS Premium Orbitx 1kg 1,75mm
+  preco: 83.6
+  preco_antigo: 130
+  link: https://produto.mercadolivre.com.br/MLB-7024327434?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_710159-MLB113675193841_062026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Impressora 3D Anycubic Kobra X Multicolor ACE Gen 2
+  preco: 3319
+  preco_antigo: 5999
+  link: https://www.mercadolivre.com.br/p/MLB77367042?matt_word=soma1347053&matt_tool=58893231
+  categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_860693-MLA114833896056_082026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Filamento TPU 95A Creality 1kg
+  preco: 131.83
+  preco_antigo: 230
+  link: https://produto.mercadolivre.com.br/MLB-7538675282?matt_word=soma1347053&matt_tool=58893231
+  categoria: Filamentos
+  imagem: https://http2.mlstatic.com/D_NQ_NP_886898-MLB115427090080_082026-O.webp
+  lote: '2026-11-30'
+- loja: ml
+  titulo: Impressora de Resina Anycubic Photon Mono 4 Ultra
+  preco: 2049
+  link: https://www.mercadolivre.com.br/p/MLB45719801?matt_word=soma1347053&matt_tool=58893231
+  categoria: Impressoras 3D
+  imagem: https://http2.mlstatic.com/D_NQ_NP_751878-MLA99974463523_112025-O.webp
+  lote: '2026-11-30'
