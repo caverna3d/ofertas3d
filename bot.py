@@ -15,6 +15,7 @@ import hashlib
 import html
 import json
 import math
+import random
 import os
 import re
 import sys
@@ -399,46 +400,92 @@ NOMES_LOJA = {"ml": "Mercado Livre", "shopee": "Shopee", "amazon": "Amazon",
               "tiktok": "TikTok Shop", "aliexpress": "AliExpress"}
 
 
-def textos(o, cfg, cupom):
-    cat = next((c for c in cfg["categorias"] if c["nome"] == o.get("categoria")), {})
-    emoji = cat.get("emoji", "🔥")
-    loja = NOMES_LOJA.get(o["loja"], str(o["loja"]).title())
-    titulo = o["titulo"][:110]
+LOJA_BOLINHA = {"ml": "🟡", "shopee": "🟠", "amazon": "🔵", "tiktok": "⚫", "aliexpress": "🔴"}
+CHAMADAS = ["🔥 OFERTA 🔥", "🛍️ OLHA SÓ ESSA OFERTA 🛍️", "🚨 PREÇO BAIXOU 🚨",
+            "😱 ACHADO DO DIA 😱", "💥 CORRE QUE TÁ BARATO 💥"]
 
-    tg = [f"{emoji} <b>{html.escape(titulo)}</b>", ""]
-    wa = [f"{emoji} *{titulo}*", ""]
-    if o["preco_antigo"] and o["preco_antigo"] > o["preco"]:
-        tg.append(f"De <s>{reais(o['preco_antigo'])}</s>")
-        wa.append(f"De ~{reais(o['preco_antigo'])}~")
-    linha = f"💰 Por <b>{reais(o['preco'])}</b>"
-    linha_wa = f"💰 Por *{reais(o['preco'])}*"
-    if o.get("desconto", 0) >= 5:
-        linha += f"  (-{o['desconto']}%)"
-        linha_wa += f"  (-{o['desconto']}%)"
-    tg.append(linha)
-    wa.append(linha_wa)
-    extras = []
+
+def wa_para_tg(t):
+    """Converte a formatação do WhatsApp (*negrito*, _itálico_, ~riscado~) para HTML do Telegram."""
+    t = html.escape(t, quote=False)
+    t = re.sub(r"\*([^*\n]+)\*", r"<b>\1</b>", t)
+    t = re.sub(r"(?<![\w/])_([^_\n]+)_(?![\w])", r"<i>\1</i>", t)
+    t = re.sub(r"~([^~\n]+)~", r"<s>\1</s>", t)
+    return t
+
+
+def textos(o, cfg, cupom):
+    """Monta a mensagem no estilo dos grupos de oferta (formato WhatsApp) e a versão Telegram."""
+    loja = NOMES_LOJA.get(o["loja"], str(o["loja"]).title())
+    bolinha = LOJA_BOLINHA.get(o["loja"], "🛒")
+    titulo = o["titulo"][:110]
     if o.get("menor_preco"):
-        extras.append("📉 Menor preço que já vimos")
+        chamada = "📉 MENOR PREÇO QUE JÁ VIMOS 📉"
+    elif o.get("desconto", 0) >= 40:
+        chamada = "💥 DESCONTÃO DE VERDADE 💥"
+    else:
+        chamada = random.choice(CHAMADAS)
+
+    wa = [chamada, "", f"🛒 *{titulo}*", ""]
+    if o["preco_antigo"] and o["preco_antigo"] > o["preco"]:
+        wa.append(f"❌ De ~{reais(o['preco_antigo'])}~")
+    linha = f"✅ Por *{reais(o['preco'])}*"
+    if o.get("desconto", 0) >= 5:
+        linha += f"  ({o['desconto']}% OFF)"
+    wa.append(linha)
+    if cupom:
+        cod = str(cupom["codigo"])
+        desc = cupom.get("descricao") or ""
+        wa.append("")
+        if " " in cod or "%" in cod or "R$" in cod:      # cupom de ativar (sem código)
+            wa.append(f"🎟️ Cupom: *{cod}*" + (f" — {desc}" if desc else ""))
+        else:
+            wa.append(f"🎟️ Use o cupom *{cod}*" + (f" — {desc}" if desc else ""))
+        if cupom.get("link"):
+            wa.append(f"🎁 Resgate o cupom aqui: {cupom['link']}")
+    extras = []
     if o["frete_gratis"]:
         extras.append("🚚 Frete grátis")
     if o["nota"]:
         extras.append(f"⭐ {o['nota']:.1f}")
     if extras:
-        tg.append(" | ".join(extras))
-        wa.append(" | ".join(extras))
-    if cupom:
-        desc = f" — {cupom['descricao']}" if cupom.get("descricao") else ""
-        cod = str(cupom["codigo"])
-        if " " in cod or "%" in cod or "R$" in cod:   # cupom de ativar (sem código)
-            tg.append(f"🎟️ Cupom: <b>{html.escape(cod)}</b>{html.escape(desc)}")
-            wa.append(f"🎟️ Cupom: *{cod}*{desc}")
-        else:                                          # código para digitar
-            tg.append(f"🎟️ Cupom: <code>{html.escape(cod)}</code>{html.escape(desc)}")
-            wa.append(f"🎟️ Cupom: *{cod}*{desc}")
-    tg += ["", f"🛒 {loja}", f"👉 {o['link']}", "", "<i>#publi Preço pode mudar a qualquer momento.</i>"]
-    wa += ["", f"🛒 {loja}", f"👉 {o['link']}", "", "_#publi Preço pode mudar a qualquer momento._"]
-    return "\n".join(tg), "\n".join(wa)
+        wa += ["", " | ".join(extras)]
+    wa += ["", f"{bolinha} {loja}", f"👉 Compre aqui: {o['link']}", "",
+           "⚠️ _Preço e estoque podem mudar a qualquer momento._"]
+    grupo = cfg.get("link_grupo")
+    if grupo:
+        wa.append(f"📲 Grupo 👉 {grupo}")
+    wa_txt = "\n".join(wa)
+    return wa_para_tg(wa_txt), wa_txt
+
+
+def mensagens_admin(cfg, estado, momento):
+    """Mensagens de bastidor do admin (bom dia, caçando cupons, resumo do dia) em horários fixos."""
+    feitas = estado.setdefault("msgs_admin", {})
+    hoje_postadas = sum(1 for v in estado["postados"].values() if v.get("data") == HOJE)
+    for m in cfg.get("mensagens_admin") or []:
+        if m.get("quando", "antes") != momento or AGORA.hour != m.get("hora"):
+            continue
+        chave = f"{m['hora']}-{momento}"
+        if feitas.get(chave) == HOJE:
+            continue
+        if "textos_dia_fraco" in m and hoje_postadas < m.get("minimo_dia_bom", 5):
+            opcoes = m["textos_dia_fraco"]
+        else:
+            opcoes = m.get("textos") or []
+        if not opcoes:
+            continue
+        txt = random.choice(opcoes).strip().format(n=hoje_postadas, link_grupo=cfg.get("link_grupo", ""))
+        if TESTE:
+            print("\n" + "-" * 60 + "\nADMIN: " + txt + "\n" + "-" * 60)
+        else:
+            try:
+                enviar_telegram(wa_para_tg(txt), None, None)
+                enfileirar_wa(txt)
+            except Exception as ex:
+                log("Erro na mensagem do admin:", ex)
+                continue
+        feitas[chave] = HOJE
 
 
 def enviar_telegram(texto, imagem, botoes):
@@ -630,6 +677,7 @@ def main():
             break
     log(f"{len(boas)} boas ofertas, postando {len(escolhidas)}")
 
+    mensagens_admin(cfg, estado, "antes")
     cupons = cupons_validos()
     pacote = []
     for o in escolhidas:
@@ -654,6 +702,8 @@ def main():
         resumo_cupons(cfg, cupons, estado)
     except Exception as ex:
         log("Erro no resumo de cupons:", ex)
+
+    mensagens_admin(cfg, estado, "depois")
 
     if not TESTE:
         salvar_estado(estado)

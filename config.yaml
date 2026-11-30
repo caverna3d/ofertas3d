@@ -5,6 +5,43 @@
 
 nome_grupo: "Ofertas 3D 🔥"
 
+# Link que vai no rodapé de cada oferta (página com os botões do grupo)
+link_grupo: "https://caverna3d.github.io/ofertas3d/"
+
+# Mensagens do admin (bastidores), uma por dia em cada horário.
+# quando: antes = antes das ofertas da hora | depois = depois delas
+# {n} = ofertas postadas hoje   {link_grupo} = link acima
+mensagens_admin:
+  - hora: 7
+    quando: antes
+    textos:
+      - "☀️ Bom dia, pessoal! Já tô caçando os cupons e as ofertas de hoje 🔎\nFica de olho que daqui a pouco começa 👀"
+      - "☕ Bom dia! Café na mão e já garimpando promoção de filamento e impressora pra vocês 🔎🔥"
+      - "☀️ Bom dia, makers! Hoje tô atrás de cupom bom de filamento e resina. Ativa as notificações pra não perder 🔔"
+  - hora: 11
+    quando: antes
+    textos:
+      - "🔎 Tô vasculhando Mercado Livre e Shopee atrás de cupom agora...\nJá separei umas que valem a pena, vem aí 👇"
+      - "👀 Garimpando aqui... achei umas ofertas boas de verdade. Soltando agora 👇"
+  - hora: 16
+    quando: antes
+    textos:
+      - "⏰ Lembrete: *cupom bom é cupom usado!*\nMuitos esgotam em minutos, então se viu, aproveita 😉"
+      - "🎟️ Ainda caçando cupom por aqui... os imperdíveis eu solto assim que aparecer. Fica de olho 👀"
+  - hora: 19
+    quando: antes
+    textos:
+      - "🤝 *Conhece alguém que imprime em 3D?*\nManda o link do grupo pra ele: {link_grupo}"
+      - "📲 Tem amigo que vive comprando filamento? Chama ele pro grupo 👉 {link_grupo}"
+  - hora: 22
+    quando: depois
+    minimo_dia_bom: 5
+    textos:
+      - "🌙 Fechando o dia! Hoje saíram *{n} ofertas* aqui no grupo 🔥\nPerdeu alguma? Rola a conversa pra cima 👆\nAmanhã cedo tem mais!"
+      - "🌙 Por hoje é isso, pessoal! Foram *{n} ofertas* hoje. Amanhã volto caçando cupom desde cedo 🔎"
+    textos_dia_fraco:
+      - "🌙 Hoje o dia foi fraco de ofertas, pessoal 😕\nSó postei o que valia a pena de verdade. Amanhã volto caçando cupom desde cedo 🔎"
+
 # Quantas ofertas no máximo por execução (o robô roda de hora em hora)
 max_por_execucao: 5
 
