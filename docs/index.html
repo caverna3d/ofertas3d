@@ -51,6 +51,11 @@ li b{color:#ffe600}
 var WHATSAPP = "https://chat.whatsapp.com/GtSrhXGf0h6KN2EAgdeSut"; // link de convite do grupo
 var wa = document.getElementById("wa");
 if (WHATSAPP) { wa.href = WHATSAPP; } else { wa.style.display = "none"; }
+// Grupo ativo: a ponte troca este arquivo quando o grupo atual lota.
+fetch("grupo.json?t=" + Date.now(), { cache: "no-store" })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (g) { if (g && g.convite) { wa.href = g.convite; wa.style.display = ""; } })
+  .catch(function () {});
 function track(n){ try{ if(window.fbq) fbq('trackCustom','EntrarGrupo',{canal:n}); }catch(e){} }
 </script>
 </body>
