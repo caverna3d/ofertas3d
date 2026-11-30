@@ -166,6 +166,6 @@ categorias:
 # Entra no WhatsApp a oferta com cupom, campeã de vendas (🏆), menor preço do
 # histórico ou desconto a partir de "desconto_minimo".
 whatsapp:
-  max_por_dia: 20
-  max_por_execucao: 1
-  desconto_minimo: 40
+  max_por_dia: 200       # sem limite prático: o WhatsApp recebe todas as ofertas
+  max_por_execucao: 5    # igual ao máximo de ofertas por rodada do robô
+  desconto_minimo: 0     # 0 = manda todas (não só as com desconto alto)
