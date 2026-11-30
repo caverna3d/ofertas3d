@@ -42,6 +42,7 @@ jobs:
           ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_SECRET: ${{ secrets.SHOPEE_SECRET }}
+          SHOPEE_FEED_URLS: ${{ secrets.SHOPEE_FEED_URLS }}
         run: |
           if [ "${{ inputs.teste }}" = "true" ]; then
             python bot.py --teste
