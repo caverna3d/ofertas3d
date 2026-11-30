@@ -667,7 +667,7 @@ def enfileirar_wa(texto, imagem=None):
     fila.append({"id": f"{int(time.time() * 1000)}-{len(fila)}",
                  "texto": texto, "imagem": imagem or None})
     with open(p, "w", encoding="utf-8") as f:
-        json.dump(fila[-40:], f, ensure_ascii=False, indent=1)
+        json.dump(fila[-250:], f, ensure_ascii=False, indent=1)  # guarda bastante: se o PC ficar offline, nada se perde
 
 
 def destaque_wa(o, cupom, wa_cfg):
