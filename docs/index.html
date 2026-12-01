@@ -53,6 +53,17 @@ h1 u{color:#25d366;text-decoration-thickness:4px;text-underline-offset:5px}
 .tg{display:block;text-align:center;margin-top:16px;color:#7cc8f5;font-weight:700;font-size:14px;text-decoration:none}
 .foot{color:#7d8592;font-size:12px;margin-top:18px;line-height:1.5;text-align:center}
 </style>
+<!-- Pixel da Meta (mede quem chega pelos anúncios) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','4692947391030714');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=4692947391030714&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 <main class="w">
@@ -74,12 +85,12 @@ h1 u{color:#25d366;text-decoration-thickness:4px;text-underline-offset:5px}
     Entrar no grupo grátis</a>
   <a class="tg" href="https://t.me/caverna3dofertas" onclick="track('telegram')">Prefere Telegram? Entre no canal ✈️</a>
 
-  <p class="foot">Ofertas reais que já saíram no grupo; preço e cupom mudam rápido. Somos afiliados do Mercado Livre e da Shopee e podemos ganhar comissão, sem custo pra você.</p>
+  <p class="foot">Ofertas reais que já saíram no grupo; preço e cupom mudam rápido. Somos afiliados do Mercado Livre e da Shopee e podemos ganhar comissão, sem custo pra você. Usamos o Pixel da Meta para medir os resultados dos nossos anúncios.</p>
 </main>
 <script>
 var WHATSAPP = "https://chat.whatsapp.com/GtSrhXGf0h6KN2EAgdeSut";
 document.getElementById("wa").href = WHATSAPP;
-function track(n){ try{ if(window.fbq) fbq('trackCustom','EntrarGrupo',{canal:n}); }catch(e){} }
+function track(n){ try{ if(window.fbq){ fbq('track','Lead',{content_name:'grupo_'+n}); fbq('trackCustom','EntrarGrupo',{canal:n}); } }catch(e){} }
 
 // Ofertas reais: lidas da fila que o robô manda para o grupo
 var FILA = "https://raw.githubusercontent.com/caverna3d/ofertas3d/main/fila_whatsapp.json";
