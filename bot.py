@@ -327,7 +327,9 @@ SHOPEE_TEMA = re.compile(
 
 SHOPEE_FORA = re.compile(
     r"nail|unha|maquiagem|cilios|sobrancelha|tatuagem|bolo|confeit|lampada|automotiv|farol|pingo"
-    r"|porta frios|guardanapo|perfil estrutural|caneta 3d|infantil")
+    r"|porta frios|guardanapo|perfil estrutural|caneta 3d|infantil"
+    r"|injector|injetor|gol |santana|parati|linha de pesca|pesca|jesus|rack|painel para tv|tv ate"
+    r"|casa de boneca|decorativo|decoracao|make me|barbearia|cabelo")
 
 
 def _preco_feed(v):
@@ -409,7 +411,8 @@ def fonte_shopee_feed(cats, cfg, estado):
             melhores = sorted(itens.values(), key=lambda o: -((o["preco_antigo"] or o["preco"]) - o["preco"]) / (o["preco_antigo"] or o["preco"]))
             cache = {"data": HOJE, "itens": melhores[:200]}
             estado["shopee_feed"] = cache
-    return [dict(o) for o in cache.get("itens", [])]
+    return [dict(o) for o in cache.get("itens", [])
+            if not SHOPEE_FORA.search(sem_acento(o.get("titulo") or ""))]
 
 
 # ---------------------------------------------------------------- ofertas manuais (Amazon, TikTok Shop, qualquer link)
@@ -449,6 +452,8 @@ def combina_categoria(o, cat):
 
 def avaliar(o, estado, filtros):
     """Devolve (pontos, motivo) ou (None, motivo) se não for boa oferta."""
+    if o.get("loja") in (filtros.get("por_loja") or {}):
+        filtros = {**filtros, **filtros["por_loja"][o["loja"]]}
     preco = o["preco"]
     if not preco or preco <= 0:
         return None, "sem preço"
@@ -803,13 +808,24 @@ def main():
     boas.sort(key=lambda x: -x[0])
     # variedade: no máximo 1 por categoria por rodada
     escolhidas, cats_usadas = [], set()
+    maximo = cfg.get("max_por_execucao", 3)
+    # vagas reservadas por loja (ex.: Shopee), para não ficar só Mercado Livre
+    for loja, vagas in (cfg.get("vagas_por_loja") or {}).items():
+        for pts, o in boas:
+            if vagas <= 0 or len(escolhidas) >= maximo:
+                break
+            if o.get("loja") != loja or o in escolhidas or o.get("categoria") in cats_usadas:
+                continue
+            escolhidas.append(o)
+            cats_usadas.add(o.get("categoria"))
+            vagas -= 1
     for pts, o in boas:
-        if o.get("categoria") in cats_usadas and not o.get("manual"):
+        if len(escolhidas) >= maximo:
+            break
+        if o in escolhidas or (o.get("categoria") in cats_usadas and not o.get("manual")):
             continue
         escolhidas.append(o)
         cats_usadas.add(o.get("categoria"))
-        if len(escolhidas) >= cfg.get("max_por_execucao", 3):
-            break
     log(f"{len(boas)} boas ofertas, postando {len(escolhidas)}")
 
     mensagens_admin(cfg, estado, "antes")
