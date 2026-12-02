@@ -245,36 +245,63 @@ def fonte_mercadolivre(cats, cfg):
 
 
 # ---------------------------------------------------------------- Shopee (API oficial de afiliados)
+def _shopee_post(app_id, secret, query):
+    """Chama a Open API de afiliados da Shopee (assinatura SHA256 AppId+Timestamp+Payload+Secret)."""
+    corpo = json.dumps({"query": query}, separators=(",", ":"))
+    ts = str(int(time.time()))
+    assinatura = hashlib.sha256((app_id + ts + corpo + secret).encode()).hexdigest()
+    r = SESSAO.post("https://open-api.affiliate.shopee.com.br/graphql", data=corpo, timeout=25, headers={
+        "Content-Type": "application/json",
+        "Authorization": f"SHA256 Credential={app_id}, Timestamp={ts}, Signature={assinatura}"})
+    try:
+        return r.json(), r
+    except ValueError:
+        return {"errors": [{"message": f"HTTP {r.status_code}: {r.text[:200]}"}]}, r
+
+
+SHOPEE_CAMPOS = [
+    "itemId productName priceMin priceMax priceDiscountRate imageUrl offerLink sales ratingStar shopName shopType",
+    "itemId productName priceMin priceDiscountRate imageUrl offerLink sales ratingStar",
+    "itemId productName priceMin imageUrl offerLink",
+]
+
+
 def fonte_shopee(cats):
-    app_id, secret = os.getenv("SHOPEE_APP_ID"), os.getenv("SHOPEE_SECRET")
+    app_id = (os.getenv("SHOPEE_APP_ID") or "").strip()
+    secret = (os.getenv("SHOPEE_SECRET") or "").strip()
     if not (app_id and secret):
         log("Shopee: sem App ID/Secret ainda — pulando")
         return []
-    url = "https://open-api.affiliate.shopee.com.br/graphql"
-    query = """query($k:String,$p:Int){productOfferV2(keyword:$k,sortType:2,page:$p,limit:30){
-      nodes{itemId productName priceMin priceMax priceDiscountRate imageUrl offerLink
-            sales ratingStar shopName shopType}}}"""
-    tudo = []
+    # A Shopee não aceita "variables" do GraphQL: os valores vão escritos dentro da query.
+    campos, falhas_seguidas, tudo = None, 0, []
     for cat in cats:
         for termo in cat["buscas"]:
-            corpo = json.dumps({"query": query, "variables": {"k": termo, "p": 1}},
-                               separators=(",", ":"))
-            ts = str(int(time.time()))
-            assinatura = hashlib.sha256((app_id + ts + corpo + secret).encode()).hexdigest()
-            try:
-                r = SESSAO.post(url, data=corpo, timeout=25, headers={
-                    "Content-Type": "application/json",
-                    "Authorization": f"SHA256 Credential={app_id}, Timestamp={ts}, Signature={assinatura}"})
-                dados = r.json()
+            nodes = None
+            for c in ([campos] if campos else SHOPEE_CAMPOS):
+                q = ('{productOfferV2(keyword:%s,sortType:2,page:1,limit:20){nodes{%s}}}'
+                     % (json.dumps(termo, ensure_ascii=False), c))
+                try:
+                    dados, resp = _shopee_post(app_id, secret, q)
+                except Exception as ex:
+                    log(f"Shopee: falhou '{termo}':", ex)
+                    break
                 if dados.get("errors"):
-                    log("Shopee: erro", dados["errors"][0].get("message"))
+                    e = dados["errors"][0]
+                    log("Shopee: erro", e.get("message"), json.dumps(e.get("extensions") or {})[:200],
+                        "| HTTP", resp.status_code, "| campos:", c[:40])
                     continue
-                nodes = dados["data"]["productOfferV2"]["nodes"]
-            except Exception as ex:
-                log(f"Shopee: falhou '{termo}':", ex)
+                nodes = ((dados.get("data") or {}).get("productOfferV2") or {}).get("nodes") or []
+                campos = c
+                break
+            if nodes is None:
+                falhas_seguidas += 1
+                if falhas_seguidas >= 3:
+                    log("Shopee: 3 buscas seguidas com erro — parando a Shopee nesta rodada")
+                    return tudo
                 continue
+            falhas_seguidas = 0
             for n in nodes:
-                preco = num(n.get("priceMin"))
+                preco = _preco_feed(n.get("priceMin"))  # vem como "79.9" (ponto decimal)
                 taxa = n.get("priceDiscountRate") or 0
                 antigo = round(preco / (1 - taxa / 100), 2) if preco and 0 < taxa < 95 else None
                 tudo.append(oferta(
@@ -284,6 +311,7 @@ def fonte_shopee(cats):
                     oficial=1 in (n.get("shopType") or []),  # 1 = Shopee Mall
                     categoria=cat["nome"]))
             time.sleep(1)
+    log(f"Shopee: {len(tudo)} produtos encontrados")
     return tudo
 
 
