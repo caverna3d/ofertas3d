@@ -697,6 +697,9 @@ def enfileirar_wa(texto, imagem=None):
             fila = json.load(f)
     except Exception:
         fila = []
+    if imagem and "mlstatic.com" in imagem:
+        # WhatsApp só mostra a prévia (miniatura) com JPG; o Mercado Livre manda .webp
+        imagem = re.sub(r"\.webp(\?.*)?$", ".jpg", imagem)
     fila.append({"id": f"{int(time.time() * 1000)}-{len(fila)}",
                  "texto": texto, "imagem": imagem or None})
     with open(p, "w", encoding="utf-8") as f:
