@@ -61,6 +61,15 @@ filtros:
   queda_historica_minima: 8  # ou: % abaixo da média que o robô já viu
   avaliacao_minima: 4.3      # nota mínima (quando a loja informa)
   vendidos_minimo: 5         # vendas mínimas (quando a loja informa)
+  por_loja:                  # regras mais soltas só para a Shopee
+    shopee:
+      desconto_minimo: 0       # entra mesmo sem desconto (os com desconto vêm primeiro)
+      queda_historica_minima: 0
+      avaliacao_minima: 4.5
+
+# Vagas garantidas por rodada para cada loja (o resto fica com as melhores ofertas)
+vagas_por_loja:
+  shopee: 2
 
 # Hora do resumo diário de cupons (0 a 23). Use -1 para desligar.
 hora_resumo_cupons: 12
