@@ -415,6 +415,81 @@ def fonte_shopee_feed(cats, cfg, estado):
             if not SHOPEE_FORA.search(sem_acento(o.get("titulo") or ""))]
 
 
+# ---------------------------------------------------------------- AliExpress (API de afiliados)
+def _ali_assinar(params, secret):
+    base = secret + "".join(f"{k}{params[k]}" for k in sorted(params)) + secret
+    return hashlib.md5(base.encode("utf-8")).hexdigest().upper()
+
+
+def fonte_aliexpress(cats, cfg):
+    app_key = (os.getenv("ALIEXPRESS_APP_KEY") or "").strip()
+    secret = (os.getenv("ALIEXPRESS_APP_SECRET") or "").strip()
+    tracking = (os.getenv("ALIEXPRESS_TRACKING_ID") or str(cfg.get("aliexpress_tracking_id") or "")).strip()
+    if not (app_key and secret and tracking):
+        log("AliExpress: sem App Key / Secret / Tracking ID ainda — pulando")
+        return []
+    ali = cfg.get("aliexpress") or {}
+    buscas = ali.get("buscas") or []
+    preco_max = ali.get("preco_max", 400)
+    tudo, falhas = [], 0
+    for termo in buscas:
+        params = {
+            "app_key": app_key, "method": "aliexpress.affiliate.product.query",
+            "timestamp": (datetime.utcnow() + timedelta(hours=8)).strftime("%Y-%m-%d %H:%M:%S"),
+            "sign_method": "md5", "format": "json", "v": "2.0",
+            "keywords": termo, "page_no": "1", "page_size": "20",
+            "sort": "LAST_VOLUME_DESC", "target_currency": "BRL", "target_language": "PT",
+            "ship_to_country": "BR", "tracking_id": tracking,
+        }
+        params["sign"] = _ali_assinar(params, secret)
+        try:
+            r = SESSAO.post("https://api-sg.aliexpress.com/sync", data=params, timeout=25)
+            dados = r.json()
+        except Exception as ex:
+            log(f"AliExpress: falhou '{termo}':", ex)
+            falhas += 1
+            if falhas >= 3:
+                break
+            continue
+        if "error_response" in dados:
+            e = dados["error_response"]
+            log("AliExpress: erro", e.get("code"), e.get("msg"), e.get("sub_msg") or "")
+            falhas += 1
+            if falhas >= 3:
+                log("AliExpress: 3 erros seguidos — parando nesta rodada")
+                break
+            continue
+        res = ((dados.get("aliexpress_affiliate_product_query_response") or {}).get("resp_result") or {})
+        if str(res.get("resp_code")) not in ("200", "None"):
+            log("AliExpress: resposta", res.get("resp_code"), res.get("resp_msg"))
+            continue
+        prods = (((res.get("result") or {}).get("products") or {}).get("product")) or []
+        for p in prods:
+            preco = _preco_feed(p.get("target_sale_price") or p.get("sale_price"))
+            antigo = _preco_feed(p.get("target_original_price") or p.get("original_price"))
+            if not preco or preco > preco_max or not p.get("promotion_link"):
+                continue
+            nota = None
+            ev = str(p.get("evaluate_rate") or "").replace("%", "")
+            try:
+                nota = round(float(ev) / 20, 1) if ev else None   # 96% -> 4.8
+            except ValueError:
+                pass
+            o = oferta("aliexpress", p.get("product_id"), p.get("product_title"), preco,
+                       p.get("promotion_link"), preco_antigo=antigo if antigo and antigo > preco else None,
+                       imagem=p.get("product_main_image_url"), nota=nota,
+                       vendidos=p.get("lastest_volume"))
+            cat = next((c for c in cats if combina_categoria(o, c)), None)
+            if not cat:
+                continue
+            o["categoria"] = cat["nome"]
+            tudo.append(o)
+        falhas = 0
+        time.sleep(1)
+    log(f"AliExpress: {len(tudo)} produtos do tema encontrados")
+    return tudo
+
+
 # ---------------------------------------------------------------- ofertas manuais (Amazon, TikTok Shop, qualquer link)
 def fonte_manual(estado):
     lista = carregar_yaml("ofertas_manuais.yaml", {}).get("ofertas") or []
@@ -576,6 +651,8 @@ def textos(o, cfg, cupom):
     extras = []
     if o["frete_gratis"]:
         extras.append("🚚 Frete grátis")
+    if o["loja"] == "aliexpress":
+        extras.append("📦 Envio internacional")
     if o["nota"]:
         extras.append(f"⭐ {o['nota']:.1f}")
     if extras:
@@ -771,6 +848,8 @@ def main():
     if fontes.get("shopee"):
         candidatas += fonte_shopee(cats)
         candidatas += fonte_shopee_feed(cats, cfg, estado)
+    if fontes.get("aliexpress"):
+        candidatas += fonte_aliexpress(cats, cfg)
     log(f"{len(candidatas)} produtos encontrados nas lojas")
 
     # registra preço de hoje (1 por dia) para montar o histórico
