@@ -66,10 +66,21 @@ filtros:
       desconto_minimo: 0       # entra mesmo sem desconto (os com desconto vêm primeiro)
       queda_historica_minima: 0
       avaliacao_minima: 4.5
+    aliexpress:
+      desconto_minimo: 20
+      avaliacao_minima: 4.6
 
 # Vagas garantidas por rodada para cada loja (o resto fica com as melhores ofertas)
 vagas_por_loja:
   shopee: 2
+  aliexpress: 1
+
+# AliExpress: buscas em inglês funcionam melhor; os títulos voltam em português
+aliexpress:
+  preco_max: 400
+  buscas: ["3d printer nozzle", "hotend bambu lab a1", "pei sheet 3d printer", "filament dryer box",
+           "3d printer filament pla", "airbrush kit", "miniature paint brush", "resin 3d printer fep film",
+           "3d printer upgrade parts", "deburring tool 3d print", "hobby craft knife", "posca acrylic marker"]
 
 # Hora do resumo diário de cupons (0 a 23). Use -1 para desligar.
 hora_resumo_cupons: 12
@@ -83,6 +94,7 @@ ml_produtos_por_busca: 8
 fontes:
   mercadolivre: true
   shopee: true
+  aliexpress: true   # precisa de ALIEXPRESS_APP_KEY / ALIEXPRESS_APP_SECRET / ALIEXPRESS_TRACKING_ID
   manual: true   # ofertas_manuais.yaml (Amazon, TikTok Shop, qualquer link)
 
 # ----------------------------------------------------------
