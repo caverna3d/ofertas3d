@@ -45,8 +45,35 @@ mensagens_admin:
     textos_dia_fraco:
       - "🌙 Hoje o dia foi fraco de ofertas, pessoal 😕\nSó postei o que valia a pena de verdade. Amanhã volto caçando cupom desde cedo 🔎"
 
-# Quantas ofertas no máximo por execução (o robô roda de hora em hora)
-max_por_execucao: 5
+# Quantas ofertas no máximo por execução (o robô roda a cada 30 min)
+max_por_execucao: 2
+
+# SÓ AS MELHORES DAS MELHORES (dez/2026)
+melhores:
+  ativo: true
+  max_por_dia: 20            # teto de ofertas por dia (somando todas as rodadas)
+  nota_minima: 4.5
+  outros_desconto_minimo: 30 # ferramentas, peças, pintura: pelo menos 30% de desconto
+  tetos_por_kg:              # filamento/resina: preço máximo por kg (a ordem importa)
+    - {nome: Resina, regex: "resina",               max: 130}
+    - {nome: PETG,   regex: "petg",                 max: 60}
+    - {nome: PLA,    regex: "\\bpla\\b",            max: 100}
+    - {nome: ABS,    regex: "\\babs\\b",            max: 80}
+    - {nome: ASA,    regex: "\\basa\\b",            max: 110}
+    - {nome: TPU,    regex: "\\btpu\\b",            max: 120}
+  # Impressoras: só posta abaixo do "max" (bom preço). "normal" = preço comum nas lojas oficiais
+  # no Brasil (conferido em 05/12/2026) e aparece na mensagem no lugar do "De" do anúncio.
+  impressoras:
+    - {modelo: "A1 Mini Combo",  regex: "a1 ?mini.*combo|combo.*a1 ?mini", normal: 3599,  max: 3200}
+    - {modelo: "A1 Mini",        regex: "a1 ?mini",                         normal: 2179,  max: 1990}
+    - {modelo: "A1 Combo",       regex: "\\ba1\\b.*combo|combo.*\\ba1\\b",   normal: 4499,  max: 4000}
+    - {modelo: "A1",             regex: "\\ba1\\b",                          normal: 2999,  max: 2700}
+    - {modelo: "P1S Combo",      regex: "p1s.*combo|combo.*p1s",           normal: 6599,  max: 5900}
+    - {modelo: "P1S",            regex: "p1s",                             normal: 5799,  max: 4999}
+    - {modelo: "Ender-3 V3 SE",  regex: "ender.?3.{0,6}v3.{0,3}se\\b",       normal: 1554,  max: 1450}
+    - {modelo: "Ender-3 V3 KE",  regex: "ender.?3.{0,6}v3.{0,3}ke\\b",       normal: 2332,  max: 2100}
+    - {modelo: "K1C",            regex: "k1c",                             normal: 3399,  max: 3100}
+    - {modelo: "K2 Plus",        regex: "k2 ?plus",                        normal: 11110, max: 10000}
 
 # Horário em que o robô NÃO posta (horário de Araguaína/Tocantins)
 silencio_inicio: 23   # 23h
@@ -191,5 +218,5 @@ categorias:
 # histórico ou desconto a partir de "desconto_minimo".
 whatsapp:
   max_por_dia: 200       # sem limite prático: o WhatsApp recebe todas as ofertas
-  max_por_execucao: 5    # igual ao máximo de ofertas por rodada do robô
+  max_por_execucao: 2    # igual ao máximo de ofertas por rodada do robô
   desconto_minimo: 0     # 0 = manda todas (não só as com desconto alto)
