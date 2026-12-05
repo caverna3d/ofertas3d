@@ -525,8 +525,66 @@ def combina_categoria(o, cat):
     return True
 
 
+def _kg_do_titulo(t):
+    """Quantos kg o anúncio tem (1 kg se não disser). Entende 500g, 1kg, kit 3, 2 rolos..."""
+    kg = None
+    m = re.search(r"(\d+(?:[.,]\d+)?)\s*kg\b", t)
+    if m:
+        kg = float(m.group(1).replace(",", "."))
+    else:
+        m = re.search(r"\b(\d{3,4})\s*g\b", t)
+        if m:
+            kg = int(m.group(1)) / 1000
+    kg = kg or 1.0
+    m = re.search(r"\b(?:kit|combo|pack|c/)\s*(?:com\s*)?(\d{1,2})\b|\b(\d{1,2})\s*(?:rolos|unidades|un\b|bobinas|carreteis|carretéis)", t)
+    if m:
+        n = int(m.group(1) or m.group(2))
+        if 1 < n <= 20 and kg <= 1.0:
+            kg *= n
+    return kg
+
+
+def melhores_check(o, m):
+    """Filtro "só as melhores das melhores". Devolve (ok, motivo, pontos_extra)."""
+    if not m or not m.get("ativo"):
+        return True, "ok", 0
+    t = sem_acento(o.get("titulo") or "").lower()
+    preco = o["preco"]
+    # 1) Impressoras: só abaixo do "bom preço" do modelo (compara com o preço normal real, não com o "De")
+    PECA = r"bico|hotend|nozzle|placa|mesa|chapa|pei\b|extrusora|correia|ventoinha|cooler|peca|pecas|kit de|reposicao|filamento|resina|capa|suporte"
+    eh_impressora = (o.get("categoria") or "").lower().startswith("impressora") or t.startswith("impressora")
+    if eh_impressora and not re.search(PECA, t):
+        for imp in m.get("impressoras") or []:
+            if re.search(imp["regex"], t):
+                if preco > imp["max"]:
+                    return False, "impressora acima do bom preço", 0
+                o["preco_antigo"] = imp["normal"] if imp["normal"] > preco else o["preco_antigo"]
+                o["modelo_ref"] = imp["modelo"]
+                o["_aprovado_melhores"] = True
+                return True, "ok", (1 - preco / imp["normal"]) * 100 + 20
+        return False, "impressora fora da lista conferida", 0
+    # 2) Filamento e resina: teto de preço por kg
+    if "filamento" in t or "resina" in t:
+        for f in m.get("tetos_por_kg") or []:
+            if re.search(f["regex"], t):
+                kg = _kg_do_titulo(t)
+                por_kg = preco / kg
+                if por_kg > f["max"]:
+                    return False, f"{f['nome']} acima de R$ {f['max']}/kg", 0
+                o["preco_kg"] = round(por_kg, 2)
+                o["_aprovado_melhores"] = True
+                return True, "ok", (1 - por_kg / f["max"]) * 100 + 20
+        return False, "filamento sem teto definido", 0
+    # 3) Resto (ferramentas, peças, pintura): desconto alto e boa nota
+    o["_desc_min_melhores"] = m.get("outros_desconto_minimo", 30)
+    return True, "ok", 0
+
+
 def avaliar(o, estado, filtros):
     """Devolve (pontos, motivo) ou (None, motivo) se não for boa oferta."""
+    ok, motivo, extra = melhores_check(o, filtros.get("melhores"))
+    if not ok:
+        return None, motivo
     if o.get("loja") in (filtros.get("por_loja") or {}):
         filtros = {**filtros, **filtros["por_loja"][o["loja"]]}
     preco = o["preco"]
@@ -548,11 +606,15 @@ def avaliar(o, estado, filtros):
 
     if desconto > 80:
         return None, "desconto suspeito"
-    if o["nota"] is not None and o["nota"] < filtros["avaliacao_minima"]:
+    m = filtros.get("melhores") or {}
+    nota_min = max(filtros["avaliacao_minima"], m.get("nota_minima", 0) if m.get("ativo") else 0)
+    if o["nota"] is not None and o["nota"] < nota_min:
         return None, "nota baixa"
+    if o.get("_desc_min_melhores") and desconto < o["_desc_min_melhores"] and queda < 15:
+        return None, "desconto pequeno (melhores)"
     if o["vendidos"] is not None and o["vendidos"] < filtros["vendidos_minimo"]:
         return None, "poucas vendas"
-    if not o.get("manual") and desconto < filtros["desconto_minimo"] and queda < filtros["queda_historica_minima"]:
+    if not o.get("manual") and not o.get("_aprovado_melhores") and desconto < filtros["desconto_minimo"] and queda < filtros["queda_historica_minima"]:
         return None, "desconto pequeno"
 
     pontos = max(desconto, queda * 1.3)
@@ -560,6 +622,7 @@ def avaliar(o, estado, filtros):
     pontos += 4 if o["oficial"] else 0
     pontos += min(6, math.log10((o["vendidos"] or 0) + 1) * 2)
     pontos += 3 if o["menor_preco"] else 0
+    pontos += extra
     pontos += 50 if o.get("manual") else 0  # manuais têm prioridade
     return pontos, "ok"
 
@@ -633,7 +696,8 @@ def textos(o, cfg, cupom):
 
     wa = [chamada, "", f"🛒 *{titulo}*", ""]
     if o["preco_antigo"] and o["preco_antigo"] > o["preco"]:
-        wa.append(f"❌ De ~{reais(o['preco_antigo'])}~")
+        rotulo = "Preço normal" if o.get("modelo_ref") else "De"
+        wa.append(f"❌ {rotulo} ~{reais(o['preco_antigo'])}~")
     linha = f"✅ Por *{reais(o['preco'])}*"
     if o.get("desconto", 0) >= 5:
         linha += f"  ({o['desconto']}% OFF)"
@@ -653,6 +717,8 @@ def textos(o, cfg, cupom):
         extras.append("🚚 Frete grátis")
     if o["loja"] == "aliexpress":
         extras.append("📦 Envio internacional")
+    if o.get("preco_kg") and abs(o["preco_kg"] - o["preco"]) > 0.5:
+        extras.append(f"⚖️ {reais(o['preco_kg'])}/kg")
     if o["nota"]:
         extras.append(f"⭐ {o['nota']:.1f}")
     if extras:
@@ -880,7 +946,7 @@ def main():
         if ja_postado(o, estado, cfg.get("dias_sem_repetir", 4)):
             motivos["já postado"] = motivos.get("já postado", 0) + 1
             continue
-        pts, motivo = avaliar(o, estado, cfg["filtros"])
+        pts, motivo = avaliar(o, estado, {**cfg["filtros"], "melhores": cfg.get("melhores")})
         if pts is None:
             motivos[motivo] = motivos.get(motivo, 0) + 1
             continue
@@ -891,6 +957,14 @@ def main():
     # variedade: no máximo 1 por categoria por rodada
     escolhidas, cats_usadas = [], set()
     maximo = cfg.get("max_por_execucao", 3)
+    dia = estado.setdefault("dia_postagens", {"data": HOJE, "n": 0})
+    if dia.get("data") != HOJE:
+        dia.update({"data": HOJE, "n": 0})
+    limite_dia = (cfg.get("melhores") or {}).get("max_por_dia")
+    if limite_dia:
+        maximo = max(0, min(maximo, limite_dia - dia["n"]))
+        if not maximo:
+            log(f"Limite do dia atingido ({limite_dia} ofertas) — nada a postar.")
     # vagas reservadas por loja (ex.: Shopee), para não ficar só Mercado Livre
     for loja, vagas in (cfg.get("vagas_por_loja") or {}).items():
         for pts, o in boas:
@@ -930,6 +1004,7 @@ def main():
                 log("Também vai para o WhatsApp:", o["titulo"][:60])
             pacote.append(resumo_wa(o, cfg, cp))
             estado["postados"][o["id"]] = {"data": HOJE, "preco": o["preco"]}
+            dia["n"] += 1
             if o.get("manual"):
                 estado["manuais_postados"].append(o["chave_manual"])
             log("Postado:", o["titulo"][:60], reais(o["preco"]))
