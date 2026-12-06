@@ -554,7 +554,7 @@ def melhores_check(o, m):
     if not m or not m.get("ativo"):
         return True, "ok", 0
     t = sem_acento(o.get("titulo") or "").lower()
-    preco = o["preco"]
+    preco = (o.get("cupom_calc") or {}).get("unitario") or o["preco"]
     # 0) Produto já impresso / pronto (boneco, enfeite...) não é oferta de insumo
     PRONTO = r"feit[oa]s? (em|na|com) (impressora|impressao|3d|resina)|impress[oa]s? em (3d|resina)|action figure|boneco|power rangers|estatua|busto|chaveiro|topo de bolo|enfeite"
     if re.search(PRONTO, t):
@@ -664,6 +664,8 @@ def cupons_validos():
     lista = carregar_yaml("cupons.yaml", {}).get("cupons") or []
     ok = []
     for c in lista:
+        if c and not c.get("codigo") and c.get("codigos"):
+            c["codigo"] = " / ".join(str(x) for x in c["codigos"])
         if not c or not c.get("codigo"):
             continue
         if c.get("validade") and str(c["validade"]) < HOJE:
@@ -683,6 +685,28 @@ def cupom_para(o, cupons):
         if not palavras or any(sem_acento(p) in t for p in palavras):
             return c
     return None
+
+
+def calc_cupom(o, c):
+    """Cupom de % com compra mínima e limite (ex.: 8% acima de R$ 199, limite R$ 100).
+    Calcula quantas unidades precisa levar e quanto sai cada uma. None se não der."""
+    if not c or not c.get("percentual") or not o.get("preco"):
+        return None
+    p = float(o["preco"])
+    pct = float(c["percentual"]) / 100
+    minimo = float(c.get("minimo") or 0)
+    limite = float(c.get("limite") or 1e9)
+    n = max(1, math.ceil(minimo / p - 1e-9)) if minimo else 1
+    t = sem_acento(o.get("titulo") or "")
+    if n > 1 and not re.search(r"filamento|resina", t):
+        return None           # só faz sentido levar várias unidades de insumo
+    if n > int(c.get("max_unidades", 15)):
+        return None
+    total = n * p
+    desc = min(total * pct, limite)
+    return {"n": n, "total": round(total - desc, 2), "unitario": round((total - desc) / n, 2),
+            "pct": c["percentual"], "minimo": minimo, "limite": c.get("limite"),
+            "codigos": c.get("codigos") or [c["codigo"]]}
 
 
 # ---------------------------------------------------------------- mensagens
@@ -716,6 +740,14 @@ def textos(o, cfg, cupom):
     else:
         chamada = random.choice(CHAMADAS)
 
+    cc = o.get("cupom_calc")
+    if cc:
+        nome = re.sub(r"^.*?mais vendido:\s*", "", o["titulo"], flags=re.I)
+        nome = re.sub(r"^(filamento|resina)\s+(para\s+impressora\s+)?(3d\s+)?", "", nome, flags=re.I)
+        nome = re.sub(r"\b\d+([.,]\d+)?\s*(kg|g|mm)\b", " ", nome, flags=re.I)
+        curto = " ".join(re.sub(r"[^\w\s,.-]", " ", nome).split()[:4]).upper()
+        cada = " CADA" if cc["n"] > 1 else ""
+        chamada = f"🔴🔥 *{curto} POR APENAS {reais(cc['unitario'])}{cada}!* 🤯🔥"
     wa = [chamada, "", f"🛒 *{titulo}*", ""]
     if o["preco_antigo"] and o["preco_antigo"] > o["preco"]:
         rotulo = "Preço normal" if o.get("modelo_ref") else "De"
@@ -724,7 +756,21 @@ def textos(o, cfg, cupom):
     if o.get("desconto", 0) >= 5:
         linha += f"  ({o['desconto']}% OFF)"
     wa.append(linha)
-    if cupom:
+    if cc:
+        wa += ["", "🎟️ " + ("Use um dos cupons para chegar nesse valor:" if len(cc["codigos"]) > 1
+                           else "Use o cupom para chegar nesse valor:")]
+        wa += [f"✅ *{x}*" for x in cc["codigos"]]
+        regra = f"💰 {cc['pct']}% OFF"
+        if cc["minimo"]:
+            regra += f" acima de R$ {cc['minimo']:g}"
+        if cc.get("limite"):
+            regra += f", limite R$ {float(cc['limite']):g}"
+        wa += ["", regra + "!"]
+        if cc["n"] > 1:
+            wa.append(f"📦 Leve {cc['n']} unidades por *{reais(cc['total'])}*!")
+        wa.append("⏳ _Cupom pode esgotar a qualquer momento._")
+        cupom = {k: v for k, v in (cupom or {}).items() if k == "link"} or None
+    if cupom and cupom.get("codigo"):
         cod = str(cupom["codigo"])
         desc = cupom.get("descricao") or ""
         wa.append("")
@@ -732,8 +778,8 @@ def textos(o, cfg, cupom):
             wa.append(f"🎟️ Cupom: *{cod}*" + (f" — {desc}" if desc else ""))
         else:
             wa.append(f"🎟️ Use o cupom *{cod}*" + (f" — {desc}" if desc else ""))
-        if cupom.get("link"):
-            wa.append(f"🎁 Resgate o cupom aqui: {cupom['link']}")
+    if cupom and cupom.get("link"):
+        wa.append(f"🎁 Resgate o cupom aqui: {cupom['link']}")
     extras = []
     if o["frete_gratis"]:
         extras.append("🚚 Frete grátis")
@@ -815,7 +861,10 @@ def resumo_wa(o, cfg, cupom):
     if o["preco_antigo"] and o["preco_antigo"] > o["preco"]:
         preco = f"De ~{reais(o['preco_antigo'])}~ por *{reais(o['preco'])}*"
     linhas.append(preco)
-    if cupom:
+    if o.get("cupom_calc"):
+        cc = o["cupom_calc"]
+        linhas.append(f"🎟️ Com cupom *{cc['codigos'][0]}*: {reais(cc['unitario'])}" + (" cada" if cc["n"] > 1 else ""))
+    elif cupom:
         linhas.append(f"🎟️ Cupom: *{cupom['codigo']}*")
     linhas.append(f"👉 {o['link']}")
     return "\n".join(linhas)
@@ -958,6 +1007,11 @@ def main():
             vistos.add(o["id"])
             unicas.append(o)
 
+    cupons = cupons_validos()
+    for o in unicas:
+        calc = calc_cupom(o, cupom_para(o, cupons))
+        if calc and calc["unitario"] < o["preco"]:
+            o["cupom_calc"] = calc
     boas = []
     motivos = {}
     for o in unicas:
@@ -1007,7 +1061,6 @@ def main():
     log(f"{len(boas)} boas ofertas, postando {len(escolhidas)}")
 
     mensagens_admin(cfg, estado, "antes")
-    cupons = cupons_validos()
     pacote = []
     wa_cfg = cfg.get("whatsapp") or {}
     wa_dia = estado.setdefault("wa_dia", {"data": HOJE, "n": 0})
