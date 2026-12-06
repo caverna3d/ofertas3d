@@ -1038,7 +1038,11 @@ def main():
         dia.update({"data": HOJE, "n": 0})
     limite_dia = (cfg.get("melhores") or {}).get("max_por_dia")
     if limite_dia:
-        maximo = max(0, min(maximo, limite_dia - dia["n"]))
+        # espalha as ofertas pelo dia (7h às 23h) em vez de gastar tudo de manhã/tarde
+        h_ini, h_fim = 7, 23
+        frac = min(1.0, max(0.0, (AGORA.hour + AGORA.minute / 60 - h_ini + 0.5) / (h_fim - h_ini)))
+        cota_ate_agora = max(1, math.ceil(limite_dia * frac))
+        maximo = max(0, min(maximo, limite_dia - dia["n"], cota_ate_agora - dia["n"]))
         if not maximo:
             log(f"Limite do dia atingido ({limite_dia} ofertas) — nada a postar.")
     # vagas reservadas por loja (ex.: Shopee), para não ficar só Mercado Livre
