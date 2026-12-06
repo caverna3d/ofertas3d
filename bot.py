@@ -559,6 +559,13 @@ def melhores_check(o, m):
     PRONTO = r"feit[oa]s? (em|na|com) (impressora|impressao|3d|resina)|impress[oa]s? em (3d|resina)|action figure|boneco|power rangers|estatua|busto|chaveiro|topo de bolo|enfeite"
     if re.search(PRONTO, t):
         return False, "produto impresso pronto", 0
+    # Título fala em "impressão 3D" mas não é insumo/ferramenta de quem imprime (organizador, vaso, enfeite feitos em 3D)
+    INSUMO = (r"filamento|resina|impressora|bico|nozzle|hotend|extrusor|\bpei\b|mesa (magnetica|aquecida)|placa|correia"
+              r"|ventoinha|cooler|secador|dry ?box|\bcola\b|espatula|alicate|lixa|ferrament|removedor|ptfe|sensor|motor"
+              r"|driver|termistor|heater|aquecedor|lavadora|estacao de cura|\bcura\b|tinta|pincel|aerografo|primer|posca"
+              r"|retifica|estilete|pinca|rebarb|paquimetro|limpeza de bico|agulha")
+    if re.search(r"impress(ao|o|a) (em )?3d|3d print|feito em 3d", t) and not re.search(INSUMO, t):
+        return False, "produto impresso pronto", 0
     # 1) Impressoras: só abaixo do "bom preço" do modelo (compara com o preço normal real, não com o "De")
     PECA = r"bico|hotend|nozzle|placa|mesa|chapa|pei\b|extrusora|correia|ventoinha|cooler|peca|pecas|kit de|reposicao|filamento|resina|capa|suporte"
     eh_impressora = (o.get("categoria") or "").lower().startswith("impressora") or t.startswith("impressora")
