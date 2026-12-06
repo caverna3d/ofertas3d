@@ -550,6 +550,10 @@ def melhores_check(o, m):
         return True, "ok", 0
     t = sem_acento(o.get("titulo") or "").lower()
     preco = o["preco"]
+    # 0) Produto já impresso / pronto (boneco, enfeite...) não é oferta de insumo
+    PRONTO = r"feit[oa]s? (em|na|com) (impressora|impressao|3d|resina)|impress[oa]s? em (3d|resina)|action figure|boneco|power rangers|estatua|busto|chaveiro|topo de bolo|enfeite"
+    if re.search(PRONTO, t):
+        return False, "produto impresso pronto", 0
     # 1) Impressoras: só abaixo do "bom preço" do modelo (compara com o preço normal real, não com o "De")
     PECA = r"bico|hotend|nozzle|placa|mesa|chapa|pei\b|extrusora|correia|ventoinha|cooler|peca|pecas|kit de|reposicao|filamento|resina|capa|suporte"
     eh_impressora = (o.get("categoria") or "").lower().startswith("impressora") or t.startswith("impressora")
@@ -565,10 +569,16 @@ def melhores_check(o, m):
         return False, "impressora fora da lista conferida", 0
     # 2) Filamento e resina: teto de preço por kg
     if "filamento" in t or "resina" in t:
+        # acessórios que só citam filamento/resina no título (carretel vazio, lâmpada UV, secadora...)
+        NAO_MATERIAL = r"vazio|carretel|bobina vazia|suporte|secador|porta.?filamento|organizador|caixa|lampada|\bled\b|\buv\b|cura|lavadora|wash|sensor|extrusora|bico|hotend|caneta|tanque|\bvat\b|\bfep\b|filtro|miniatura|kit .*(pincel|tinta)|mangueira|fios? eletric"
+        if re.search(NAO_MATERIAL, t):
+            return False, "acessório, não é filamento/resina", 0
         for f in m.get("tetos_por_kg") or []:
             if re.search(f["regex"], t):
                 kg = _kg_do_titulo(t)
                 por_kg = preco / kg
+                if por_kg < m.get("minimo_por_kg", 35):
+                    return False, "preço por kg baixo demais (suspeito)", 0
                 if por_kg > f["max"]:
                     return False, f"{f['nome']} acima de R$ {f['max']}/kg", 0
                 o["preco_kg"] = round(por_kg, 2)
