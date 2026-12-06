@@ -301,6 +301,9 @@ def fonte_shopee(cats):
                 continue
             falhas_seguidas = 0
             for n in nodes:
+                tn = sem_acento(n.get("productName") or "")
+                if not SHOPEE_TEMA.search(tn) or SHOPEE_FORA.search(tn):
+                    continue  # a busca da Shopee devolve coisa fora do tema (ex.: bico de lava-jato)
                 preco = _preco_feed(n.get("priceMin"))  # vem como "79.9" (ponto decimal)
                 taxa = n.get("priceDiscountRate") or 0
                 antigo = round(preco / (1 - taxa / 100), 2) if preco and 0 < taxa < 95 else None
@@ -319,7 +322,7 @@ def fonte_shopee(cats):
 SHOPEE_TEMA = re.compile(
     r"filamento.*(3d|pla|petg|abs|tpu|asa|1[.,]75|silk)|(pla|petg|abs|tpu)\b.*filamento"
     r"|impressora 3d|impressao 3d|3d printer|bambu ?lab|creality|anycubic|elegoo|flashforge|kingroon|sunlu|esun|voolt3d"
-    r"|resina.*(3d|uv|lavavel|impressora|405)|hotend|nozzle|bico.*impressora 3d|(placa|mesa|chapa) pei"
+    r"|resina.*(3d|uv|lavavel|impressora|405)|hotend|nozzle.*(3d|impressora|printer|mk8|e3d|v6|bambu|ender|0[.,][2468] ?mm)|bico.*impressora 3d|(placa|mesa|chapa) pei"
     r"|aerografo|airbrush|posca|tinta.*(miniatura|modelismo|citadel|vallejo|plastimodel)"
     r"|pincel.*(miniatura|detalhe|kolinsky|modelismo)|pinceis.*(miniatura|detalhe|kolinsky|modelismo)"
     r"|secador.*filamento|dry ?box|micro ?retifica|alicate.*corte rente|lixa.*(modelismo|miniatura)")
@@ -329,7 +332,8 @@ SHOPEE_FORA = re.compile(
     r"nail|unha|maquiagem|cilios|sobrancelha|tatuagem|bolo|confeit|lampada|automotiv|farol|pingo"
     r"|porta frios|guardanapo|perfil estrutural|caneta 3d|infantil"
     r"|injector|injetor|gol |santana|parati|linha de pesca|pesca|jesus|rack|painel para tv|tv ate"
-    r"|casa de boneca|decorativo|decoracao|make me|barbearia|cabelo")
+    r"|casa de boneca|decorativo|decoracao|make me|barbearia|cabelo"
+    r"|car wash|car washer|lava ?jato|lavadora de alta|alta pressao|high pressure|pulverizador|jardim|irrigacao|mangueira|carro\b|car\b")
 
 
 def _preco_feed(v):
@@ -412,7 +416,8 @@ def fonte_shopee_feed(cats, cfg, estado):
             cache = {"data": HOJE, "itens": melhores[:200]}
             estado["shopee_feed"] = cache
     return [dict(o) for o in cache.get("itens", [])
-            if not SHOPEE_FORA.search(sem_acento(o.get("titulo") or ""))]
+            if SHOPEE_TEMA.search(sem_acento(o.get("titulo") or ""))
+            and not SHOPEE_FORA.search(sem_acento(o.get("titulo") or ""))]
 
 
 # ---------------------------------------------------------------- AliExpress (API de afiliados)
