@@ -10,10 +10,29 @@
 #  loja:     ml, shopee, amazon, tiktok ou "todas"
 #  palavras: (opcional) só aplica em produtos com essas palavras
 #  validade: AAAA-MM-DD
+#
+#  CUPOM DE % COM MÍNIMO (o robô calcula o preço final sozinho):
+#  codigos:      lista de códigos que dão o mesmo desconto
+#  percentual:   8      (8% OFF)
+#  minimo:       199    (compra mínima em R$)
+#  limite:       100    (desconto máximo em R$)
+#  max_unidades: 6      (até quantos rolos vale sugerir levar)
+#  -> a mensagem sai no estilo "PLA CINZA POR APENAS R$ 72,58 CADA!"
+#     com "Leve 3 unidades por R$ 217,74"
 # ==========================================================
 
 cupons:
-  # Exemplo (apague ou troque pelo cupom real):
+  - loja: ml
+    codigos: [OFFSEMPREML, PROMOTECH]
+    percentual: 8
+    minimo: 199
+    limite: 100
+    max_unidades: 6
+    palavras: [filamento, resina, impressora, bico, hotend, placa, tinta, pincel, aerografo, secador, alicate]
+    descricao: 8% OFF acima de R$ 199, limite R$ 100
+    validade: 2026-12-07
+
+  # Exemplo de cupom simples (sem cálculo):
   # - loja: ml
   #   codigo: FILAMENTO10
   #   descricao: 10% off em filamentos acima de R$ 100
