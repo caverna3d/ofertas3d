@@ -1,7 +1,7 @@
 {
  "dia_postagens": {
   "data": "2026-12-08",
-  "n": 4
+  "n": 5
  },
  "manuais_postados": [
   "e4aada2cedfa",
@@ -1418,7 +1418,7 @@
    "preco": 56.99
   },
   "shopee:58211633313": {
-   "data": "2026-12-03",
+   "data": "2026-12-08",
    "preco": 79.99
   },
   "shopee:58211637561": {
@@ -22523,6 +22523,6 @@
  "ultimo_resumo_cupons": "2026-12-07",
  "wa_dia": {
   "data": "2026-12-08",
-  "n": 4
+  "n": 5
  }
 }
