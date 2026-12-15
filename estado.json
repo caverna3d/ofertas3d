@@ -1,7 +1,7 @@
 {
  "dia_postagens": {
-  "data": "2026-12-14",
-  "n": 18
+  "data": "2026-12-15",
+  "n": 2
  },
  "manuais_postados": [
   "e4aada2cedfa",
@@ -1438,7 +1438,7 @@
    "preco": 149.99
   },
   "shopee:23394522956": {
-   "data": "2026-12-05",
+   "data": "2026-12-15",
    "preco": 2299.0
   },
   "shopee:23394678174": {
@@ -1830,7 +1830,7 @@
    "preco": 79.99
   },
   "shopee:58262717484": {
-   "data": "2026-12-10",
+   "data": "2026-12-15",
    "preco": 79.99
   },
   "shopee:58262839592": {
@@ -2003,6 +2003,10 @@
    [
     "2026-12-14",
     69.9
+   ],
+   [
+    "2026-12-15",
+    69.9
    ]
   ],
   "shopee:10128534932": [
@@ -2093,6 +2097,10 @@
    [
     "2026-12-03",
     41.41
+   ],
+   [
+    "2026-12-15",
+    41.41
    ]
   ],
   "shopee:10406825618": [
@@ -2111,6 +2119,10 @@
    [
     "2026-12-11",
     53.71
+   ],
+   [
+    "2026-12-15",
+    47.27
    ]
   ],
   "shopee:10406838382": [
@@ -2137,6 +2149,10 @@
    [
     "2026-12-05",
     38.95
+   ],
+   [
+    "2026-12-15",
+    34.28
    ]
   ],
   "shopee:10706835627": [
@@ -2225,6 +2241,10 @@
    [
     "2026-12-12",
     47.27
+   ],
+   [
+    "2026-12-15",
+    47.27
    ]
   ],
   "shopee:11136248832": [
@@ -2242,6 +2262,10 @@
    ],
    [
     "2026-12-13",
+    59.9
+   ],
+   [
+    "2026-12-15",
     59.9
    ]
   ],
@@ -2292,6 +2316,10 @@
    ],
    [
     "2026-12-14",
+    41.41
+   ],
+   [
+    "2026-12-15",
     41.41
    ]
   ],
@@ -2469,6 +2497,10 @@
    [
     "2026-12-10",
     169.9
+   ],
+   [
+    "2026-12-15",
+    188.62
    ]
   ],
   "shopee:14532954672": [
@@ -2483,6 +2515,12 @@
    [
     "2026-12-12",
     244.9
+   ]
+  ],
+  "shopee:14828484219": [
+   [
+    "2026-12-15",
+    34.28
    ]
   ],
   "shopee:14868603526": [
@@ -2902,6 +2940,10 @@
    ],
    [
     "2026-12-13",
+    34.28
+   ],
+   [
+    "2026-12-15",
     34.28
    ]
   ],
@@ -3409,6 +3451,10 @@
    [
     "2026-12-14",
     104.9
+   ],
+   [
+    "2026-12-15",
+    104.9
    ]
   ],
   "shopee:19245247667": [
@@ -3472,6 +3518,10 @@
    ],
    [
     "2026-12-14",
+    104.9
+   ],
+   [
+    "2026-12-15",
     104.9
    ]
   ],
@@ -3613,6 +3663,12 @@
     409.0
    ]
   ],
+  "shopee:19697993546": [
+   [
+    "2026-12-15",
+    19.9
+   ]
+  ],
   "shopee:19699312144": [
    [
     "2026-12-01",
@@ -3747,6 +3803,10 @@
    [
     "2026-12-14",
     109.9
+   ],
+   [
+    "2026-12-15",
+    109.9
    ]
   ],
   "shopee:19797663746": [
@@ -3804,6 +3864,10 @@
    ],
    [
     "2026-12-14",
+    104.9
+   ],
+   [
+    "2026-12-15",
     104.9
    ]
   ],
@@ -3883,6 +3947,12 @@
    [
     "2026-11-30",
     18.81
+   ]
+  ],
+  "shopee:19910469179": [
+   [
+    "2026-12-15",
+    34.28
    ]
   ],
   "shopee:19997868537": [
@@ -4020,6 +4090,10 @@
    ],
    [
     "2026-12-14",
+    109.9
+   ],
+   [
+    "2026-12-15",
     109.9
    ]
   ],
@@ -4205,6 +4279,10 @@
    [
     "2026-12-12",
     159.9
+   ],
+   [
+    "2026-12-15",
+    159.9
    ]
   ],
   "shopee:20197729324": [
@@ -4341,6 +4419,10 @@
    [
     "2026-12-14",
     96.6
+   ],
+   [
+    "2026-12-15",
+    96.6
    ]
   ],
   "shopee:20365029828": [
@@ -4459,6 +4541,10 @@
    [
     "2026-12-13",
     12.88
+   ],
+   [
+    "2026-12-15",
+    14.88
    ]
   ],
   "shopee:20597985864": [
@@ -4549,6 +4635,10 @@
    [
     "2026-12-14",
     369.99
+   ],
+   [
+    "2026-12-15",
+    311.99
    ]
   ],
   "shopee:20697920058": [
@@ -4628,6 +4718,10 @@
    ],
    [
     "2026-12-14",
+    69.9
+   ],
+   [
+    "2026-12-15",
     69.9
    ]
   ],
@@ -6851,6 +6945,10 @@
    [
     "2026-12-06",
     38.2
+   ],
+   [
+    "2026-12-15",
+    65.67
    ]
   ],
   "shopee:22492849545": [
@@ -6860,6 +6958,10 @@
    ],
    [
     "2026-12-12",
+    228.39
+   ],
+   [
+    "2026-12-15",
     228.39
    ]
   ],
@@ -8093,6 +8195,10 @@
    [
     "2026-12-13",
     399.0
+   ],
+   [
+    "2026-12-15",
+    399.0
    ]
   ],
   "shopee:22796197303": [
@@ -8451,6 +8557,16 @@
    [
     "2026-12-06",
     178.52
+   ],
+   [
+    "2026-12-15",
+    188.58
+   ]
+  ],
+  "shopee:22893749221": [
+   [
+    "2026-12-15",
+    46.99
    ]
   ],
   "shopee:22893821836": [
@@ -8508,6 +8624,10 @@
    ],
    [
     "2026-12-14",
+    109.9
+   ],
+   [
+    "2026-12-15",
     109.9
    ]
   ],
@@ -8609,6 +8729,10 @@
    [
     "2026-12-14",
     62.99
+   ],
+   [
+    "2026-12-15",
+    62.99
    ]
   ],
   "shopee:22894974988": [
@@ -8698,6 +8822,10 @@
    ],
    [
     "2026-12-13",
+    267.9
+   ],
+   [
+    "2026-12-15",
     267.9
    ]
   ],
@@ -8818,6 +8946,10 @@
   "shopee:22991205059": [
    [
     "2026-12-02",
+    253.95
+   ],
+   [
+    "2026-12-15",
     253.95
    ]
   ],
@@ -9056,6 +9188,10 @@
    ],
    [
     "2026-12-14",
+    108.89
+   ],
+   [
+    "2026-12-15",
     108.89
    ]
   ],
@@ -9386,6 +9522,10 @@
    ],
    [
     "2026-12-14",
+    109.9
+   ],
+   [
+    "2026-12-15",
     109.9
    ]
   ],
@@ -9937,6 +10077,10 @@
    [
     "2026-12-08",
     222.15
+   ],
+   [
+    "2026-12-15",
+    222.15
    ]
   ],
   "shopee:23197989153": [
@@ -10201,6 +10345,10 @@
    [
     "2026-12-14",
     135.9
+   ],
+   [
+    "2026-12-15",
+    135.9
    ]
   ],
   "shopee:23293956247": [
@@ -10242,6 +10390,10 @@
    ],
    [
     "2026-12-14",
+    34.28
+   ],
+   [
+    "2026-12-15",
     34.28
    ]
   ],
@@ -10509,6 +10661,10 @@
    [
     "2026-12-07",
     31.02
+   ],
+   [
+    "2026-12-15",
+    32.9
    ]
   ],
   "shopee:23299260626": [
@@ -10577,9 +10733,19 @@
     2499.0
    ]
   ],
+  "shopee:23394489623": [
+   [
+    "2026-12-15",
+    37.9
+   ]
+  ],
   "shopee:23394513456": [
    [
     "2026-12-09",
+    42.9
+   ],
+   [
+    "2026-12-15",
     42.9
    ]
   ],
@@ -10590,6 +10756,10 @@
    ],
    [
     "2026-12-05",
+    2299.0
+   ],
+   [
+    "2026-12-15",
     2299.0
    ]
   ],
@@ -10813,6 +10983,10 @@
    [
     "2026-12-14",
     29.99
+   ],
+   [
+    "2026-12-15",
+    29.99
    ]
   ],
   "shopee:23398665676": [
@@ -10837,6 +11011,10 @@
    [
     "2026-12-09",
     41.91
+   ],
+   [
+    "2026-12-15",
+    36.89
    ]
   ],
   "shopee:23398665721": [
@@ -10976,6 +11154,10 @@
    ],
    [
     "2026-12-14",
+    79.9
+   ],
+   [
+    "2026-12-15",
     79.9
    ]
   ],
@@ -11321,6 +11503,12 @@
     249.9
    ]
   ],
+  "shopee:23499673816": [
+   [
+    "2026-12-15",
+    109.9
+   ]
+  ],
   "shopee:23592668505": [
    [
     "2026-12-01",
@@ -11393,6 +11581,12 @@
    [
     "2026-12-05",
     154.99
+   ]
+  ],
+  "shopee:23594489523": [
+   [
+    "2026-12-15",
+    35.9
    ]
   ],
   "shopee:23594489626": [
@@ -11526,6 +11720,10 @@
    ],
    [
     "2026-12-14",
+    86.72
+   ],
+   [
+    "2026-12-15",
     86.72
    ]
   ],
@@ -12073,6 +12271,10 @@
    [
     "2026-12-14",
     57.99
+   ],
+   [
+    "2026-12-15",
+    57.99
    ]
   ],
   "shopee:23699677823": [
@@ -12131,6 +12333,16 @@
    [
     "2026-12-14",
     89.99
+   ],
+   [
+    "2026-12-15",
+    89.99
+   ]
+  ],
+  "shopee:23715064227": [
+   [
+    "2026-12-15",
+    20.49
    ]
   ],
   "shopee:23791960254": [
@@ -12598,6 +12810,10 @@
    ],
    [
     "2026-12-14",
+    219.99
+   ],
+   [
+    "2026-12-15",
     219.99
    ]
   ],
@@ -13277,6 +13493,12 @@
     179.0
    ]
   ],
+  "shopee:25845294415": [
+   [
+    "2026-12-15",
+    19.95
+   ]
+  ],
   "shopee:25937354769": [
    [
     "2026-12-01",
@@ -13418,6 +13640,10 @@
    ],
    [
     "2026-12-13",
+    10.88
+   ],
+   [
+    "2026-12-15",
     10.88
    ]
   ],
@@ -13891,6 +14117,10 @@
    [
     "2026-12-13",
     119.0
+   ],
+   [
+    "2026-12-15",
+    119.0
    ]
   ],
   "shopee:3944437165": [
@@ -13952,6 +14182,10 @@
    ],
    [
     "2026-12-14",
+    125.8
+   ],
+   [
+    "2026-12-15",
     125.8
    ]
   ],
@@ -14034,6 +14268,10 @@
    ],
    [
     "2026-12-14",
+    119.9
+   ],
+   [
+    "2026-12-15",
     119.9
    ]
   ],
@@ -14239,6 +14477,12 @@
     28.79
    ]
   ],
+  "shopee:42875839759": [
+   [
+    "2026-12-15",
+    14.0
+   ]
+  ],
   "shopee:42885270823": [
    [
     "2026-12-01",
@@ -14287,6 +14531,12 @@
    [
     "2026-12-13",
     95.93
+   ]
+  ],
+  "shopee:43384982401": [
+   [
+    "2026-12-15",
+    15.79
    ]
   ],
   "shopee:43434841813": [
@@ -14671,6 +14921,12 @@
    [
     "2026-12-13",
     60.79
+   ]
+  ],
+  "shopee:44618544063": [
+   [
+    "2026-12-15",
+    87.9
    ]
   ],
   "shopee:44669563406": [
@@ -15377,6 +15633,10 @@
    [
     "2026-12-14",
     78.88
+   ],
+   [
+    "2026-12-15",
+    69.9
    ]
   ],
   "shopee:46669337566": [
@@ -15526,6 +15786,10 @@
    ],
    [
     "2026-12-14",
+    179.9
+   ],
+   [
+    "2026-12-15",
     179.9
    ]
   ],
@@ -16137,6 +16401,10 @@
    [
     "2026-12-10",
     729.9
+   ],
+   [
+    "2026-12-15",
+    729.9
    ]
   ],
   "shopee:49669501121": [
@@ -16229,6 +16497,12 @@
     145.19
    ]
   ],
+  "shopee:50072284029": [
+   [
+    "2026-12-15",
+    109.0
+   ]
+  ],
   "shopee:50106087013": [
    [
     "2026-12-01",
@@ -16280,6 +16554,10 @@
    ],
    [
     "2026-12-14",
+    119.0
+   ],
+   [
+    "2026-12-15",
     119.0
    ]
   ],
@@ -16623,6 +16901,10 @@
    [
     "2026-12-14",
     81.9
+   ],
+   [
+    "2026-12-15",
+    81.9
    ]
   ],
   "shopee:50864773824": [
@@ -16741,6 +17023,12 @@
     27.08
    ]
   ],
+  "shopee:51166158070": [
+   [
+    "2026-12-15",
+    4429.0
+   ]
+  ],
   "shopee:51214786833": [
    [
     "2026-12-02",
@@ -16748,6 +17036,10 @@
    ],
    [
     "2026-12-04",
+    173.9
+   ],
+   [
+    "2026-12-15",
     173.9
    ]
   ],
@@ -17699,6 +17991,10 @@
    [
     "2026-12-12",
     147.04
+   ],
+   [
+    "2026-12-15",
+    147.04
    ]
   ],
   "shopee:54201405857": [
@@ -17774,6 +18070,10 @@
    ],
    [
     "2026-12-11",
+    175.0
+   ],
+   [
+    "2026-12-15",
     175.0
    ]
   ],
@@ -17870,6 +18170,10 @@
    ],
    [
     "2026-12-14",
+    114.0
+   ],
+   [
+    "2026-12-15",
     114.0
    ]
   ],
@@ -18413,6 +18717,10 @@
    [
     "2026-12-08",
     111.98
+   ],
+   [
+    "2026-12-15",
+    111.98
    ]
   ],
   "shopee:56160127408": [
@@ -18755,6 +19063,10 @@
    [
     "2026-12-14",
     109.99
+   ],
+   [
+    "2026-12-15",
+    109.99
    ]
   ],
   "shopee:57051312627": [
@@ -18784,6 +19096,10 @@
    ],
    [
     "2026-12-14",
+    109.9
+   ],
+   [
+    "2026-12-15",
     109.9
    ]
   ],
@@ -18842,6 +19158,10 @@
    ],
    [
     "2026-12-14",
+    109.9
+   ],
+   [
+    "2026-12-15",
     109.9
    ]
   ],
@@ -19193,6 +19513,10 @@
    [
     "2026-12-14",
     65.8
+   ],
+   [
+    "2026-12-15",
+    67.9
    ]
   ],
   "shopee:58200723029": [
@@ -19390,6 +19714,10 @@
   "shopee:58202402953": [
    [
     "2026-11-30",
+    459.9
+   ],
+   [
+    "2026-12-15",
     459.9
    ]
   ],
@@ -20137,6 +20465,10 @@
    [
     "2026-12-12",
     24.8
+   ],
+   [
+    "2026-12-15",
+    24.8
    ]
   ],
   "shopee:58205943075": [
@@ -20481,6 +20813,10 @@
    [
     "2026-12-14",
     57.9
+   ],
+   [
+    "2026-12-15",
+    57.9
    ]
   ],
   "shopee:58207125726": [
@@ -20607,6 +20943,10 @@
    [
     "2026-12-14",
     63.49
+   ],
+   [
+    "2026-12-15",
+    110.0
    ]
   ],
   "shopee:58207469053": [
@@ -20994,6 +21334,10 @@
    ],
    [
     "2026-12-14",
+    128.16
+   ],
+   [
+    "2026-12-15",
     128.16
    ]
   ],
@@ -21467,6 +21811,10 @@
    [
     "2026-12-14",
     79.99
+   ],
+   [
+    "2026-12-15",
+    79.99
    ]
   ],
   "shopee:58211637561": [
@@ -21524,6 +21872,10 @@
    ],
    [
     "2026-12-14",
+    79.99
+   ],
+   [
+    "2026-12-15",
     79.99
    ]
   ],
@@ -21583,6 +21935,10 @@
    [
     "2026-12-14",
     79.99
+   ],
+   [
+    "2026-12-15",
+    79.99
    ]
   ],
   "shopee:58211643043": [
@@ -21641,6 +21997,10 @@
    [
     "2026-12-14",
     57.99
+   ],
+   [
+    "2026-12-15",
+    57.99
    ]
   ],
   "shopee:58211647742": [
@@ -21698,6 +22058,10 @@
    ],
    [
     "2026-12-14",
+    57.99
+   ],
+   [
+    "2026-12-15",
     57.99
    ]
   ],
@@ -21864,6 +22228,10 @@
    ],
    [
     "2026-12-14",
+    56.8
+   ],
+   [
+    "2026-12-15",
     56.8
    ]
   ],
@@ -22275,6 +22643,10 @@
    [
     "2026-12-14",
     899.0
+   ],
+   [
+    "2026-12-15",
+    899.0
    ]
   ],
   "shopee:58214291352": [
@@ -22422,6 +22794,10 @@
    ],
    [
     "2026-12-14",
+    126.89
+   ],
+   [
+    "2026-12-15",
     126.89
    ]
   ],
@@ -22689,6 +23065,10 @@
    [
     "2026-12-14",
     79.99
+   ],
+   [
+    "2026-12-15",
+    79.99
    ]
   ],
   "shopee:58215536375": [
@@ -22873,6 +23253,10 @@
    [
     "2026-12-14",
     109.99
+   ],
+   [
+    "2026-12-15",
+    109.99
    ]
   ],
   "shopee:58215867066": [
@@ -22936,6 +23320,10 @@
    ],
    [
     "2026-12-09",
+    154.99
+   ],
+   [
+    "2026-12-15",
     154.99
    ]
   ],
@@ -23135,6 +23523,10 @@
    [
     "2026-12-14",
     57.99
+   ],
+   [
+    "2026-12-15",
+    57.99
    ]
   ],
   "shopee:58216921186": [
@@ -23193,6 +23585,10 @@
    [
     "2026-12-14",
     57.99
+   ],
+   [
+    "2026-12-15",
+    57.99
    ]
   ],
   "shopee:58216921197": [
@@ -23250,6 +23646,10 @@
    ],
    [
     "2026-12-14",
+    57.99
+   ],
+   [
+    "2026-12-15",
     57.99
    ]
   ],
@@ -24195,6 +24595,12 @@
     979.0
    ]
   ],
+  "shopee:58219541860": [
+   [
+    "2026-12-15",
+    77.42
+   ]
+  ],
   "shopee:58219593272": [
    [
     "2026-12-01",
@@ -24250,6 +24656,10 @@
    ],
    [
     "2026-12-14",
+    65.9
+   ],
+   [
+    "2026-12-15",
     65.9
    ]
   ],
@@ -24669,6 +25079,10 @@
    [
     "2026-12-14",
     576.79
+   ],
+   [
+    "2026-12-15",
+    576.79
    ]
   ],
   "shopee:58220168883": [
@@ -24991,6 +25405,16 @@
    [
     "2026-12-14",
     65.9
+   ],
+   [
+    "2026-12-15",
+    65.9
+   ]
+  ],
+  "shopee:58220809759": [
+   [
+    "2026-12-15",
+    74.9
    ]
   ],
   "shopee:58220958736": [
@@ -25181,6 +25605,10 @@
    [
     "2026-12-14",
     79.9
+   ],
+   [
+    "2026-12-15",
+    79.9
    ]
   ],
   "shopee:58221164380": [
@@ -25239,6 +25667,10 @@
    [
     "2026-12-14",
     79.58
+   ],
+   [
+    "2026-12-15",
+    79.58
    ]
   ],
   "shopee:58221168330": [
@@ -25296,6 +25728,10 @@
    ],
    [
     "2026-12-14",
+    79.9
+   ],
+   [
+    "2026-12-15",
     79.9
    ]
   ],
@@ -25360,6 +25796,10 @@
    ],
    [
     "2026-12-14",
+    67.9
+   ],
+   [
+    "2026-12-15",
     67.9
    ]
   ],
@@ -25565,6 +26005,10 @@
    [
     "2026-12-14",
     59.99
+   ],
+   [
+    "2026-12-15",
+    59.99
    ]
   ],
   "shopee:58222177095": [
@@ -25724,6 +26168,10 @@
    ],
    [
     "2026-12-11",
+    37.9
+   ],
+   [
+    "2026-12-15",
     37.9
    ]
   ],
@@ -25942,6 +26390,10 @@
    ],
    [
     "2026-12-09",
+    32.9
+   ],
+   [
+    "2026-12-15",
     32.9
    ]
   ],
@@ -26444,6 +26896,10 @@
    ],
    [
     "2026-12-14",
+    89.7
+   ],
+   [
+    "2026-12-15",
     89.7
    ]
   ],
@@ -27057,6 +27513,12 @@
     999.0
    ]
   ],
+  "shopee:58258802848": [
+   [
+    "2026-12-15",
+    15.88
+   ]
+  ],
   "shopee:58258803040": [
    [
     "2026-12-13",
@@ -27181,6 +27643,12 @@
     20.9
    ]
   ],
+  "shopee:58259943988": [
+   [
+    "2026-12-15",
+    79.9
+   ]
+  ],
   "shopee:58259954226": [
    [
     "2026-12-01",
@@ -27297,6 +27765,10 @@
    [
     "2026-12-14",
     11653.9
+   ],
+   [
+    "2026-12-15",
+    11653.9
    ]
   ],
   "shopee:58260649077": [
@@ -27385,6 +27857,10 @@
    [
     "2026-12-14",
     60.99
+   ],
+   [
+    "2026-12-15",
+    60.99
    ]
   ],
   "shopee:58261972168": [
@@ -27448,6 +27924,10 @@
   "shopee:58262181996": [
    [
     "2026-12-09",
+    2319.0
+   ],
+   [
+    "2026-12-15",
     2319.0
    ]
   ],
@@ -27700,6 +28180,10 @@
    ],
    [
     "2026-12-14",
+    79.99
+   ],
+   [
+    "2026-12-15",
     79.99
    ]
   ],
@@ -28363,6 +28847,12 @@
     35.0
    ]
   ],
+  "shopee:58265247814": [
+   [
+    "2026-12-15",
+    95.0
+   ]
+  ],
   "shopee:58265249831": [
    [
     "2026-12-01",
@@ -28721,6 +29211,10 @@
    [
     "2026-12-14",
     112.9
+   ],
+   [
+    "2026-12-15",
+    112.9
    ]
   ],
   "shopee:58266240143": [
@@ -28909,6 +29403,12 @@
    [
     "2026-12-13",
     24.99
+   ]
+  ],
+  "shopee:58267323414": [
+   [
+    "2026-12-15",
+    399.0
    ]
   ],
   "shopee:58267382573": [
@@ -29311,6 +29811,10 @@
    [
     "2026-12-14",
     87.9
+   ],
+   [
+    "2026-12-15",
+    87.9
    ]
   ],
   "shopee:58268539027": [
@@ -29374,6 +29878,10 @@
    ],
    [
     "2026-12-14",
+    56.8
+   ],
+   [
+    "2026-12-15",
     56.8
    ]
   ],
@@ -29550,6 +30058,10 @@
    ],
    [
     "2026-12-13",
+    16.9
+   ],
+   [
+    "2026-12-15",
     16.9
    ]
   ],
@@ -29836,6 +30348,10 @@
    ],
    [
     "2026-12-14",
+    119.0
+   ],
+   [
+    "2026-12-15",
     119.0
    ]
   ],
@@ -30277,6 +30793,10 @@
    [
     "2026-12-14",
     79.97
+   ],
+   [
+    "2026-12-15",
+    79.97
    ]
   ],
   "shopee:58270844380": [
@@ -30577,6 +31097,10 @@
    [
     "2026-12-14",
     79.9
+   ],
+   [
+    "2026-12-15",
+    79.9
    ]
   ],
   "shopee:58271220112": [
@@ -30640,6 +31164,10 @@
    ],
    [
     "2026-12-14",
+    79.97
+   ],
+   [
+    "2026-12-15",
     79.97
    ]
   ],
@@ -30751,6 +31279,10 @@
    [
     "2026-12-14",
     79.99
+   ],
+   [
+    "2026-12-15",
+    79.99
    ]
   ],
   "shopee:58271536487": [
@@ -30808,6 +31340,10 @@
    ],
    [
     "2026-12-14",
+    79.99
+   ],
+   [
+    "2026-12-15",
     79.99
    ]
   ],
@@ -31165,6 +31701,10 @@
    [
     "2026-12-10",
     36.49
+   ],
+   [
+    "2026-12-15",
+    32.12
    ]
   ],
   "shopee:5990014516": [
@@ -31217,6 +31757,12 @@
    [
     "2026-11-30",
     145.0
+   ]
+  ],
+  "shopee:6769268422": [
+   [
+    "2026-12-15",
+    19.7
    ]
   ],
   "shopee:6853832032": [
@@ -31346,6 +31892,10 @@
    ],
    [
     "2026-12-09",
+    359.0
+   ],
+   [
+    "2026-12-15",
     359.0
    ]
   ],
@@ -31483,6 +32033,10 @@
    [
     "2026-12-13",
     57.45
+   ],
+   [
+    "2026-12-15",
+    57.45
    ]
   ],
   "shopee:8670388369": [
@@ -31533,6 +32087,10 @@
    [
     "2026-12-14",
     379.9
+   ],
+   [
+    "2026-12-15",
+    379.9
    ]
   ],
   "shopee:8957133914": [
@@ -31565,6 +32123,10 @@
    [
     "2026-12-10",
     36.49
+   ],
+   [
+    "2026-12-15",
+    32.12
    ]
   ],
   "shopee:8993780596": [
@@ -31665,6 +32227,12 @@
     36.45
    ]
   ],
+  "shopee:9814628843": [
+   [
+    "2026-12-15",
+    20.0
+   ]
+  ],
   "shopee:9859463257": [
    [
     "2026-12-02",
@@ -31731,36 +32299,36 @@
   ]
  },
  "shopee_feed": {
-  "data": "2026-12-14",
+  "data": "2026-12-15",
   "itens": [
    {
-    "categoria": "Filamentos",
+    "categoria": "Bancada (mesa e cadeira)",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:42986700300",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l4-mw6oeec3ny8204",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1586952569%2F42986700300&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:43384982401",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257u-mu12o99q39c16c",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F427567330%2F43384982401&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.9,
+    "nota": 4.72,
     "oficial": false,
-    "preco": 76.99,
-    "preco_antigo": 300.0,
-    "titulo": "Caixa Porta Filamento Impressora 3D 1,75mm com Dessecante e Termohigrômetro 24x20x8cm 6pcs",
+    "preco": 15.79,
+    "preco_antigo": 104.78,
+    "titulo": "Máscara De Brincadeira Engraçada GUOGUI , Equitação De Motocicleta De Tamanho Unissex Com Impressão 3D Facial De Esqui P",
     "vendidos": null
    },
    {
-    "categoria": "Filamentos",
+    "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:52771501215",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-mw6o6nqhrpq8c5",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1586952569%2F52771501215&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:26674578270",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m5eeo080jiyacb",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F441005685%2F26674578270&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.43,
+    "nota": 4.79,
     "oficial": false,
-    "preco": 76.99,
-    "preco_antigo": 300.0,
-    "titulo": "Caixa Porta Filamento Impressora 3D 1,75mm com Dessecante e Termohigrômetro 24x20x8cm 2pcs",
+    "preco": 10.88,
+    "preco_antigo": 66.0,
+    "titulo": "Kit 3/6/9/12 Caneta Marcador Permanente Colorido Acrílica Tipo Posca Para Cerâmica Metal Tecido Desenho",
     "vendidos": null
    },
    {
@@ -31779,228 +32347,123 @@
     "vendidos": null
    },
    {
-    "categoria": "Impressoras 3D",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:58209821775",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mg-mnmqtqrbql1eef",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F58209821775&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.91,
-    "oficial": true,
-    "preco": 5199.0,
-    "preco_antigo": 20000.0,
-    "titulo": "Creality K2 Combo impressora 3d profissional com CFS Oficial 127-220V - IA, 600mm/s, Alta Precisão",
-    "vendidos": null
-   },
-   {
     "categoria": "Filamentos",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58273662388",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ap-mvtab0ths3y822",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1884655295%2F58273662388&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": false,
-    "preco": 79.9,
-    "preco_antigo": 299.0,
-    "titulo": "Filamento PLA Silk 1,75mm 1kg Brilhante para Impressão 3D, Efeito Seda em Miniaturas, Vasos e Presentes Personalizados",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:22697349085",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lrqbc8ixh6wr2f",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F511410160%2F22697349085&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.78,
-    "oficial": true,
-    "preco": 27.97,
-    "preco_antigo": 99.9,
-    "titulo": "Kit Saco a Vacuo para Filamento Impressora 3D Proteção Contra Humidade + Bomba Manual",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:22298966384",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mf7y5at2zjlz92",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F22298966384&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.94,
-    "oficial": true,
-    "preco": 92.9,
-    "preco_antigo": 299.0,
-    "titulo": "Creality CR-PETG Filamento Impressora 3D / 1.75MM / 1KG alta qualidade",
-    "vendidos": null
-   },
-   {
-    "categoria": "Impressoras 3D",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:58272421673",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-mv796vyodmo3a1",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F58272421673&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:22795217353",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mt9c7bo6ybcx39",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F22795217353&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
-    "preco": 7349.0,
-    "preco_antigo": 20000.0,
-    "titulo": "Oficial Creality K2 Pro Combo Impressora 3D profissional ≤600 mm/s área 300×300×300mm Bivolt",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:44766451911",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258m-ms63vq2qb85j11",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F721033344%2F44766451911&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 69.96,
-    "preco_antigo": 180.0,
-    "titulo": "Filamento PETG Para Impressão 3D - MASTERPRINT Cor:Preto",
+    "preco": 399.0,
+    "preco_antigo": 1500.0,
+    "titulo": "Creality Hyper PETG filamento impressora 3d Alta velocidade Não entope o bico 1.75mm - 4kg",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:18399335319",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-ly6migxgwr1hd2",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F441005685%2F18399335319&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:20597603434",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lrstx8jgnx8t16",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F441005685%2F20597603434&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.87,
+    "oficial": false,
+    "preco": 14.88,
+    "preco_antigo": 45.0,
+    "titulo": "Kit 12/24/36 Caneta Tipo Posca Colorida Cerâmica Madeira Metais Tecido Tênis",
+    "vendidos": null
+   },
+   {
+    "categoria": "Impressoras 3D",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:23394522956",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mftg3sdr1p1j85",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F23394522956&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 2299.0,
+    "preco_antigo": 6000.0,
+    "titulo": "Creality CFS impressora 3d sistema multicolor Compatível K2/K2 SE/K2 Pro/K2 Plus/Hi",
+    "vendidos": null
+   },
+   {
+    "categoria": "Resinas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:51166158070",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825aa-mrzttq1dljpcc8",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F898761179%2F51166158070&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 4429.0,
+    "preco_antigo": 9882.0,
+    "titulo": "Impressora 3d de Resina Creality Halot X1 Combo",
+    "vendidos": null
+   },
+   {
+    "categoria": "Impressoras 3D",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58214282233",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lv-mqo6qp1aqpz5ba",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F58214282233&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.95,
+    "oficial": true,
+    "preco": 899.0,
+    "preco_antigo": 2000.0,
+    "titulo": "Creality Soleyin Ultra PLA 1.75mm Filamento Impressora 3D （12kg ）",
+    "vendidos": null
+   },
+   {
+    "categoria": "Aerógrafo",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58205920540",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825zo-ml6t78ff3sw072",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1235674886%2F58205920540&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 4.86,
     "oficial": false,
+    "preco": 24.8,
+    "preco_antigo": 48.9,
+    "titulo": "Agulhas Para Aerógrafo 0.3 mm Universal Profissional bico",
+    "vendidos": null
+   },
+   {
+    "categoria": "Resinas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58258802848",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-81zw6-mn1i7o6vbtaefa",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1334352721%2F58258802848&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.93,
+    "oficial": false,
     "preco": 15.88,
-    "preco_antigo": 39.99,
-    "titulo": "Kit 12/24/36/48 Caneta Tinta Permanente Colorida À Prova D'água Tipo Posca Colorida Cerâmica Madeira Metais Tecido Tênis",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:22894447905",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mf84tl3apmh068",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F22894447905&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.94,
-    "oficial": true,
-    "preco": 329.0,
-    "preco_antigo": 800.0,
-    "titulo": "Creality CR-PETG Filamento 4 pcs Impressora 3D / 1.75MM / 4KG alta qualidade",
+    "preco_antigo": 29.99,
+    "titulo": "Caixa 12 Grade Resina Bowknot Prego Encantos 3D Colorido Misturado Decoraçõe Da Arte Do Prego Ferramenta Manicure",
     "vendidos": null
    },
    {
     "categoria": "Resinas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:48716172917",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b4-mrzter9fszy9fa",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F898761179%2F48716172917&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:25845294415",
+    "imagem": "https://cf.shopee.com.br/file/br-11134201-820lb-mqyat6t6nwue72",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1090044643%2F25845294415&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 2499.0,
-    "preco_antigo": 6023.0,
-    "titulo": "Impressora 3d Creality Resina Halot Mage S",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:55916431722",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ba-ms63vvxpixok06",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F721033344%2F55916431722&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 74.96,
-    "preco_antigo": 180.0,
-    "titulo": "Filamento PETG Para Impressão 3D - MASTERPRINT Cor:roxo",
-    "vendidos": null
-   },
-   {
-    "categoria": "Impressoras 3D",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:58266015411",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820md-mrs6jx0qi1vp7a",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F58266015411&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 998.0,
-    "preco_antigo": 2000.0,
-    "titulo": "Creality 12Kg Hyper PETG Filamento Impressora 3D oficial 300mm/s 1.75mm - FDM Impressão mais rápida",
-    "vendidos": null
-   },
-   {
-    "categoria": "Impressoras 3D",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:22099175465",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mh0aazsfxngkdd",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1597504612%2F22099175465&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.9,
-    "oficial": true,
-    "preco": 1998.0,
-    "preco_antigo": 4000.0,
-    "titulo": "Creality Ender-3 V3 SE/Ender-3 V3 KE filamento Impressora 3D Alta Velocidade Extrusora Direta",
-    "vendidos": null
-   },
-   {
-    "categoria": "Peças e upgrades",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:58273475848",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ac-mvpsb2k8d1c596",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1321278342%2F58273475848&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
+    "nota": 4.92,
     "oficial": false,
-    "preco": 79.99,
-    "preco_antigo": 159.99,
-    "titulo": "Placa Build Plate 3D Dupla Face Aço Mola 235/257mm PEI PEO PET PEY Compatível Bambu Lab Ender",
-    "vendidos": null
-   },
-   {
-    "categoria": "Resinas",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:58253321650",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjifuwjmx0qp17",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1027399414%2F58253321650&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 476.9,
-    "preco_antigo": 819.9,
-    "titulo": "Resina Impermeabilizante Coral Proteção Sol&chuva 18l Cores Cor Incolor Incolor",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:54619299946",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lx-mukwsa0u7rb4b7",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1605407220%2F54619299946&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": false,
-    "preco": 99.99,
-    "preco_antigo": 170.0,
-    "titulo": "Filamento PLA Transparente 1kg 1,75mm para Impressora 3D",
+    "preco": 19.95,
+    "preco_antigo": 34.36,
+    "titulo": "(duyonglin111) Bandeja De Armazenamento De Bolhas Molde De Silicone DIY Resina Gesso Fundição De Presente Nuvem Redonda",
     "vendidos": null
    },
    {
@@ -32019,48 +32482,108 @@
     "vendidos": null
    },
    {
+    "categoria": "Resinas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:22893010041",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m9-moxx4opxdou81d",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F800925303%2F22893010041&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.78,
+    "oficial": true,
+    "preco": 188.58,
+    "preco_antigo": 269.39,
+    "titulo": "Resina Coral Sol & Chuva Resina Impermeável Resina Telhados 3,6l Resina Impermeabilizante",
+    "vendidos": null
+   },
+   {
     "categoria": "Ferramentas e acabamento",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58214137274",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b9-muo9ri11tamcc7",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1321278342%2F58214137274&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:22492849545",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l5-mu4yv2wlbtoje0",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1177369665%2F22492849545&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 5.0,
-    "oficial": false,
-    "preco": 129.98,
-    "preco_antigo": 200.99,
-    "titulo": "Kit 43 Ferramentas Acabamento Impressão 3D Alicate Multifuncional Pinça Mini Multiuso Com Estojo Armazenagem Portátil",
+    "nota": 4.92,
+    "oficial": true,
+    "preco": 228.39,
+    "preco_antigo": 319.0,
+    "titulo": "Micro Retífica Profissional 400W Com Eixo Flexível Maleta com 210 Peças",
     "vendidos": null
    },
    {
     "categoria": "Filamentos",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:48817206077",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-msm5mi208kxybf",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F482127339%2F48817206077&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:58216376930",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258z-ms06e5ey2ku9e3",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1552226494%2F58216376930&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.88,
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 154.99,
+    "preco_antigo": 211.75,
+    "titulo": "Filamento Bambu Lab Pla Lite, 1,75mm, 1Kg, Com Carretel Reutilizável, Branco, A18-W0-1.75-1000-SPL",
+    "vendidos": null
+   },
+   {
+    "categoria": "Filamentos",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58266222160",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258k-mrvss57a43d3d3",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1919119026%2F58266222160&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.97,
     "oficial": false,
-    "preco": 62.9,
-    "preco_antigo": 94.9,
-    "titulo": "Filamento PLA/ PETG Masterprint 1KG 1,75mm para Impressora 3D Alta Qualidade Diversas Cores",
+    "preco": 112.9,
+    "preco_antigo": 149.9,
+    "titulo": "Filamento Bambu Lab 3d Pla Lite 1kg Varias Cores (NÃO ACOMPANHA CARRETEL)",
+    "vendidos": null
+   },
+   {
+    "categoria": "Bancada (mesa e cadeira)",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58220809759",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m5-muhwbb8mvrpea8",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F397700190%2F58220809759&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.83,
+    "oficial": false,
+    "preco": 74.9,
+    "preco_antigo": 98.99,
+    "titulo": "Suporte Organizador para Livros de Mesa Estante Porta Livros Fácil de Montar por Encaixe Impressão 3D",
     "vendidos": null
    },
    {
     "categoria": "Ferramentas e acabamento",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:23098401054",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7ratk-ma45letijoova3",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1062544851%2F23098401054&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:11136248832",
+    "imagem": "https://cf.shopee.com.br/file/dde4891132cb47f1da54fcd75d6d3252",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F360012700%2F11136248832&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
-    "preco": 279.9,
-    "preco_antigo": 369.9,
-    "titulo": "Micro Retífica Mondial Power Tools FMR-02",
+    "preco": 59.9,
+    "preco_antigo": 78.12,
+    "titulo": "Kit Para Micro Retifica Disco Corte Serra Haste",
+    "vendidos": null
+   },
+   {
+    "categoria": "Ferramentas e acabamento",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58202402953",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8261x-mmamkc0h7t37f1",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1617570446%2F58202402953&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.56,
+    "oficial": true,
+    "preco": 459.9,
+    "preco_antigo": 599.0,
+    "titulo": "Kit Micro Retífica Profissional Dremel 120w 3000 N/200 Com 200 Acessórios",
     "vendidos": null
    },
    {
@@ -32082,6 +32605,51 @@
     "categoria": "Filamentos",
     "cupom": null,
     "frete_gratis": false,
+    "id": "shopee:56067840401",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259u-mt4ostsz356pf6",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F312820805%2F56067840401&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 111.98,
+    "preco_antigo": 139.99,
+    "titulo": "Filamento PLA Lite Flashforge 1Kg 1.75mm Alta Qualidade Impressora 3D Fácil Impressão Sem Entupir",
+    "vendidos": null
+   },
+   {
+    "categoria": "Filamentos",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:54319360441",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mc-muecksndzm6bcd",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1001075556%2F54319360441&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 175.0,
+    "preco_antigo": 218.75,
+    "titulo": "Filamento 3D Bambu Lab PLA Basic, 1kg, Com Carretel, Cores - ORIGINAL",
+    "vendidos": null
+   },
+   {
+    "categoria": "Filamentos",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:50072284029",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ah-mvzgicolbh1fff",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1001075556%2F50072284029&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 109.0,
+    "preco_antigo": 136.25,
+    "titulo": "Filamento 3D PLA+ X-Full, 1 kg, 1,75mm, Com Carretel, Cores",
+    "vendidos": null
+   },
+   {
+    "categoria": "Filamentos",
+    "cupom": null,
+    "frete_gratis": false,
     "id": "shopee:50168379821",
     "imagem": "https://cf.shopee.com.br/file/sg-11134201-82585-mti7ba7gbe2v07",
     "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1001075556%2F50168379821&affiliate_id=18337641327&sub_id=caverna3d",
@@ -32094,93 +32662,33 @@
     "vendidos": null
    },
    {
-    "categoria": "Impressoras 3D",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:51371728111",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lo-mvky2twnhvcy9a",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1001075556%2F51371728111&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 3649.0,
-    "preco_antigo": 4561.25,
-    "titulo": "Impressora 3D Anycubic Kobra X, Bivolt, Área de Impressão 260x260x260mm, Wi-Fi, Branco",
-    "vendidos": null
-   },
-   {
     "categoria": "Aerógrafo",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:3944437165",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ls-mqf7tqk4kt1e1b",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F283838689%2F3944437165&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:3544438049",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-mqf7tqk4jegy7f",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F283838689%2F3544438049&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.85,
+    "nota": 4.94,
     "oficial": true,
     "preco": 119.0,
     "preco_antigo": 145.0,
-    "titulo": "Aerografo 0,35mm Dupla Ação Com Dois Copos WWSoldas",
+    "titulo": "Aerografo Profissional 0,35mm - Dois Copos Caneca Dupla Ação  - WWS",
     "vendidos": null
    },
    {
-    "categoria": "Filamentos",
+    "categoria": "Ferramentas e acabamento",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:50618072277",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825au-mtbdhfiqp89293",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1001075556%2F50618072277&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:58269154226",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m0-mtnvjnod8tfl01",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F979730489%2F58269154226&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.89,
+    "nota": 4.81,
     "oficial": true,
-    "preco": 130.0,
-    "preco_antigo": 157.5,
-    "titulo": "Filamento 3D Bambu Lab PLA Lite, 1kg, Com Carretel, Cores - ORIGINAL",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:55868076070",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a1-mtba3a1o43rdd8",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1001075556%2F55868076070&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.67,
-    "oficial": true,
-    "preco": 130.0,
-    "preco_antigo": 157.5,
-    "titulo": "Filamento 3D Bambu Lab PLA Lite, 1kg, Preto, Com Carretel, A18-K0-1.75-1000-SPL",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:58217375415",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b2-mslqjf81zwg482",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1552226494%2F58217375415&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 154.99,
-    "preco_antigo": 186.98,
-    "titulo": "Filamento Bambu Lab Pla Lite, 1,75mm, 1Kg, Azul, Com Carretel Reutilizável, A18-B1-1.75-1000-SPL",
-    "vendidos": null
-   },
-   {
-    "categoria": "Canetas acrílicas",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:47420237501",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l4-muwaay2qcav5c7",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1551668668%2F47420237501&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": false,
-    "preco": 32.9,
-    "preco_antigo": 38.9,
-    "titulo": "Caneta Marcador Posca Branca Uni PC-1M PC-3M PC-5M Ponta Fina Média Grossa Arte Desenho Pintura Artesanato",
+    "preco": 16.9,
+    "preco_antigo": 20.0,
+    "titulo": "Adaptador Disco de Corte Kit Serra HSS ou Kit Diamantado para Micro Retífica",
     "vendidos": null
    },
    {
@@ -32196,6 +32704,111 @@
     "preco": 125.8,
     "preco_antigo": 148.0,
     "titulo": "Filamento para Impressora 3D Creality Ender PLA+ 1.75mm Preto 1 Kg",
+    "vendidos": null
+   },
+   {
+    "categoria": "Aerógrafo",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:23197989150",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdxi-m1mvcdwk76m797",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F939446263%2F23197989150&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.9,
+    "oficial": true,
+    "preco": 222.15,
+    "preco_antigo": 260.6,
+    "titulo": "Aerógrafo Com Acessórios 15 Peças Vonder",
+    "vendidos": null
+   },
+   {
+    "categoria": "Resinas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:23715064227",
+    "imagem": "https://cf.shopee.com.br/file/br-11134201-22120-oc11kkrj5nlvde",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F408128510%2F23715064227&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.64,
+    "oficial": true,
+    "preco": 20.49,
+    "preco_antigo": 23.9,
+    "titulo": "Kit Jogo Mini Disco De Corte Resina Para Micro Retífica 22mm 36 Peças Kit Reparo Lixa",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:8559513971",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823o9-mp3u69kkub63d3",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F8559513971&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 57.45,
+    "preco_antigo": 65.28,
+    "titulo": "Caneta Posca Brush PCF-350 Branco uni-ball",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:11077978946",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823qx-mp9ir47osq9u6e",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F11077978946&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 47.27,
+    "preco_antigo": 53.71,
+    "titulo": "Caneta Posca PC-8K Vermelha uni-ball",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:10406825618",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82597-ms0auvpq5w5e5e",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F10406825618&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 47.27,
+    "preco_antigo": 53.71,
+    "titulo": "Caneta Posca PC-8K Preto uni-ball",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:14828484219",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823p4-moo58jllwkcteb",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F14828484219&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 34.28,
+    "preco_antigo": 38.95,
+    "titulo": "Caneta Posca PC-3M Ivory Uni-Ball",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:19910469179",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823pu-mok3hsl1i6tn5d",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F19910469179&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 34.28,
+    "preco_antigo": 38.95,
+    "titulo": "Caneta Posca PC-3M Verde Esmeralda Uni-Ball",
     "vendidos": null
    },
    {
@@ -32217,210 +32830,195 @@
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:13965288049",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258t-mtjysxdo3kshb9",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F13965288049&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:18210431733",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258r-mtjytee32u4h4b",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F18210431733&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.8,
+    "nota": 5.0,
     "oficial": true,
     "preco": 34.28,
     "preco_antigo": 38.95,
-    "titulo": "Caneta Posca PC-3M Vermelho Uni-Ball",
+    "titulo": "Caneta Posca PC-3M Azul Uni-Ball",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:9459512192",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823qs-mojw9evyc4jvd7",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F9459512192&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:10680920044",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823p3-mok0hcks6h367a",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F10680920044&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.99,
+    "nota": 5.0,
     "oficial": true,
-    "preco": 36.45,
-    "preco_antigo": 41.41,
-    "titulo": "Caneta Posca PC-1M Preto Uni-Ball",
+    "preco": 34.28,
+    "preco_antigo": 38.95,
+    "titulo": "Caneta Posca PC-3M Marrom Uni-Ball",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:8859489945",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823rb-mojvw5eugow25d",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F8859489945&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:23398665691",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823pd-mojn2jt70ide9d",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F23398665691&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.33,
+    "nota": 4.67,
     "oficial": true,
-    "preco": 36.45,
-    "preco_antigo": 41.41,
-    "titulo": "Caneta Posca PC-1MR Prata Uni-Ball",
+    "preco": 36.89,
+    "preco_antigo": 41.91,
+    "titulo": "Caneta Posca PC-1M Laranja Claro Uni-Ball",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58202405078",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82588-mvvtyzchs002d0",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F58202405078&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:8959555992",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823pt-mp9hgdz61e6a99",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F8959555992&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
     "preco": 32.12,
     "preco_antigo": 36.49,
-    "titulo": "Caneta Posca PC-5MBR Brush Branco uni-ball",
+    "titulo": "Caneta Posca PC-5M Violeta uni-ball",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:23294174107",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823rd-mp9bsfvvdmvj97",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F23294174107&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:5889993632",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823p4-mp9hpbn2l633b9",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F5889993632&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
     "preco": 32.12,
     "preco_antigo": 36.49,
-    "titulo": "Caneta Posca PC-5M Fuchsia uni-ball",
+    "titulo": "Caneta Posca PC-5M Azul uni-ball",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58252395100",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8259r-mvvtzjpvc1ze28",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F58252395100&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 32.12,
-    "preco_antigo": 36.49,
-    "titulo": "Caneta Posca PC-5MBR Brush Preta uni-ball",
-    "vendidos": null
-   },
-   {
-    "categoria": "Canetas acrílicas",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:14868603526",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ao-muuzpforokcp40",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F14868603526&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.93,
-    "oficial": true,
-    "preco": 32.12,
-    "preco_antigo": 36.49,
-    "titulo": "Caneta Posca PC-5M Preta uni-ball",
-    "vendidos": null
-   },
-   {
-    "categoria": "Aerógrafo",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:22998896914",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-824gk-meke368ji0w32a",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F333540705%2F22998896914&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 209.0,
-    "preco_antigo": 237.0,
-    "titulo": "Aerógrafo de Precisão para Artesanato e Culinária com 15 Acessórios Vonder",
-    "vendidos": null
-   },
-   {
-    "categoria": "Canetas acrílicas",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:23499010031",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825ak-mr05yfvv5ybo7a",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23499010031&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:23299010036",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823o8-mp9hpjm30v0r3d",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23299010036&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
     "preco": 32.9,
     "preco_antigo": 36.49,
-    "titulo": "Caneta Posca PC-5M Ouro uni-ball",
+    "titulo": "Caneta Posca PC-5M Azul uni-ball",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58252395097",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a9-mvvtzungkirr2a",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F58252395097&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:58252395161",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b5-mqz05tf8vd3afa",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F58252395161&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
     "preco": 32.9,
     "preco_antigo": 36.49,
-    "titulo": "Caneta Posca PC-5MBR Brush Preta uni-ball",
+    "titulo": "Caneta Posca PC-5MBR Brush Verde Claro uni-ball",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58202405069",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825af-mqz00fm8p72809",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F58202405069&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:23394513456",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-822xs-mofrchzkutcede",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23394513456&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
-    "preco": 41.9,
-    "preco_antigo": 45.92,
-    "titulo": "Caneta Posca PC-5MBR Brush Cinza uni-ball",
-    "vendidos": null
-   },
-   {
-    "categoria": "Canetas acrílicas",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:23294518446",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823pn-moiaymm589og49",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23294518446&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 37.9,
-    "preco_antigo": 41.41,
-    "titulo": "Caneta Posca PC-1MR Preto Uni-Ball",
+    "preco": 42.9,
+    "preco_antigo": 47.04,
+    "titulo": "Caneta Posca PC-1MR Azul Metálico Uni-Ball",
     "vendidos": null
    },
    {
     "categoria": "Ferramentas e acabamento",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:22594397552",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-824ib-mednaukky32b10",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F372036350%2F22594397552&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:49660478733",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-822z4-mo7b2v9alts6ad",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1287093777%2F49660478733&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.93,
-    "oficial": false,
-    "preco": 40.94,
-    "preco_antigo": 44.7,
-    "titulo": "Kit Pinças Mandril e Brocas com 36 Peças para Micro Retífica",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 729.9,
+    "preco_antigo": 799.9,
+    "titulo": "Micro Retífica 175W 32 Acessórios e 2 Acoplamentos DREMEL",
     "vendidos": null
    },
    {
     "categoria": "Canetas acrílicas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:23398986053",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-822wn-mofkqnj20xlbd2",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23398986053&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:58250712699",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823r2-moim052j21otd0",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F58250712699&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 37.9,
+    "preco_antigo": 41.41,
+    "titulo": "Caneta Posca PC-1M Azul Uni-Ball",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:23394489623",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825am-mr05ywvf4i6864",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23394489623&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 37.9,
+    "preco_antigo": 41.41,
+    "titulo": "Caneta Posca PC-1MR Branco Uni-Ball",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:23594489523",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82592-mttji3a6h343b2",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23594489523&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
     "preco": 35.9,
     "preco_antigo": 38.95,
-    "titulo": "Caneta Posca PC-3M Branco Uni-Ball",
+    "titulo": "Caneta Posca PC-3M Ouro Uni-Ball",
+    "vendidos": null
+   },
+   {
+    "categoria": "Aerógrafo",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:7244339176",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztc-mjh2qqniku8114",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F283838689%2F7244339176&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 359.0,
+    "preco_antigo": 389.0,
+    "titulo": "Kit P/ Bronzeamento Airbrush Bivolt Com Aerografo e Compressor para Pintura WWSoldas",
     "vendidos": null
    },
    {
@@ -32439,78 +33037,93 @@
     "vendidos": null
    },
    {
-    "categoria": "Canetas acrílicas",
+    "categoria": "Ferramentas e acabamento",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:23399009949",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823rf-mp9irfvzojk212",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1640358408%2F23399009949&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:20197727669",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rd63-lx2njzyo33d66d",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1287093777%2F20197727669&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
-    "preco": 49.9,
-    "preco_antigo": 53.71,
-    "titulo": "Caneta Posca PC-8K Vermelha uni-ball",
-    "vendidos": null
-   },
-   {
-    "categoria": "Aerógrafo",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:22798381159",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-81ztv-mn4ront26olg87",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1499808573%2F22798381159&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.7,
-    "oficial": true,
-    "preco": 61.65,
-    "preco_antigo": 65.57,
-    "titulo": "Pistola de Pintura Gravidade Aerógrafo 0,5mm Caneca 200ml Corpo de Alumínio Importway IWPPAPR",
+    "preco": 159.9,
+    "preco_antigo": 164.31,
+    "titulo": "Suporte para Micro Retífica DREMEL 2222",
     "vendidos": null
    },
    {
     "categoria": "Filamentos",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58217952452",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258o-mszrrh5e093ec1",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1445699693%2F58217952452&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:58219541860",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820me-mttgrxsbhce843",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1932651259%2F58219541860&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": false,
-    "preco": 161.36,
-    "preco_antigo": 162.98,
-    "titulo": "Filamento Impressão 3D Silk PLA+ Rainbow 03 Sunlu",
+    "preco": 77.42,
+    "preco_antigo": 78.99,
+    "titulo": "Filamento PLA 1kg 1.75mm Digital Qualy Para Impressora 3D Premium Várias",
     "vendidos": null
    },
    {
     "categoria": "Ferramentas e acabamento",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:17283871724",
-    "imagem": "https://cf.shopee.com.br/file/03beb33761cd8f07d288da810bc21c68",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F397583038%2F17283871724&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:22991205059",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8261y-mltdjvmhakn88b",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F489001115%2F22991205059&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 5.0,
+    "nota": 4.94,
     "oficial": true,
-    "preco": 268.0,
+    "preco": 253.95,
     "preco_antigo": null,
-    "titulo": "Suporte Vertical para Eixo Flexível Dremel Micro Retífica Suporte de Ferramenta Acoplamento",
+    "titulo": "Micro retífica com 199 acessórios - RZ-MR130 - Razi",
     "vendidos": null
    },
    {
-    "categoria": "Pincéis",
+    "categoria": "Aerógrafo",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:22799360076",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7req1-m8al5jbkxmm84a",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1730800684%2F22799360076&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:22897769493",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdvo-m00g96rsbwmhd1",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F442555366%2F22897769493&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.96,
+    "nota": 5.0,
     "oficial": true,
-    "preco": 62.0,
+    "preco": 267.9,
     "preco_antigo": null,
-    "titulo": "Pincel Duplo Para Detalhes Pro Series 06 - MASCAVO",
+    "titulo": "Aerógrafo com Acessórios 15 peças Vonder",
+    "vendidos": null
+   },
+   {
+    "categoria": "Filamentos",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:51214786833",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lh-muasxmco29dsbd",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F288113309%2F51214786833&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 173.9,
+    "preco_antigo": null,
+    "titulo": "Filamento Impressora 3D PLA Matte Fosco 1,75mm 1kg Multfila",
+    "vendidos": null
+   },
+   {
+    "categoria": "Aerógrafo",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:22438321370",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbk0-ll21fpor8wt457",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F660248852%2F22438321370&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.78,
+    "oficial": true,
+    "preco": 65.67,
+    "preco_antigo": null,
+    "titulo": "Kit de Canetas para Aerógrafo Elétrico USB Mimo",
     "vendidos": null
    },
    {
@@ -32526,141 +33139,6 @@
     "preco": 179.9,
     "preco_antigo": null,
     "titulo": "Filamento Impressão 3D Pla Classic 1,75mm 1kg Sunlu",
-    "vendidos": null
-   },
-   {
-    "categoria": "Aerógrafo",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:23599183831",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-821fb-mh7o0y7jn3f06a",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1577891436%2F23599183831&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 86.72,
-    "preco_antigo": null,
-    "titulo": "JOGO DE AEROGRAFO PROFISSIONAL COM TANQUE INFERIOR AB2, 0,8 MM,22 ML, 11 L/MIN//DENZEL",
-    "vendidos": null
-   },
-   {
-    "categoria": "Ferramentas e acabamento",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:18844200754",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lt-mrg5jiky8cnbfe",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F397583038%2F18844200754&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.95,
-    "oficial": true,
-    "preco": 669.0,
-    "preco_antigo": null,
-    "titulo": "Micro Retifica Dremel 4000 Solo 175W",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:40732958993",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mg-muc4mjv3op35b5",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F288113309%2F40732958993&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 190.9,
-    "preco_antigo": null,
-    "titulo": "Filamento Impressora 3D PLA Luminoso Glow Brilha no Escuro 1,75mm Multfila",
-    "vendidos": null
-   },
-   {
-    "categoria": "Ferramentas e acabamento",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:56304311421",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lq-ms4mi752c3r8d2",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1226987671%2F56304311421&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 28.0,
-    "preco_antigo": null,
-    "titulo": "Jogo de Pontas Abrasivas 5 Peças Haste 3mm para Micro Retífica Desbaste Titanium Platina",
-    "vendidos": null
-   },
-   {
-    "categoria": "Aerógrafo",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:20697682682",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rd61-lvbv2rzdmsn086",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F902146556%2F20697682682&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.88,
-    "oficial": true,
-    "preco": 369.99,
-    "preco_antigo": null,
-    "titulo": "Aerógrafo Mini Compressor 110/220V Bivolt 10 Acessórios Precisão e Qualidade - Vonder",
-    "vendidos": null
-   },
-   {
-    "categoria": "Ferramentas e acabamento",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:53401262793",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-821gc-mgzxcvwk71n1d8",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F408128510%2F53401262793&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.81,
-    "oficial": true,
-    "preco": 27.99,
-    "preco_antigo": null,
-    "titulo": "Mini Mandril Aperto Rápido M8 0,5–3,2mm Para Micro Retífica – Bomvink BOM5041",
-    "vendidos": null
-   },
-   {
-    "categoria": "Ferramentas e acabamento",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:18840683583",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a3-mtjijy67435x09",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F397583038%2F18840683583&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.9,
-    "oficial": true,
-    "preco": 365.0,
-    "preco_antigo": null,
-    "titulo": "Dremel Stylo + Micro Retífica com 11 Acessórios Bivolt 60W",
-    "vendidos": null
-   },
-   {
-    "categoria": "Filamentos",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:51157082842",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82604-mlpf8kqc0rnm86",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F288113309%2F51157082842&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 262.9,
-    "preco_antigo": null,
-    "titulo": "Filamento Impressão 3D Pla Wood Madeira 1,75mm 1kg Sunlu",
-    "vendidos": null
-   },
-   {
-    "categoria": "Impressoras 3D",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:58260482866",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ll-mo4gkt4ftsea6d",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1668186272%2F58260482866&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 5.0,
-    "oficial": true,
-    "preco": 11653.9,
-    "preco_antigo": null,
-    "titulo": "Impressora 3D Snapmaker U1 Multi-Color Área 270mm Bivolt Preto",
     "vendidos": null
    },
    {
@@ -32694,115 +33172,265 @@
     "vendidos": null
    },
    {
-    "categoria": "Aerógrafo",
+    "categoria": "Filamentos",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:23397909705",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdym-m15mstj76hem1b",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1363787561%2F23397909705&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:54106054341",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82622-mkjx18t1l69xb0",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F778397589%2F54106054341&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": true,
-    "preco": 399.9,
+    "preco": 147.04,
     "preco_antigo": null,
-    "titulo": "Kit Aerógrafo Pintura Profissional 16 Peças Completo Vonder",
+    "titulo": "Filamento Creality Ender-PLA Black (Preto) 1,75mm - 1kg",
+    "vendidos": null
+   },
+   {
+    "categoria": "Aerógrafo",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:14451377244",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbn6-m5lryk0jbpi6a8",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F660248852%2F14451377244&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.97,
+    "oficial": true,
+    "preco": 188.62,
+    "preco_antigo": null,
+    "titulo": "Kit de Aerógrafo Elétrico USB Mimo",
+    "vendidos": null
+   },
+   {
+    "categoria": "Cola e adesão",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:44618544063",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825a7-mtnw2vlyhvk825",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F288113309%2F44618544063&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 87.9,
+    "preco_antigo": null,
+    "titulo": "Kit Multbond Cola e Acelerador de Secagem Impressão 3D Multfila",
+    "vendidos": null
+   },
+   {
+    "categoria": "Aerógrafo",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:20697682682",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rd61-lvbv2rzdmsn086",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F902146556%2F20697682682&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.88,
+    "oficial": true,
+    "preco": 311.99,
+    "preco_antigo": null,
+    "titulo": "Aerógrafo Mini Compressor 110/220V Bivolt 10 Acessórios Precisão e Qualidade - Vonder",
+    "vendidos": null
+   },
+   {
+    "categoria": "Aerógrafo",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:23599183831",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-821fb-mh7o0y7jn3f06a",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1577891436%2F23599183831&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 86.72,
+    "preco_antigo": null,
+    "titulo": "JOGO DE AEROGRAFO PROFISSIONAL COM TANQUE INFERIOR AB2, 0,8 MM,22 ML, 11 L/MIN//DENZEL",
+    "vendidos": null
+   },
+   {
+    "categoria": "Impressoras 3D",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58260482866",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ll-mo4gkt4ftsea6d",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1668186272%2F58260482866&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 11653.9,
+    "preco_antigo": null,
+    "titulo": "Impressora 3D Snapmaker U1 Multi-Color Área 270mm Bivolt Preto",
+    "vendidos": null
+   },
+   {
+    "categoria": "Impressoras 3D",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58262181996",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lz-mp9iwx1nw3cw2d",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1668186272%2F58262181996&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 2319.0,
+    "preco_antigo": null,
+    "titulo": "Impressora 3D Bambu Lab A1 Mini Branco",
+    "vendidos": null
+   },
+   {
+    "categoria": "Canetas acrílicas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:10306788709",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-823pw-mohapniyn2td59",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F400736454%2F10306788709&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 5.0,
+    "oficial": true,
+    "preco": 41.41,
+    "preco_antigo": null,
+    "titulo": "Caneta Posca PC-1M Ouro Uni-Ball",
     "vendidos": null
    },
    {
     "categoria": "Resinas",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58259815795",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-820on-mnmllxrwoao6ef",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1344118295%2F58259815795&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:19697993546",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m3xn7fxqi1bsd3",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F791384808%2F19697993546&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.57,
+    "nota": 5.0,
     "oficial": false,
-    "preco": 20.9,
+    "preco": 19.9,
     "preco_antigo": null,
-    "titulo": "6 / 10pcs Discos de Corte Diamantado Para Mini Micro Retifica Lâmina De Serra Metal Resina Porcelana Vidro",
-    "vendidos": null
-   },
-   {
-    "categoria": "Resinas",
-    "cupom": null,
-    "frete_gratis": false,
-    "id": "shopee:22493574355",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-81z1k-mfv0ylq3hs7bf9",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F452887307%2F22493574355&affiliate_id=18337641327&sub_id=caverna3d",
-    "loja": "shopee",
-    "nota": 4.61,
-    "oficial": false,
-    "preco": 12.9,
-    "preco_antigo": null,
-    "titulo": "Adesivo Resinado 3D Medalhão de São Bento Cromado - Holográfico - Colorido  – Proteção e Fé 3D",
+    "titulo": "Kit com 02 Adesivos Resinados Alto Relevo 3D Cromado Lateral Direito e Esquerdo Modelo CHVT 3185",
     "vendidos": null
    },
    {
     "categoria": "Filamentos",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:58205684553",
-    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82604-ml2m3vadyqkn89",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1749442849%2F58205684553&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:23499673816",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8258w-msa3rpi0zc3s00",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1923028130%2F23499673816&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": false,
-    "preco": 129.9,
+    "preco": 109.9,
     "preco_antigo": null,
-    "titulo": "Filamento Elegoo PLA MATTE 1.75mm 1Kg Amarelo",
+    "titulo": "FILAMENTO PETG MARROM CAFE MULTFILA 1KG",
     "vendidos": null
    },
    {
     "categoria": "Pintura (tintas)",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:18099584057",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m0ouav74x4yld1",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F394611738%2F18099584057&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:42875839759",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134207-825ar-mgbkewnh4bgvb9",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1280098581%2F42875839759&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.8,
+    "nota": 4.93,
     "oficial": false,
-    "preco": 29.99,
+    "preco": 14.0,
     "preco_antigo": null,
-    "titulo": "Kit 2 Tinta Preta Capilar Para Aerógrafo Barber Shop",
+    "titulo": "Marcadores De Tinta À Base De Água uni Mitsubishi Pencil Posca Para Todas As Superfícies , PC-1M 1MR 3M 5M 7M 8K",
     "vendidos": null
    },
    {
-    "categoria": "Aerógrafo",
+    "categoria": "Pincéis",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:43132394617",
-    "imagem": "https://cf.shopee.com.br/file/cn-11134207-820l4-musntbrn0gspe7",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1727133052%2F43132394617&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:22893749221",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m71lgnm2jzgnfd",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1065375211%2F22893749221&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
-    "nota": 4.92,
+    "nota": 4.93,
     "oficial": false,
-    "preco": 78.99,
+    "preco": 46.99,
     "preco_antigo": null,
-    "titulo": "Aerógrafo Portátil Recarregável USB com Mini Compressor para Pintura e Artesanato",
+    "titulo": "Kit 5 Pincéis Finos 596/0 Detalhes Precisos Acabamento Artesanato e Pintura - Condor",
+    "vendidos": null
+   },
+   {
+    "categoria": "Resinas",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58259943988",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l7-mr0wwgk361hh72",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F228587924%2F58259943988&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.67,
+    "oficial": false,
+    "preco": 79.9,
+    "preco_antigo": null,
+    "titulo": "Miniatura Personalizada em Resina 3D - Estilo Colecionável/ Seu Personagem Customizado",
     "vendidos": null
    },
    {
     "categoria": "Filamentos",
     "cupom": null,
     "frete_gratis": false,
-    "id": "shopee:23999661803",
-    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mc-mvadbuh9kuf630",
-    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F323352518%2F23999661803&affiliate_id=18337641327&sub_id=caverna3d",
+    "id": "shopee:9814628843",
+    "imagem": "https://cf.shopee.com.br/file/cfc5fda100a688247e8a9e1aeb7108cf",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F311580258%2F9814628843&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.96,
+    "oficial": false,
+    "preco": 20.0,
+    "preco_antigo": null,
+    "titulo": "Tubo PTFE 1,0m para filamento de Impressora 3D",
+    "vendidos": null
+   },
+   {
+    "categoria": "Filamentos",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58265247814",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lp-mr96njk9q41x2c",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F391748547%2F58265247814&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.82,
+    "oficial": false,
+    "preco": 95.0,
+    "preco_antigo": null,
+    "titulo": "Filamento Petg 1,75mm 1kg Impressora 3D Premium",
+    "vendidos": null
+   },
+   {
+    "categoria": "Pincéis",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:6769268422",
+    "imagem": "https://cf.shopee.com.br/file/br-11134201-820ma-mqxd4a7s1tl2f1",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F323195110%2F6769268422&affiliate_id=18337641327&sub_id=caverna3d",
+    "loja": "shopee",
+    "nota": 4.74,
+    "oficial": false,
+    "preco": 19.7,
+    "preco_antigo": null,
+    "titulo": "3x Escova Rotativa Tipo Pincel De Latão Para Micro Retifica",
+    "vendidos": null
+   },
+   {
+    "categoria": "Filamentos",
+    "cupom": null,
+    "frete_gratis": false,
+    "id": "shopee:58267323414",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-825b0-msl2p7zxmo0503",
+    "link": "https://shope.ee/an_redir?origin_link=https%3A%2F%2Fshopee.com.br%2Fproduct%2F1851074828%2F58267323414&affiliate_id=18337641327&sub_id=caverna3d",
     "loja": "shopee",
     "nota": 5.0,
     "oficial": false,
-    "preco": 65.9,
+    "preco": 399.0,
     "preco_antigo": null,
-    "titulo": "FILAMENTO PETG  MASTERPRINT 1,75MM",
+    "titulo": "Kit Filamento PLA Pré‑Seco 8 Bobinas 250g 1,75mm Multicolorido Compatível com Impressora 3D Bambu Lab",
     "vendidos": null
    }
   ]
  },
  "ultimo_resumo_cupons": "2026-12-07",
  "wa_dia": {
-  "data": "2026-12-14",
-  "n": 18
+  "data": "2026-12-15",
+  "n": 2
  }
 }
