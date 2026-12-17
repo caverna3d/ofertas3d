@@ -1,7 +1,7 @@
 {
  "dia_postagens": {
   "data": "2026-12-17",
-  "n": 14
+  "n": 15
  },
  "manuais_postados": [
   "e4aada2cedfa",
@@ -271,7 +271,8 @@
   "eab7cffe22a2",
   "5f9befe4a569",
   "ad8b31fded9d",
-  "e3a51fedae50"
+  "e3a51fedae50",
+  "526f3315a42e"
  ],
  "msgs_admin": {
   "11-antes": "2026-12-17",
@@ -596,6 +597,10 @@
   "ml:50a0becf8ddc": {
    "data": "2026-11-30",
    "preco": 19.62
+  },
+  "ml:526f3315a42e": {
+   "data": "2026-12-17",
+   "preco": 57.18
   },
   "ml:530379bde5dd": {
    "data": "2026-12-13",
@@ -37930,6 +37935,6 @@
  "ultimo_resumo_cupons": "2026-12-07",
  "wa_dia": {
   "data": "2026-12-17",
-  "n": 14
+  "n": 15
  }
 }
