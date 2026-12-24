@@ -245,7 +245,24 @@ def fonte_mercadolivre(cats, cfg):
 
 
 # ---------------------------------------------------------------- Shopee (API oficial de afiliados)
+_shopee_esperas = [3, 6, 10, 15, 20]  # segundos; no total, até 5 novas tentativas por rodada
+
+
 def _shopee_post(app_id, secret, query):
+    """Chama a Shopee e, se ela responder "System Error" (10000, instabilidade), espera e tenta de novo."""
+    while True:
+        dados, resp = _shopee_chamar(app_id, secret, query)
+        erro = (dados.get("errors") or [{}])[0]
+        codigo = (erro.get("extensions") or {}).get("code")
+        instavel = str(codigo) == "10000" or "system error" in str(erro.get("message") or "").lower()
+        if not instavel or not _shopee_esperas:
+            return dados, resp
+        espera = _shopee_esperas.pop(0)
+        log(f"Shopee: instável (System Error) — nova tentativa em {espera}s")
+        time.sleep(espera)
+
+
+def _shopee_chamar(app_id, secret, query):
     """Chama a Open API de afiliados da Shopee (assinatura SHA256 AppId+Timestamp+Payload+Secret)."""
     corpo = json.dumps({"query": query}, separators=(",", ":"))
     ts = str(int(time.time()))
