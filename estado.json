@@ -1,7 +1,7 @@
 {
  "dia_postagens": {
   "data": "2026-12-26",
-  "n": 14
+  "n": 16
  },
  "manuais_postados": [
   "e4aada2cedfa",
@@ -279,7 +279,8 @@
   "eb87ea82b7bf",
   "79f797331a9e",
   "5a5c6be57e1e",
-  "361bdd14b5d9"
+  "361bdd14b5d9",
+  "e1aff1aad6c7"
  ],
  "msgs_admin": {
   "11-antes": "2026-12-26",
@@ -1269,6 +1270,10 @@
    "data": "2026-12-04",
    "preco": 88.7
   },
+  "ml:e1aff1aad6c7": {
+   "data": "2026-12-26",
+   "preco": 79.0
+  },
   "ml:e3a51fedae50": {
    "data": "2026-12-17",
    "preco": 128.7
@@ -1547,6 +1552,10 @@
   },
   "shopee:22892036049": {
    "data": "2026-12-25",
+   "preco": 69.0
+  },
+  "shopee:22896532746": {
+   "data": "2026-12-26",
    "preco": 69.0
   },
   "shopee:22899047327": {
@@ -51102,6 +51111,6 @@
  "ultimo_resumo_cupons": "2026-12-07",
  "wa_dia": {
   "data": "2026-12-26",
-  "n": 14
+  "n": 16
  }
 }
