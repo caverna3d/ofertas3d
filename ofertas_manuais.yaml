@@ -8,6 +8,84 @@
 #  postar_a_partir: (opcional) "AAAA-MM-DD HH:MM" para agendar
 # ==========================================================
 ofertas:
+# Lote garimpado em 30/12/2026 15:31 (Mercado Livre)
+- loja: "ml"
+  titulo: "Filamento Pla Impressão 3d Silk Bicolor/tricolor 1kg--sol3d"
+  preco: 78.99
+  preco_antigo: 199
+  link: "https://produto.mercadolivre.com.br/MLB-5554028703?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_785967-MLB122322548445_112026-O.jpg"
+- loja: "ml"
+  titulo: "Kit 50 Pincéis Chatos E Detalhe Pintura Acrílica"
+  preco: 20.61
+  preco_antigo: 75.2
+  link: "https://www.mercadolivre.com.br/p/MLB2035975540?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Pincéis"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_856168-CBT117532670203_092026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento Pla+ Velvet Premium 1,75mm 1kg Para Impressora 3d"
+  preco: 78.55
+  preco_antigo: 129
+  link: "https://produto.mercadolivre.com.br/MLB-7231001224?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_890583-MLB122547855726_122026-O.jpg"
+- loja: "ml"
+  titulo: "Conjunto De Pintura De Duas Cores Para Pintura De Detalhes F"
+  preco: 32.26
+  preco_antigo: 54.76
+  link: "https://www.mercadolivre.com.br/p/MLB2063481604?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Pintura (tintas)"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_827103-CBT44450346295_122020-O.jpg"
+- loja: "ml"
+  titulo: "Filamento Pla 1,75mm 1kg Para Impressora 3d Branco Ou Preto"
+  preco: 78.15
+  preco_antigo: 139
+  link: "https://produto.mercadolivre.com.br/MLB-6613364946?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_661140-MLB117617060900_102026-O.jpg"
+- loja: "ml"
+  titulo: "Kit Aerógrafo Completo Mini Compressor Ar Com Bico De 0,2/0,3/0,5mm,15-25psi E 1"
+  preco: 209.99
+  preco_antigo: 439.99
+  link: "https://www.mercadolivre.com.br/p/MLB66169331?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Aerógrafo"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_900423-MLA109359862576_042026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento 3D Petg Branco Premium Resistente Impressora 3D Master Print 1,75mm - "
+  preco: 58.03
+  preco_antigo: 99.99
+  link: "https://www.mercadolivre.com.br/p/MLB21278806?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_913849-MLA105989588051_012026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento Petg 1,75mm 1kg Para Impressora 3d Branco Ou Preto"
+  preco: 58
+  preco_antigo: 129.9
+  link: "https://produto.mercadolivre.com.br/MLB-6613345518?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_608682-MLB117527397118_102026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento De Impressora 3d Petg 1,75mm 1kg"
+  preco: 59.75
+  preco_antigo: 129.9
+  link: "https://produto.mercadolivre.com.br/MLB-3711909141?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_937184-MLB118868240622_102026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento Pla Impressão 3d Silk Bicolor/tricolor 1kg--sol3d"
+  preco: 78.99
+  preco_antigo: 199
+  link: "https://produto.mercadolivre.com.br/MLB-4864216399?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_808059-MLB117770198521_092026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento Pla Premium 1kg Aero 1,75mm Impressora 3d Cores"
+  preco: 75.9
+  preco_antigo: 79.9
+  link: "https://produto.mercadolivre.com.br/MLB-5727171045?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_908568-MLA124133825755_122026-O.jpg"
 # Lote garimpado em 30/12/2026 09:26 (Mercado Livre)
 - loja: "ml"
   titulo: "Filamento Pla+ Plus Premium Branco 1kg 1,75mm Greycom Acabamento Brilhante Para "
