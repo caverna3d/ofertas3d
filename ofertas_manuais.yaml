@@ -8,73 +8,150 @@
 #  postar_a_partir: (opcional) "AAAA-MM-DD HH:MM" para agendar
 # ==========================================================
 ofertas:
-# Lote garimpado em 31/12/2026 15:31 (Mercado Livre)
+# Lote garimpado em 01/01/2027 18:21 (Mercado Livre)
 - loja: "ml"
-  titulo: "Pla Outlet 1Kg Variação De Cor Troca de Cor Voolt3D 1Kg"
-  preco: 64.9
-  preco_antigo: 129.9
-  link: "https://www.mercadolivre.com.br/p/MLB90389825?matt_word=soma1347053&matt_tool=58893231"
-  categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_858926-MLA122793536646_122026-O.jpg"
-- loja: "ml"
-  titulo: "Filamento 3d Jaz3d Pla+ Printer Filament Basic 1kg 1.75mm"
-  preco: 69
-  preco_antigo: 79
-  link: "https://produto.mercadolivre.com.br/MLB-8037353258?matt_word=soma1347053&matt_tool=58893231"
-  categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_903633-MLB122139292545_112026-O.jpg"
-- loja: "ml"
-  titulo: "Filamento Pla Para Impressora 3d 1.75mm 1kg X-full Branco"
-  preco: 70.38
-  preco_antigo: 129.9
-  link: "https://www.mercadolivre.com.br/p/MLB78413623?matt_word=soma1347053&matt_tool=58893231"
-  categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_740275-MLA115351398738_082026-O.jpg"
-- loja: "ml"
-  titulo: "Filamento Petg 1,75mm 1kg Impressora 3d Alta Qualidade Fdm"
-  preco: 51.9
-  preco_antigo: 169.9
-  link: "https://produto.mercadolivre.com.br/MLB-5696223421?matt_word=soma1347053&matt_tool=58893231"
-  categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_817404-MLB124691802419_122026-O.jpg"
-- loja: "ml"
-  titulo: "Filamento PETG Texval 1.75mm 1kg Para Impressora 3D Branco Alta Resistência Exce"
-  preco: 53
-  preco_antigo: 129.9
-  link: "https://www.mercadolivre.com.br/p/MLB82609497?matt_word=soma1347053&matt_tool=58893231"
-  categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_633958-MLA119948558430_112026-O.jpg"
-- loja: "ml"
-  titulo: "Filamento 3d Pla Silk Preto 1kg 1,75mm Imp. Sufilanex"
-  preco: 71.98
+  titulo: "🏆 Mais vendido: Filamento Pla Impressão 3d Silk Bicolor/tricolor 1kg--sol3d"
+  preco: 78.99
   preco_antigo: 199
-  link: "https://produto.mercadolivre.com.br/MLB-5252085381?matt_word=soma1347053&matt_tool=58893231"
+  link: "https://produto.mercadolivre.com.br/MLB-5554028703?matt_word=soma1347053&matt_tool=58893231"
   categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_656710-MLB116429676982_092026-O.jpg"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_785967-MLB122322548445_112026-O.jpg"
 - loja: "ml"
-  titulo: "Filamento Pla Silk Brilhante 1kg 1,75mm Impressão 3d"
-  preco: 74.9
-  preco_antigo: 189
-  link: "https://produto.mercadolivre.com.br/MLB-5417893459?matt_word=soma1347053&matt_tool=58893231"
+  titulo: "Filamento PLA Preto Velvet Voolt3D 1kg 1,75mm Impressão 3D Aveludado"
+  preco: 78.99
+  preco_antigo: 149.9
+  link: "https://www.mercadolivre.com.br/p/MLB24741975?matt_word=soma1347053&matt_tool=58893231"
   categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_679771-MLB124167061297_122026-O.jpg"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_724744-MLA116492813246_092026-O.jpg"
 - loja: "ml"
-  titulo: "Filamento Pla Premium 1kg Aero 1,75mm Impressora 3d Cores"
-  preco: 75.9
-  preco_antigo: 79.9
-  link: "https://produto.mercadolivre.com.br/MLB-5727171045?matt_word=soma1347053&matt_tool=58893231"
+  titulo: "Filamento Pla Laranja Velvet 1kg 1,75mm Impressão Voolt3D"
+  preco: 78.99
+  preco_antigo: 149.9
+  link: "https://www.mercadolivre.com.br/p/MLB87865808?matt_word=soma1347053&matt_tool=58893231"
   categoria: "Filamentos"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_908568-MLA124133825755_122026-O.jpg"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_786364-MLA122179434606_122026-O.jpg"
 - loja: "ml"
-  titulo: "Resina 3d Anycubic - Standard Cinza Hd - 1kg"
-  preco: 116.29
-  preco_antigo: 186.25
-  link: "https://produto.mercadolivre.com.br/MLB-4228363915?matt_word=soma1347053&matt_tool=58893231"
-  categoria: "Resinas"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_819536-MLB118680203435_102026-O.jpg"
+  titulo: "Filamento 3D Petg Branco Premium Resistente Impressora 3D Master Print 1,75mm - "
+  preco: 58.03
+  preco_antigo: 99.99
+  link: "https://www.mercadolivre.com.br/p/MLB21278806?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_913849-MLA105989588051_012026-O.jpg"
 - loja: "ml"
-  titulo: "Resina Para Impressora 3d 1kg Anycubic - Elegoo - Creality"
-  preco: 122.99
-  link: "https://produto.mercadolivre.com.br/MLB-7418981532?matt_word=soma1347053&matt_tool=58893231"
-  categoria: "Resinas"
-  imagem: "https://http2.mlstatic.com/D_NQ_NP_948809-MLB114819034770_082026-O.jpg"
+  titulo: "Filamento Impressão 3d Pet-g 1.75mm 1kg Masterprint Verde"
+  preco: 58.39
+  preco_antigo: 99
+  link: "https://www.mercadolivre.com.br/p/MLB23271030?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_776707-MLA99388330794_112025-O.jpg"
+- loja: "ml"
+  titulo: "Filamento Masterprint Petg Preto 1kg 1,75mm"
+  preco: 54.5
+  link: "https://www.mercadolivre.com.br/p/MLB24229494?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_888792-MLA110754638047_042026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento PLA Voolt3D Premium Marrom Cappuccino Velvet de 1.75 mm e 1 Kg"
+  preco: 78.99
+  preco_antigo: 149.9
+  link: "https://www.mercadolivre.com.br/p/MLB79814005?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_642747-MLA118132748301_092026-O.jpg"
+- loja: "ml"
+  titulo: "Filamento De Impressão 3D PETG Cor CINZA 1kg Brilho Premium By Polimus 3D"
+  preco: 62.91
+  preco_antigo: 199
+  link: "https://www.mercadolivre.com.br/p/MLB84271636?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Filamentos"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_656410-MLA120741904776_112026-O.jpg"
+- loja: "ml"
+  titulo: "Secadora Filamento 3d Sunlu S2 70°c Tela 4.6 Preto 127v"
+  preco: 473.36
+  preco_antigo: 799
+  link: "https://www.mercadolivre.com.br/p/MLB66122228?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Secadora de filamento"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_853488-MLA107233330312_032026-O.jpg"
+- loja: "ml"
+  titulo: "Drybox Caixa Secadora Desumidificador Hermética Filamento 3d"
+  preco: 124.43
+  preco_antigo: 183
+  link: "https://produto.mercadolivre.com.br/MLB-5505005849?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Secadora de filamento"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_744206-MLB119031765478_112026-O.jpg"
+- loja: "ml"
+  titulo: "Kit 50 Pincéis Chatos E Detalhe Pintura Acrílica"
+  preco: 20.61
+  preco_antigo: 75.2
+  link: "https://www.mercadolivre.com.br/p/MLB2035975540?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Pintura (tintas)"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_856168-CBT117532670203_092026-O.jpg"
+- loja: "ml"
+  titulo: "Kit 11 Pincéis Finos para Pintura de Detalhes e Contornos, Cerdas de Nylon, Cabo"
+  preco: 34.9
+  preco_antigo: 79.99
+  link: "https://www.mercadolivre.com.br/p/MLB83787124?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Pintura (tintas)"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_784794-MLA122324114147_112026-O.jpg"
+- loja: "ml"
+  titulo: "Conjunto De Pintura De Duas Cores Para Pintura De Detalhes F"
+  preco: 32.26
+  preco_antigo: 54.76
+  link: "https://www.mercadolivre.com.br/p/MLB2063481604?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Pintura (tintas)"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_827103-CBT44450346295_122020-O.jpg"
+- loja: "ml"
+  titulo: "Kit Completo Aerografia Mini Compressor Ar + Aerógrafo 0,3mm"
+  preco: 203.69
+  preco_antigo: 537.39
+  link: "https://produto.mercadolivre.com.br/MLB-4560049121?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Aerógrafo"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_801921-MLB107266242544_032026-O.jpg"
+- loja: "ml"
+  titulo: "Kit Aerógrafo + Compressor Completo 17 Pçs Bivolt Aerografia"
+  preco: 238.31
+  preco_antigo: 397.19
+  link: "https://produto.mercadolivre.com.br/MLB-3348458041?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Aerógrafo"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_848276-MLB70554435012_072023-O.jpg"
+- loja: "ml"
+  titulo: "Aerógrafo Recarregável Mini Compressor Sem Fio Portátil"
+  preco: 75.99
+  preco_antigo: 139.89
+  link: "https://produto.mercadolivre.com.br/MLB-7412316800?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Aerógrafo"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_636712-MLB89975061201_082025-O.jpg"
+- loja: "ml"
+  titulo: "Micro retífica Dremel 3000-N/10 90W 60Hz"
+  preco: 319.49
+  preco_antigo: 677.22
+  link: "https://www.mercadolivre.com.br/p/MLB15134255?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Ferramentas e acabamento"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_636460-MLA99466128352_112025-O.jpg"
+- loja: "ml"
+  titulo: "Kit com 99 Acessórios para Micro Retífica de Corte e Lixamento GM Bear"
+  preco: 55
+  preco_antigo: 99
+  link: "https://www.mercadolivre.com.br/p/MLB64538211?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Ferramentas e acabamento"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_795822-MLA105260702899_012026-O.jpg"
+- loja: "ml"
+  titulo: "Kit Com 67 Acessórios para Micro Retífica e Furadeira, para Corte e Lixamento"
+  preco: 43
+  preco_antigo: 159
+  link: "https://www.mercadolivre.com.br/p/MLB78867507?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Ferramentas e acabamento"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_993645-MLA117123819411_092026-O.jpg"
+- loja: "ml"
+  titulo: "Impressora 3D Bambu Lab P1S Fechada Preto"
+  preco: 4822.73
+  preco_antigo: 5799
+  link: "https://www.mercadolivre.com.br/p/MLB40161779?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Impressoras 3D"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_955254-MLA100167774784_122025-O.jpg"
+- loja: "ml"
+  titulo: "Impressora 3D Creality Ender 3 V3 KE Preto"
+  preco: 1749.99
+  preco_antigo: 2332
+  link: "https://www.mercadolivre.com.br/p/MLB41087533?matt_word=soma1347053&matt_tool=58893231"
+  categoria: "Impressoras 3D"
+  imagem: "https://http2.mlstatic.com/D_NQ_NP_778429-MLA79216641862_092024-O.jpg"
